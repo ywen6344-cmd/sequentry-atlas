@@ -1,10 +1,57 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-11-29",
- "total": 1121,
+ "updated": "2026-11-30",
+ "total": 1096,
  "source_count": 52,
  "score_min": 60,
  "by_cat": {
+  "brand-retail": [
+   {
+    "t": "Briqs raises €1.5m to let payment companies offer financing under their own brand",
+    "s": "Finextra 金融科技",
+    "u": "https://www.finextra.com/newsarticle/48830/briqs-raises-15m-to-let-payment-companies-offer-financing-under-their-own-brand?utm_medium=rssfinextra&utm_source=finextrafeed",
+    "d": "2026-11-30",
+    "p": "P1",
+    "m": "GLOBAL",
+    "score": 79
+   },
+   {
+    "t": "LIVE: iPad Black Friday deals still going strong! Including $100 off brand new model",
+    "s": "Creative Bloq 设计",
+    "u": "https://www.creativebloq.com/deals/live/live-ipad-black-friday-deals-still-going-strong-including-usd100-off-brand-new-model",
+    "d": "2026-11-28",
+    "p": "P2",
+    "m": "GLOBAL",
+    "score": 61
+   },
+   {
+    "t": "中国市场大涨137%！阿曼奢华香水品牌 Amouage 前九个月全球零售额突破5亿美元",
+    "s": "华丽志",
+    "u": "https://luxe.co/post/489570",
+    "d": "2026-11-29",
+    "p": "P2",
+    "m": "CN",
+    "score": 49
+   },
+   {
+    "t": "Visa’s unpretentious brand refresh nails simple design",
+    "s": "Creative Bloq 设计",
+    "u": "https://www.creativebloq.com/news/visas-unpretentious-brand-refresh-nails-simple-design",
+    "d": "2026-11-28",
+    "p": "P2",
+    "m": "US",
+    "score": 51
+   },
+   {
+    "t": "For Macy&#8217;s, Its 100th Thanksgiving Day Parade Is About So Much More Than Balloons",
+    "s": "Adweek",
+    "u": "https://www.adweek.com/brand-marketing/for-macys-its-100th-thanksgiving-day-parade-is-about-so-much-more-than-balloons/",
+    "d": "2026-11-28",
+    "p": "P2",
+    "m": "US",
+    "score": 51
+   }
+  ],
   "market-product": [
    {
     "t": "Lego: The Robin Report Retail Hit of the Week, 11.28.26",
@@ -13,16 +60,16 @@ window.NAV_FEED = {
     "d": "2026-11-28",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "score": 74
    },
    {
-    "t": "Apply for Young Entrepreneurs Academy with Sara Davies MBE",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/11/apply-for-young-entrepreneurs-academy-with-sara-davies-mbe/",
-    "d": "2026-11-27",
-    "p": "P0",
-    "m": "US",
-    "score": 82
+    "t": "Samsung Prepares to Unveil Humanoid Robot Model",
+    "s": "PYMNTS 支付新闻",
+    "u": "https://www.pymnts.com/news/artificial-intelligence/2026/samsung-prepares-to-unveil-humanoid-robot-model/",
+    "d": "2026-11-30",
+    "p": "P2",
+    "m": "KR",
+    "score": 66
    },
    {
     "t": "Winners and losers of Black Friday 2026",
@@ -31,34 +78,25 @@ window.NAV_FEED = {
     "d": "2026-11-28",
     "p": "P1",
     "m": "US",
-    "score": 62
+    "score": 57
    },
    {
-    "t": "The gaming creator with more than 26 million followers just launched his own holding company",
-    "s": "Digiday",
-    "u": "https://digiday.com/media/the-gaming-creator-with-more-than-26-million-followers-just-launched-his-own-holding-company/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "US",
-    "score": 64
+    "t": "全球最大奢侈品电商集团 LuxExperience 最新季报：净销售额同比增长9.6%至6.1亿欧元",
+    "s": "华丽志",
+    "u": "https://luxe.co/post/489547",
+    "d": "2026-11-29",
+    "p": "P2",
+    "m": "EU",
+    "score": 49
    },
    {
-    "t": "Lilac Blonde Shakes Up the Hype Sneaker Market",
-    "s": "The Robin Report",
-    "u": "https://therobinreport.com/lilac-blonde-shakes-up-the-hype-sneaker-market/",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "US",
-    "score": 64
-   },
-   {
-    "t": "Luxury Briefing: Why luxury retailers keep going back on sale",
-    "s": "Glossy",
-    "u": "https://www.glossy.co/fashion/luxury/luxury-briefing-black-friday-luxury-sales/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "US",
-    "score": 64
+    "t": "Toys take priority over tech as cost-of-living pressures shape Black Friday",
+    "s": "Retail Times",
+    "u": "https://retailtimes.co.uk/toys-take-priority-over-tech-as-cost-of-living-pressures-shape-black-friday/",
+    "d": "2026-11-28",
+    "p": "P3",
+    "m": "UK",
+    "score": 51
    }
   ],
   "platform-channel": [
@@ -69,108 +107,34 @@ window.NAV_FEED = {
     "d": "2026-11-28",
     "p": "P1",
     "m": "CN",
-    "score": 79
-   },
-   {
-    "t": "Storefront API 2027-01: ask `storeAvailability` for physical storefronts with `physicalStorefront: true`",
-    "s": "Shopify Developer Changelog",
-    "u": "https://shopify.dev/changelog/storefront-api-2027-01-ask-storeavailability-for-physical-storefronts-with-physicalstorefront-true",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 79
-   },
-   {
-    "t": "Uzum marketplace sees 1 million orders in 24 hours in 11.11 shopping event",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/11/uzum-marketplace-sees-1-million-orders-in-24-hours-in-11-11-shopping-event/",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "UK",
     "score": 74
    },
    {
-    "t": "Depost AI",
-    "s": "Product Hunt",
-    "u": "https://www.producthunt.com/products/depost-ai",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 74
-   },
-   {
-    "t": "How Ring Concierge is using the loose diamond social media trend to funnel buyers to its own channels",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/marketing/how-ring-concierge-is-using-the-loose-diamond-social-media-trend-to-funnel-buyers-to-its-own-channels/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-11-27",
-    "p": "P1",
-    "m": "US",
-    "score": 68
-   },
-   {
-    "t": "Shopify Gives Merchants Proof to Fight Agentic Order Chargebacks",
-    "s": "PYMNTS 支付新闻",
-    "u": "https://www.pymnts.com/commerce/ecommerce/2026/shopify-gives-merchants-proof-to-fight-agentic-order-chargebacks/",
-    "d": "2026-11-27",
+    "t": "Lessons from AI Shopping Thus Far",
+    "s": "Practical Ecommerce",
+    "u": "https://www.practicalecommerce.com/lessons-from-ai-shopping-thus-far",
+    "d": "2026-11-29",
     "p": "P2",
     "m": "US",
-    "score": 61
-   }
-  ],
-  "brand-retail": [
-   {
-    "t": "LIVE: iPad Black Friday deals still going strong! Including $100 off brand new model",
-    "s": "Creative Bloq 设计",
-    "u": "https://www.creativebloq.com/deals/live/live-ipad-black-friday-deals-still-going-strong-including-usd100-off-brand-new-model",
-    "d": "2026-11-28",
-    "p": "P2",
-    "m": "GLOBAL",
     "score": 66
    },
    {
-    "t": "Visa’s unpretentious brand refresh nails simple design",
-    "s": "Creative Bloq 设计",
-    "u": "https://www.creativebloq.com/news/visas-unpretentious-brand-refresh-nails-simple-design",
-    "d": "2026-11-28",
+    "t": "Black Friday Shoppers Spend Heavily on AI and Tech",
+    "s": "PYMNTS 支付新闻",
+    "u": "https://www.pymnts.com/news/retail/2026/black-friday-shoppers-spend-heavily-on-ai-and-tech/",
+    "d": "2026-11-29",
     "p": "P2",
     "m": "US",
     "score": 56
    },
    {
-    "t": "For Macy&#8217;s, Its 100th Thanksgiving Day Parade Is About So Much More Than Balloons",
-    "s": "Adweek",
-    "u": "https://www.adweek.com/brand-marketing/for-macys-its-100th-thanksgiving-day-parade-is-about-so-much-more-than-balloons/",
-    "d": "2026-11-28",
-    "p": "P2",
-    "m": "US",
-    "score": 56
-   },
-   {
-    "t": "FILA、Titleist 等品牌的母公司、韩国 Misto 集团上季度营收同比增长3.4%至约55亿元人民币",
-    "s": "华丽志",
-    "u": "https://luxe.co/post/489344",
-    "d": "2026-11-28",
-    "p": "P2",
-    "m": "KR",
-    "score": 49
-   },
-   {
-    "t": "Smokehead has teamed up with Skull Crusher to launch a limited-edition barrel-aged coffee",
+    "t": "Shopify merchants generated $7.6 billion in global sales this Black Friday, up 21% year over year",
     "s": "Retail Times",
-    "u": "https://retailtimes.co.uk/smokehead-has-teamed-up-with-skull-crusher-to-launch-a-limited-edition-barrel-aged-coffee/",
-    "d": "2026-11-27",
+    "u": "https://retailtimes.co.uk/shopify-merchants-generated-7-6-billion-in-global-sales-this-black-friday-up-21-year-over-year/",
+    "d": "2026-11-29",
     "p": "P3",
-    "m": "US",
-    "score": 51
-   },
-   {
-    "t": "估值超8亿美元，工装品牌 BRUNT 的控股权被 Permira 等私募基金收购",
-    "s": "华丽志",
-    "u": "https://luxe.co/post/489817",
-    "d": "2026-11-27",
-    "p": "P2",
-    "m": "CN",
-    "score": 44
+    "m": "UK",
+    "score": 46
    }
   ]
  }
