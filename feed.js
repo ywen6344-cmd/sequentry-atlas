@@ -1,131 +1,113 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-12-04",
- "total": 1119,
- "source_count": 51,
+ "updated": "2026-12-05",
+ "total": 1178,
+ "source_count": 53,
  "score_min": 60,
  "by_cat": {
   "platform-channel": [
    {
-    "t": "App security updates: New protections on the way",
+    "t": "Catalog API returns shipping prices and delivery dates",
     "s": "Shopify Developer Changelog",
-    "u": "https://shopify.dev/changelog/app-security-updates-new-protections-on-the-way",
-    "d": "2026-12-03",
-    "p": "P1",
+    "u": "https://shopify.dev/changelog/catalog-api-returns-shipping-prices-and-delivery",
+    "d": "2026-12-04",
+    "p": "P0",
     "m": "US",
-    "score": 84
+    "score": 92
    },
    {
-    "t": "Edit manual order-level discounts during an order edit",
+    "t": "Timestamp filters match whole seconds",
     "s": "Shopify Developer Changelog",
-    "u": "https://shopify.dev/changelog/edit-manual-order-level-discounts-during-an-order-edit",
-    "d": "2026-12-03",
+    "u": "https://shopify.dev/changelog/timestamp-whole-seconds",
+    "d": "2026-12-04",
+    "p": "P0",
+    "m": "GLOBAL",
+    "score": 92
+   },
+   {
+    "t": "Apple Pay now available in more browsers on desktop",
+    "s": "Shopify 商家更新日志",
+    "u": "https://changelog.shopify.com/posts/apple-pay-available-in-checkout-on-non-safari-browsers",
+    "d": "2026-12-04",
     "p": "P1",
     "m": "GLOBAL",
-    "score": 84
-   },
-   {
-    "t": "AI agents obscure advertisers’ view into customer journey data: report",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data-report/876282/",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
     "score": 79
    },
    {
-    "t": "Jack Finger, GoPlaces on TikTok’s Black Friday performance and the future of Live Commerce in 2027",
+    "t": "Collect additional information when customers first sign in",
+    "s": "Shopify 商家更新日志",
+    "u": "https://changelog.shopify.com/posts/collect-additional-information-when-customers-first-sign-in",
+    "d": "2026-12-04",
+    "p": "P1",
+    "m": "GLOBAL",
+    "score": 79
+   },
+   {
+    "t": "TikTok Shop Australia to launch H1 2027",
     "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/jack-finger-goplaces-on-tiktoks-black-friday-performance-and-the-future-of-live-commerce-in-2027/",
-    "d": "2026-12-03",
+    "u": "https://channelx.world/2026/12/tiktok-shop-australia-to-launch-h1-2027/",
+    "d": "2026-12-04",
     "p": "P1",
-    "m": "UK",
+    "m": "CN",
     "score": 79
    },
    {
-    "t": "UK retailers see 20% sales growth compared to 8% globally – 196% jump in AI Orders",
+    "t": "Amazon European Referral and FBA fees for 2027",
     "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/uk-retailers-see-20-sales-growth-compared-to-8-globally-196-jump-in-ai-orders/",
-    "d": "2026-12-03",
+    "u": "https://channelx.world/2026/12/amazon-european-referral-and-fba-fees-for-2027/",
+    "d": "2026-12-04",
     "p": "P1",
-    "m": "UK",
+    "m": "EU",
     "score": 79
-   },
-   {
-    "t": "Forget B2B: AI Marketing Startups Are Building for B2A",
-    "s": "Adweek",
-    "u": "https://www.adweek.com/media/forget-b2b-ai-marketing-startups-are-building-for-b2a/",
-    "d": "2026-12-03",
-    "p": "P2",
-    "m": "US",
-    "score": 66
    }
   ],
-  "market-product": [
+  "compliance-fulfillment": [
    {
-    "t": "Victoria’s Secret renews focus on international growth",
+    "t": "Rhone names first president and apparel faces new tariff woes",
     "s": "Retail Dive",
-    "u": "https://www.retaildive.com/news/victorias-secret-international-growth-q3-earnings/876279/",
-    "d": "2026-12-03",
+    "u": "https://www.retaildive.com/news/rhone-tom-ford-fashion-exec-first-president-apparel-retailers-tariff-woes/876375/",
+    "d": "2026-12-04",
+    "p": "P0",
+    "m": "US",
+    "score": 87
+   }
+  ],
+  "brand-retail": [
+   {
+    "t": "Ulta deepens ties to sports culture as NFL’s first beauty retail partner",
+    "s": "Marketing Dive",
+    "u": "https://www.marketingdive.com/news/ulta-deepens-ties-to-sports-culture-as-nfls-first-beauty-retail-partner/876400/",
+    "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "score": 83
    },
    {
-    "t": "Could more store associates solve Dollar General’s FTC woes?",
-    "s": "Retail Dive",
-    "u": "https://www.retaildive.com/news/dollar-general-store-associates-solve-ftc-pricing-lawsuit-q3-earnings/876285/",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
-    "score": 79
-   },
-   {
-    "t": "Why founders are sliding into customer inboxes this holiday season",
+    "t": "Modern Retail+ Research: A-Frame Brands, Ritual and other brands prioritize new customer acquisition this holiday season",
     "s": "Modern Retail",
-    "u": "https://www.modernretail.co/marketing/founders-personal-emails-customer-inboxes-holiday-promos/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
-    "score": 79
-   },
-   {
-    "t": "Fashion Briefing: Inside Saucony’s playbook for double-digit growth in lifestyle footwear",
-    "s": "Glossy",
-    "u": "https://www.glossy.co/fashion/fashion-briefing-inside-sauconys-playbook-for-double-digit-growth-in-lifestyle-footwear/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
-    "score": 79
-   },
-   {
-    "t": "Bloomingdale’s and Bluemercury lead the way at Macy’s, Inc. as higher-income consumers drive sales growth",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/operations/bloomingdales-and-bluemercury-lead-the-way-at-macys-inc-as-higher-income-consumers-drive-sales-growth/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-03",
+    "u": "https://www.modernretail.co/marketing/modern-retail-research-a-frame-brands-ritual-and-other-brands-prioritize-new-customer-acquisition-this-holiday-season/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-04",
     "p": "P1",
     "m": "US",
     "score": 73
    },
    {
-    "t": "Wickes signs two-year darts deal to promote TradePro",
-    "s": "Retail Gazette UK",
-    "u": "https://www.retailgazette.co.uk/blog/2026/12/wickes-signs-two-year-darts-deal-to-promote-tradepro/",
-    "d": "2026-12-03",
+    "t": "Costa Coffee opens new Heathrow Terminal 4 store, bringing an enhanced coffee experience to travellers",
+    "s": "Retail Times",
+    "u": "https://retailtimes.co.uk/costa-coffee-opens-new-heathrow-terminal-4-store-bringing-an-enhanced-coffee-experience-to-travellers/",
+    "d": "2026-12-04",
     "p": "P0",
     "m": "UK",
     "score": 72
-   }
-  ],
-  "brand-retail": [
+   },
    {
-    "t": "Reese’s reimagines Christmas traditions with Peanut Butter Tree farm",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/news/reeses-reimagines-christmas-traditions-with-peanut-butter-tree-farm/876208/",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
-    "score": 79
+    "t": "At 65, Cindy Gelber Launched a Luxury Shoe Brand With Her Family, Betting Big on the Wedge Sneaker",
+    "s": "Footwear News",
+    "u": "https://wwd.com/footwear-news/shoe-features/cindy-gelber-cynthia-richard-footwear-brand-interview-1239468740/",
+    "d": "2026-12-04",
+    "p": "P2",
+    "m": "GLOBAL",
+    "score": 66
    },
    {
     "t": "Why the post-click experience is performance marketing’s next frontier",
@@ -134,7 +116,7 @@ window.NAV_FEED = {
     "d": "2026-12-03",
     "p": "P1",
     "m": "US",
-    "score": 69
+    "score": 64
    },
    {
     "t": "More Muji Headed to the U.S.",
@@ -143,34 +125,63 @@ window.NAV_FEED = {
     "d": "2026-12-03",
     "p": "P1",
     "m": "US",
-    "score": 69
-   },
+    "score": 64
+   }
+  ],
+  "market-product": [
    {
-    "t": "ZAZA – Reinterpreting Arab Geometry Through Packaging",
-    "s": "Packaging of World",
-    "u": "https://packagingoftheworld.com/2026/12/zaza-reinterpreting-arab-geometry-through-packaging.html",
-    "d": "2026-12-02",
-    "p": "P0",
-    "m": "GLOBAL",
-    "score": 67
-   },
-   {
-    "t": "Proof that change is possible",
-    "s": "Seatrade Maritime",
-    "u": "https://www.seatrade-maritime.com/crewing/proof-that-change-is-possible",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 62
-   },
-   {
-    "t": "“Designers need to take care where they get inspiration from,” says Jaume Ramírez",
-    "s": "Dezeen 设计",
-    "u": "https://www.dezeen.com/2026/12/02/designers-jaume-ramirez-marset/",
-    "d": "2026-12-02",
+    "t": "Ulta inks multiyear partnership with NFL",
+    "s": "Retail Dive",
+    "u": "https://www.retaildive.com/news/ulta-raises-guidance-adjusts-store-hours-holidays/876435/",
+    "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 64
+    "score": 79
+   },
+   {
+    "t": "Glossy Pop Newsletter: Grand Theft Auto VI’s in-game fashion is sparking real-life influence. Plus, Glamzilla’s 2027 beauty picks",
+    "s": "Glossy",
+    "u": "https://www.glossy.co/fashion/glossy-pop-newsletter-grand-theft-auto-vis-in-game-fashion-is-becoming-a-real-life-influence-tool/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-04",
+    "p": "P1",
+    "m": "US",
+    "score": 79
+   },
+   {
+    "t": "SharkNinja reinvents hairdryer with two handles instead of one",
+    "s": "Dezeen 设计",
+    "u": "https://www.dezeen.com/2026/12/04/sharkninja-shark-jet-hairdryer/",
+    "d": "2026-12-04",
+    "p": "P1",
+    "m": "UK",
+    "score": 79
+   },
+   {
+    "t": "Instacart looks to drive more retail orders with ExtraCart",
+    "s": "Digital Commerce 360",
+    "u": "https://www.digitalcommerce360.com/2026/12/03/instacart-extracart-multi-store-ordering/",
+    "d": "2026-12-03",
+    "p": "P1",
+    "m": "US",
+    "score": 74
+   },
+   {
+    "t": "Why founders are sliding into customer inboxes this holiday season",
+    "s": "Modern Retail",
+    "u": "https://www.modernretail.co/marketing/founders-personal-emails-customer-inboxes-holiday-promos/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-03",
+    "p": "P1",
+    "m": "US",
+    "score": 74
+   },
+   {
+    "t": "Fashion Briefing: Inside Saucony’s playbook for double-digit growth in lifestyle footwear",
+    "s": "Glossy",
+    "u": "https://www.glossy.co/fashion/fashion-briefing-inside-sauconys-playbook-for-double-digit-growth-in-lifestyle-footwear/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-03",
+    "p": "P1",
+    "m": "US",
+    "score": 74
    }
   ]
  }
