@@ -1,11 +1,20 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-12-05",
- "total": 1178,
+ "updated": "2026-12-06",
+ "total": 1159,
  "source_count": 53,
  "score_min": 60,
  "by_cat": {
   "platform-channel": [
+   {
+    "t": "Transfer custom apps to merchant organizations",
+    "s": "Shopify Developer Changelog",
+    "u": "https://shopify.dev/changelog/transfer-custom-apps-to-merchant-organizations",
+    "d": "2026-12-05",
+    "p": "P1",
+    "m": "GLOBAL",
+    "score": 84
+   },
    {
     "t": "Catalog API returns shipping prices and delivery dates",
     "s": "Shopify Developer Changelog",
@@ -13,16 +22,16 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P0",
     "m": "US",
-    "score": 92
+    "score": 87
    },
    {
-    "t": "Timestamp filters match whole seconds",
-    "s": "Shopify Developer Changelog",
-    "u": "https://shopify.dev/changelog/timestamp-whole-seconds",
-    "d": "2026-12-04",
-    "p": "P0",
-    "m": "GLOBAL",
-    "score": 92
+    "t": "Icecat sues OpenAI over use of ecommerce product data",
+    "s": "Ecommerce News Europe",
+    "u": "https://ecommercenews.eu/icecat-sues-openai-over-use-of-ecommerce-product-data/",
+    "d": "2026-12-05",
+    "p": "P1",
+    "m": "EU",
+    "score": 79
    },
    {
     "t": "Apple Pay now available in more browsers on desktop",
@@ -31,7 +40,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "GLOBAL",
-    "score": 79
+    "score": 74
    },
    {
     "t": "Collect additional information when customers first sign in",
@@ -40,7 +49,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "GLOBAL",
-    "score": 79
+    "score": 74
    },
    {
     "t": "TikTok Shop Australia to launch H1 2027",
@@ -49,16 +58,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "CN",
-    "score": 79
-   },
-   {
-    "t": "Amazon European Referral and FBA fees for 2027",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/amazon-european-referral-and-fba-fees-for-2027/",
-    "d": "2026-12-04",
-    "p": "P1",
-    "m": "EU",
-    "score": 79
+    "score": 74
    }
   ],
   "compliance-fulfillment": [
@@ -69,7 +69,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P0",
     "m": "US",
-    "score": 87
+    "score": 82
    }
   ],
   "brand-retail": [
@@ -80,7 +80,16 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 83
+    "score": 78
+   },
+   {
+    "t": "Prada Group: The Robin Report Retail Miss of the Week, 12.5.26",
+    "s": "The Robin Report",
+    "u": "https://therobinreport.com/prada-group-the-robin-report-retail-miss-of-the-week-12-5-26/",
+    "d": "2026-12-05",
+    "p": "P1",
+    "m": "US",
+    "score": 69
    },
    {
     "t": "Modern Retail+ Research: A-Frame Brands, Ritual and other brands prioritize new customer acquisition this holiday season",
@@ -89,7 +98,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 73
+    "score": 68
    },
    {
     "t": "Costa Coffee opens new Heathrow Terminal 4 store, bringing an enhanced coffee experience to travellers",
@@ -98,34 +107,25 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P0",
     "m": "UK",
-    "score": 72
+    "score": 67
    },
    {
-    "t": "At 65, Cindy Gelber Launched a Luxury Shoe Brand With Her Family, Betting Big on the Wedge Sneaker",
-    "s": "Footwear News",
-    "u": "https://wwd.com/footwear-news/shoe-features/cindy-gelber-cynthia-richard-footwear-brand-interview-1239468740/",
-    "d": "2026-12-04",
+    "t": "PVH集团上季度营收同比下滑1%至22.72亿美元，盈利水平超出预期",
+    "s": "华丽志",
+    "u": "https://luxe.co/post/504346",
+    "d": "2026-12-05",
     "p": "P2",
-    "m": "GLOBAL",
-    "score": 66
+    "m": "CN",
+    "score": 49
    },
    {
-    "t": "Why the post-click experience is performance marketing’s next frontier",
-    "s": "Digiday",
-    "u": "https://digiday.com/sponsored/why-the-post-click-experience-is-performance-marketings-next-frontier/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-03",
-    "p": "P1",
+    "t": "曾以“卖一捐一”闻名的时尚鞋履品牌 Toms 被两家美国品牌管理公司联手收购",
+    "s": "华丽志",
+    "u": "https://luxe.co/post/500290",
+    "d": "2026-12-05",
+    "p": "P2",
     "m": "US",
-    "score": 64
-   },
-   {
-    "t": "More Muji Headed to the U.S.",
-    "s": "The Robin Report",
-    "u": "https://therobinreport.com/more-muji-headed-to-the-u-s/",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
-    "score": 64
+    "score": 49
    }
   ],
   "market-product": [
@@ -136,7 +136,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "score": 74
    },
    {
     "t": "Glossy Pop Newsletter: Grand Theft Auto VI’s in-game fashion is sparking real-life influence. Plus, Glamzilla’s 2027 beauty picks",
@@ -145,7 +145,7 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "score": 74
    },
    {
     "t": "SharkNinja reinvents hairdryer with two handles instead of one",
@@ -154,34 +154,34 @@ window.NAV_FEED = {
     "d": "2026-12-04",
     "p": "P1",
     "m": "UK",
-    "score": 79
+    "score": 74
    },
    {
-    "t": "Instacart looks to drive more retail orders with ExtraCart",
+    "t": "Signet’s redesigned websites outperform stores as bridal softens ahead of the holidays",
     "s": "Digital Commerce 360",
-    "u": "https://www.digitalcommerce360.com/2026/12/03/instacart-extracart-multi-store-ordering/",
-    "d": "2026-12-03",
+    "u": "https://www.digitalcommerce360.com/2026/12/04/signet-jewelers-website-redesign/",
+    "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "score": 64
    },
    {
-    "t": "Why founders are sliding into customer inboxes this holiday season",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/marketing/founders-personal-emails-customer-inboxes-holiday-promos/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-03",
-    "p": "P1",
-    "m": "US",
-    "score": 74
+    "t": "New Co-op launches to serve Bishop’s Castle",
+    "s": "Retail Times",
+    "u": "https://retailtimes.co.uk/new-co-op-launches-to-serve-bishops-castle/",
+    "d": "2026-12-05",
+    "p": "P3",
+    "m": "UK",
+    "score": 56
    },
    {
-    "t": "Fashion Briefing: Inside Saucony’s playbook for double-digit growth in lifestyle footwear",
-    "s": "Glossy",
-    "u": "https://www.glossy.co/fashion/fashion-briefing-inside-sauconys-playbook-for-double-digit-growth-in-lifestyle-footwear/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-03",
+    "t": "Influencers are changing holiday marketing: What advertisers need to know",
+    "s": "Marketing Dive",
+    "u": "https://www.marketingdive.com/news/influencers-are-changing-holiday-marketing-what-advertisers-need-to-know/876409/",
+    "d": "2026-12-04",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "score": 57
    }
   ]
  }
