@@ -1,11 +1,20 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-12-09",
- "total": 1194,
+ "updated": "2026-12-10",
+ "total": 1249,
  "source_count": 54,
  "score_min": 60,
  "by_cat": {
   "platform-channel": [
+   {
+    "t": "New custom apps must enable access to protected customer data",
+    "s": "Shopify Developer Changelog",
+    "u": "https://shopify.dev/changelog/new-custom-apps-must-enable-access-to-protected-customer-data",
+    "d": "2026-12-10",
+    "p": "P1",
+    "m": "GLOBAL",
+    "score": 84
+   },
    {
     "t": "Service account tokens can no longer read an app's client secret",
     "s": "Shopify Developer Changelog",
@@ -13,120 +22,102 @@ window.NAV_FEED = {
     "d": "2026-12-08",
     "p": "P0",
     "m": "US",
-    "score": 92
+    "score": 87
    },
    {
-    "t": "AI agents obscure advertisers’ view into customer journey data",
-    "s": "Retail Dive",
-    "u": "https://www.retaildive.com/news/ai-agents-obscure-advertisers-view-into-customer-journey-data/876402/",
-    "d": "2026-12-08",
+    "t": "Moomoo launches 24/7 US stock trading",
+    "s": "Finextra 金融科技",
+    "u": "https://www.finextra.com/pressarticle/111917/moomoo-launches-247-us-stock-trading?utm_medium=rssfinextra&utm_source=finextrafeed",
+    "d": "2026-12-09",
     "p": "P1",
     "m": "US",
-    "score": 83
+    "score": 79
    },
    {
-    "t": "LeapXpert brings governed AI agents into client WhatsApp and SMS conversations",
-    "s": "Finextra 金融科技",
-    "u": "https://www.finextra.com/pressarticle/111904/leapxpert-brings-governed-ai-agents-into-client-whatsapp-and-sms-conversations?utm_medium=rssfinextra&utm_source=finextrafeed",
-    "d": "2026-12-08",
+    "t": "Flow: New \"Evaluate data\" task",
+    "s": "Shopify 商家更新日志",
+    "u": "https://changelog.shopify.com/posts/flow-new-evaluate-data-task",
+    "d": "2026-12-09",
     "p": "P1",
     "m": "GLOBAL",
     "score": 79
    },
    {
-    "t": "Small U.S. Sellers Hire as Holiday Orders Grow on Temu",
-    "s": "Digital Commerce 360",
-    "u": "https://www.digitalcommerce360.com/2026/12/08/small-u-s-sellers-hire-as-holiday-orders-grow-on-temu/",
-    "d": "2026-12-08",
+    "t": "Claude blocked from Amazon Seller Central in browser (API still works)",
+    "s": "ChannelX",
+    "u": "https://channelx.world/2026/12/claude-blocked-from-amazon-seller-central-in-browser-api-still-works/",
+    "d": "2026-12-09",
     "p": "P1",
-    "m": "US",
+    "m": "UK",
     "score": 79
    },
    {
-    "t": "BlindPay adds Visa and Mastercard card payments for stablecoin funding",
+    "t": "Revolut adds regulated future to crypto exchange",
     "s": "Finextra 金融科技",
-    "u": "https://www.finextra.com/pressarticle/111897/blindpay-adds-visa-and-mastercard-card-payments-for-stablecoin-funding?utm_medium=rssfinextra&utm_source=finextrafeed",
-    "d": "2026-12-08",
+    "u": "https://www.finextra.com/pressarticle/111910/revolut-adds-regulated-future-to-crypto-exchange?utm_medium=rssfinextra&utm_source=finextrafeed",
+    "d": "2026-12-09",
     "p": "P1",
-    "m": "GLOBAL",
-    "score": 79
-   },
-   {
-    "t": "Brands, publishers see ChatGPT’s Business Hub as a first-party data win shrouded in uncertainty",
-    "s": "Digiday",
-    "u": "https://digiday.com/podcasts/brands-publishers-see-chatgpts-business-hub-as-a-first-party-data-win-shrouded-in-uncertainty/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-08",
-    "p": "P1",
-    "m": "US",
+    "m": "EU",
     "score": 79
    }
   ],
   "market-product": [
    {
-    "t": "DSW stumbles as consumers drag their feet",
-    "s": "Retail Dive",
-    "u": "https://www.retaildive.com/news/dsw-footwear-sales-stumble-consumers-drag-feet-Q3/876673/",
-    "d": "2026-12-08",
-    "p": "P1",
-    "m": "US",
-    "score": 79
-   },
-   {
-    "t": "How brands can turn last-minute Christmas demand into delivered orders",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/how-brands-can-turn-last-minute-christmas-demand-into-delivered-orders/",
-    "d": "2026-12-08",
-    "p": "P1",
-    "m": "UK",
-    "score": 79
-   },
-   {
-    "t": "Auge’s new identity for smash burger chain Burgez is brash, bro-ish, and blingy – that’s why it’s brilliant",
-    "s": "BP&O 品牌标识案例",
-    "u": "https://bpando.org/2026/12/08/auge-smash-burger-burgez-brand-identity/",
-    "d": "2026-12-08",
-    "p": "P1",
-    "m": "UK",
-    "score": 79
-   },
-   {
-    "t": "Ikea expands stores’ roles in fulfillment with Made4net software rollout",
+    "t": "Petco turns to ecommerce for growth as Q3 sales slow",
     "s": "Digital Commerce 360",
-    "u": "https://www.digitalcommerce360.com/2026/12/07/ikea-expands-stores-roles-in-fulfillment-with-made4net-software-rollout/",
-    "d": "2026-12-08",
+    "u": "https://www.digitalcommerce360.com/2026/12/09/petco-turns-to-ecommerce-for-growth-as-q3-sales-slow/",
+    "d": "2026-12-09",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "score": 79
    },
    {
-    "t": "Unseasonably warm weather hurt Q3 sales — was it preventable?",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/operations/unseasonably-warm-weather-hurt-q3-sales-was-it-preventable/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-07",
+    "t": "How Lowe’s is uniting loyalty, retail media and more to spur growth",
+    "s": "Marketing Dive",
+    "u": "https://www.marketingdive.com/news/how-lowes-is-uniting-loyalty-retail-media-and-more-to-spur-growth/876848/",
+    "d": "2026-12-09",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "score": 79
    },
    {
-    "t": "New Home Depot CEO Richard McPhail bets big on the $700 billion pro market",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/operations/home-depot/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-07",
+    "t": "J. Jill scales back store plans",
+    "s": "Retail Dive",
+    "u": "https://www.retaildive.com/news/jjill-scales-back-store-opening-plans-q3-earnings/876801/",
+    "d": "2026-12-09",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "score": 79
+   },
+   {
+    "t": "Why your HMRC Self Assessment Statement due 31st Jan 2027 is misleading",
+    "s": "ChannelX",
+    "u": "https://channelx.world/2026/12/why-your-hmrc-self-assessment-statement-due-31st-jan-2027-is-misleading/",
+    "d": "2026-12-09",
+    "p": "P1",
+    "m": "UK",
+    "score": 79
+   },
+   {
+    "t": "Grand Theft Auto VI’s in-game fashion is sparking real-life influence",
+    "s": "Modern Retail",
+    "u": "https://www.modernretail.co/retailers/grand-theft-auto-vis-in-game-fashion-is-sparking-real-life-influence/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-09",
+    "p": "P1",
+    "m": "US",
+    "score": 78
+   },
+   {
+    "t": "Superdrug partners with tech platform SalonIQ to power its growing network of Beauty Studios",
+    "s": "Retail Times",
+    "u": "https://retailtimes.co.uk/superdrug-partners-with-tech-platform-saloniq-to-power-its-growing-network-of-beauty-studios/",
+    "d": "2026-12-09",
+    "p": "P0",
+    "m": "UK",
+    "score": 72
    }
   ],
   "brand-retail": [
-   {
-    "t": "How to scale a consumer brand from £2m in the UK to $50m in the US",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/how-to-scale-a-consumer-brand-from-2m-in-the-uk-to-50m-in-the-us/",
-    "d": "2026-12-08",
-    "p": "P1",
-    "m": "US",
-    "score": 79
-   },
    {
     "t": "Stone surfaces and products among Antolini's designs on Dezeen Showroom",
     "s": "Dezeen 设计",
@@ -134,16 +125,16 @@ window.NAV_FEED = {
     "d": "2026-12-08",
     "p": "P1",
     "m": "UK",
-    "score": 79
+    "score": 74
    },
    {
-    "t": "House of Hackney designs \"world's first\" UV-reactive wallpaper",
-    "s": "Dezeen 设计",
-    "u": "https://www.dezeen.com/2026/12/08/house-of-hackney-worlds-first-uv-reactive-wallpaper/",
-    "d": "2026-12-08",
-    "p": "P1",
-    "m": "UK",
-    "score": 69
+    "t": "Behind the Click podcast with Richard Fähnle: What it really takes to go from D2C to DM, Rossmann and Boots",
+    "s": "Ecommerce Germany News",
+    "u": "https://ecommercegermany.com/blog/behind-the-click-podcast-with-richard-fahnle-what-it-really-takes-to-go-from-d2c-to-dm-rossmann-and-boots/",
+    "d": "2026-12-09",
+    "p": "P3",
+    "m": "DE",
+    "score": 63
    }
   ]
  }
