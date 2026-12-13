@@ -1,7 +1,7 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-12-12",
- "total": 1337,
+ "updated": "2026-12-13",
+ "total": 1333,
  "source_count": 54,
  "score_min": 60,
  "by_cat": {
@@ -13,7 +13,7 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P0",
     "m": "GLOBAL",
-    "score": 92
+    "score": 87
    },
    {
     "t": "Export your Store activity log as a CSV file",
@@ -22,16 +22,7 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "US",
-    "score": 79
-   },
-   {
-    "t": "Commerce Enables BigCommerce Merchants to Integrate UCP Across Google AI Mode & Gemini",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/commerce-enables-bigcommerce-merchants-to-integrate-ucp-across-google-ai-mode-gemini/",
-    "d": "2026-12-11",
-    "p": "P1",
-    "m": "UK",
-    "score": 78
+    "score": 74
    },
    {
     "t": "Creators drive $1B in sales on TikTok Shop during Black Friday campaign",
@@ -40,25 +31,34 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "CN",
-    "score": 73
+    "score": 68
    },
    {
-    "t": "TikTok and FIFA team up for FIFA Women’s World Cup Brazil 2027",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/tiktok-and-fifa-team-up-for-fifa-womens-world-cup-brazil-2027/",
-    "d": "2026-12-11",
-    "p": "P1",
-    "m": "BR",
-    "score": 74
-   },
-   {
-    "t": "Google adds UCP support for purchases through YouTube Ads",
+    "t": "Lowe’s outlines plans to sell some products on Walmart Marketplace",
     "s": "Digital Commerce 360",
-    "u": "https://www.digitalcommerce360.com/2026/12/10/google-adds-ucp-support-for-purchases-through-youtube-ads/",
+    "u": "https://www.digitalcommerce360.com/2026/12/11/lowes-selling-on-walmart-marketplace/",
     "d": "2026-12-11",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "score": 64
+   },
+   {
+    "t": "Goldman Sachs Scraps Bitcoin ETF",
+    "s": "PYMNTS 支付新闻",
+    "u": "https://www.pymnts.com/blockchain/bitcoin/2026/goldman-sachs-scraps-bitcoin-etf/",
+    "d": "2026-12-12",
+    "p": "P2",
+    "m": "US",
+    "score": 61
+   },
+   {
+    "t": "Meta Is Spending Big to Market Muse. Growth Has Stalled Anyway",
+    "s": "Adweek",
+    "u": "https://www.adweek.com/media/meta-is-spending-big-to-market-muse-growth-has-stalled-anyway/",
+    "d": "2026-12-11",
+    "p": "P2",
+    "m": "US",
+    "score": 61
    }
   ],
   "brand-retail": [
@@ -69,7 +69,7 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "GLOBAL",
-    "score": 84
+    "score": 79
    },
    {
     "t": "L.L. Bean exits Japan and Vera Bradley raises outlook",
@@ -78,7 +78,7 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "JP",
-    "score": 79
+    "score": 74
    },
    {
     "t": "Campaign Trail: Dunkin’ brings funky flavor to at-home coffee category",
@@ -87,16 +87,16 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "score": 74
    },
    {
-    "t": "Luxury Briefing: Luxury fashion’s new buyers are betting on a market in crisis",
-    "s": "Glossy",
-    "u": "https://www.glossy.co/fashion/luxury/luxury-briefing-luxury-fashion-new-owners-frasers-marc-jacobs/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-11",
-    "p": "P1",
-    "m": "US",
-    "score": 74
+    "t": "WUKA launches gingham period pants for mums and daughters",
+    "s": "Retail Times",
+    "u": "https://retailtimes.co.uk/wuka-launches-gingham-period-pants-for-mums-and-daughters/",
+    "d": "2026-12-12",
+    "p": "P3",
+    "m": "UK",
+    "score": 56
    },
    {
     "t": "Samsung Electronics and Adyen expand partnershp",
@@ -105,16 +105,16 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "US",
-    "score": 62
+    "score": 57
    },
    {
-    "t": "Who is Maya Bird-Murphy? Meet the architect Jeanne Gang says will shape the next 20 years",
-    "s": "Dezeen 设计",
-    "u": "https://www.dezeen.com/2026/12/11/maya-bird-murphy-jeanne-gang-20x20-interview/",
+    "t": "Little Caesars deepens NFL sponsorship as it builds global brand platform",
+    "s": "Marketing Dive",
+    "u": "https://www.marketingdive.com/news/little-caesars-deepens-nfl-sponsorship-as-it-builds-global-brand-platform/877055/",
     "d": "2026-12-11",
     "p": "P1",
-    "m": "UK",
-    "score": 62
+    "m": "US",
+    "score": 57
    }
   ],
   "market-product": [
@@ -125,7 +125,7 @@ window.NAV_FEED = {
     "d": "2026-12-12",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "score": 74
    },
    {
     "t": "Douglas online sales drove revenue growth",
@@ -134,34 +134,16 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P1",
     "m": "US",
-    "score": 79
-   },
-   {
-    "t": "Sociable: YouTube launches platform insights dashboard",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/news/youtube-launches-platform-insights-dashboard/876990/",
-    "d": "2026-12-10",
-    "p": "P1",
-    "m": "US",
     "score": 74
    },
    {
-    "t": "Indonesian coal exports may fall further after 10% drop",
-    "s": "Seatrade Maritime",
-    "u": "https://www.seatrade-maritime.com/dry-bulk/indonesian-coal-exports-may-fall-further-after-10-drop",
-    "d": "2026-12-10",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 74
-   },
-   {
-    "t": "What Grand Theft Auto VI’s sexy Miami clothes say about the fashion trends today",
-    "s": "Glossy",
-    "u": "https://www.glossy.co/podcasts/what-grand-theft-auto-vis-sexy-miami-clothes-say-about-the-fashion-trends-today/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+    "t": "Callen&#8217;s Renan Molin Designs Campaigns and Backpacks",
+    "s": "Adweek",
+    "u": "https://www.adweek.com/agencies/callens-renan-molin-designs-campaigns-and-backpacks/",
     "d": "2026-12-11",
-    "p": "P1",
+    "p": "P2",
     "m": "US",
-    "score": 64
+    "score": 51
    }
   ],
   "compliance-fulfillment": [
@@ -172,7 +154,7 @@ window.NAV_FEED = {
     "d": "2026-12-11",
     "p": "P0",
     "m": "GLOBAL",
-    "score": 79
+    "score": 74
    }
   ]
  }
