@@ -1,122 +1,93 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-12-14",
- "total": 1357,
+ "updated": "2026-12-15",
+ "total": 1439,
  "source_count": 54,
  "score_min": 60,
  "by_cat": {
   "platform-channel": [
    {
-    "t": "The holiday shopper who never visits your website",
-    "s": "Retail Dive",
-    "u": "https://www.retaildive.com/spons/the-holiday-shopper-who-never-visits-your-website/877099/",
+    "t": "Resolved market metafields on Localization in API version 2027-01",
+    "s": "Shopify Developer Changelog",
+    "u": "https://shopify.dev/changelog/resolved-market-metafields-on-localization-in-api-version-2027-01",
+    "d": "2026-12-14",
+    "p": "P0",
+    "m": "US",
+    "score": 92
+   },
+   {
+    "t": "Customer's last order now respects your app's order access scopes",
+    "s": "Shopify Developer Changelog",
+    "u": "https://shopify.dev/changelog/customer-last-order-now-respects-the-callers-order-access-scopes",
+    "d": "2026-12-14",
+    "p": "P1",
+    "m": "GLOBAL",
+    "score": 84
+   },
+   {
+    "t": "Amazon and Santander launch BNPL options in Ireland",
+    "s": "Finextra 金融科技",
+    "u": "https://www.finextra.com/newsarticle/48895/amazon-and-santander-launch-bnpl-options-in-ireland?utm_medium=rssfinextra&utm_source=finextrafeed",
     "d": "2026-12-14",
     "p": "P1",
     "m": "US",
+    "score": 83
+   },
+   {
+    "t": "TikTok Shop Account Health Rating update",
+    "s": "ChannelX",
+    "u": "https://channelx.world/2026/12/tiktok-shop-account-health-rating-update/",
+    "d": "2026-12-15",
+    "p": "P1",
+    "m": "CN",
     "score": 79
    },
    {
-    "t": "Marketing’s next advantage is better decisions and AI alone won’t make them",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/spons/marketings-next-advantage-is-better-decisions-and-ai-alone-wont-make-them/876495/",
-    "d": "2026-12-14",
-    "p": "P1",
-    "m": "US",
-    "score": 69
-   },
-   {
-    "t": "Live Economy World – the new community for live commerce launches in London",
+    "t": "Comet comeback smashes expectations as relaunch tops £200m run rate",
     "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/live-economy-world-the-new-community-for-live-commerce-launches-in-london/",
-    "d": "2026-12-14",
+    "u": "https://channelx.world/2026/12/comet-comeback-smashes-expectations-as-relaunch-tops-200m-run-rate/",
+    "d": "2026-12-15",
     "p": "P1",
     "m": "UK",
-    "score": 69
+    "score": 79
    },
    {
-    "t": "Utilities Pay the Price for Bills Customers Don’t Understand",
-    "s": "PYMNTS 支付新闻",
-    "u": "https://www.pymnts.com/consumer-insights/2026/utilities-pay-the-price-for-bills-customers-dont-understand/",
-    "d": "2026-12-14",
-    "p": "P2",
-    "m": "US",
-    "score": 66
-   },
-   {
-    "t": "Only 4 in 10 Commerce Companies Automatically Retry Declined Payments",
-    "s": "PYMNTS 支付新闻",
-    "u": "https://www.pymnts.com/commerce/2026/only-4-in-10-commerce-companies-automatically-retry-declined-payments/",
-    "d": "2026-12-14",
-    "p": "P2",
-    "m": "US",
-    "score": 66
-   },
-   {
-    "t": "海外短剧周报：一周上新13万部创新高，九州小程序登顶素材增长榜，“萌宝厨神”剧空降TikTok榜4",
-    "s": "白鲸出海",
-    "u": "http://www.baijing.cn/article/57705",
-    "d": "2026-12-14",
-    "p": "P2",
-    "m": "CN",
-    "score": 66
-   }
-  ],
-  "market-product": [
-   {
-    "t": "6 email marketing trends that will define 2027",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/spons/6-email-marketing-trends-that-will-define-2027/877131/",
+    "t": "What defending against AI fraud looks like in 2026",
+    "s": "Digital Commerce 360",
+    "u": "https://www.digitalcommerce360.com/2026/12/14/defending-against-ai-fraud/",
     "d": "2026-12-14",
     "p": "P1",
     "m": "US",
     "score": 79
-   },
-   {
-    "t": "Why retail is positioned to win the flexible credential opportunity",
-    "s": "Retail Dive",
-    "u": "https://www.retaildive.com/spons/why-retail-is-positioned-to-win-the-flexible-credential-opportunity-3/876466/",
-    "d": "2026-12-14",
-    "p": "P1",
-    "m": "US",
-    "score": 69
-   },
-   {
-    "t": "How M.M.LaFleur uses Slack for customer engagement and IRL events",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/marketing/how-m-m-lafleur-uses-slack-for-customer-engagement-and-irl-events/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-14",
-    "p": "P1",
-    "m": "US",
-    "score": 69
-   },
-   {
-    "t": "Member Brief: Exile Stack",
-    "s": "2PM",
-    "u": "https://2pml.com/2026/12/13/exile-stack/",
-    "d": "2026-12-14",
-    "p": "P2",
-    "m": "US",
-    "score": 56
    }
   ],
   "brand-retail": [
    {
-    "t": "The $300 blankets taking over your feed",
+    "t": "New York or Nowhere moves into Rockefeller Center, leaning into its popularity with tourists",
     "s": "Modern Retail",
-    "u": "https://www.modernretail.co/marketing/the-300-blankets-taking-over-your-feed/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-14",
+    "u": "https://www.modernretail.co/marketing/new-york-or-nowhere-moves-into-rockefeller-center-leaning-into-its-popularity-with-tourists/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-15",
     "p": "P1",
     "m": "US",
-    "score": 69
+    "score": 79
    },
    {
-    "t": "New York or Nowhere moves into Rockefeller Center, aiming to win over locals and visitors",
+    "t": "Glossy 50 2026: The people who shaped fashion and beauty this year",
     "s": "Glossy",
-    "u": "https://www.glossy.co/fashion/new-york-or-nowhere-moves-into-rockefeller-center-aiming-to-win-over-locals-and-visitors/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+    "u": "https://www.glossy.co/announcement/glossy-50-2026-the-people-who-shaped-fashion-and-beauty-this-year/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
     "d": "2026-12-14",
     "p": "P1",
     "m": "US",
-    "score": 69
+    "score": 79
+   },
+   {
+    "t": "USA Fencing is courting luxury brands ahead of the 2028 Olympics",
+    "s": "Glossy",
+    "u": "https://www.glossy.co/fashion/usa-fencing-luxury-brands-2028-olympics/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+    "d": "2026-12-15",
+    "p": "P1",
+    "m": "US",
+    "score": 62
    },
    {
     "t": "Fisher & Paykel takes garment care beyond the laundry with Minimal Style collection",
@@ -125,34 +96,63 @@ window.NAV_FEED = {
     "d": "2026-12-14",
     "p": "P1",
     "m": "UK",
-    "score": 69
+    "score": 64
+   }
+  ],
+  "market-product": [
+   {
+    "t": "State Farm’s talking stanchion pad returns to support basketball marketing",
+    "s": "Marketing Dive",
+    "u": "https://www.marketingdive.com/news/state-farms-talking-stanchion-pad-returns-to-support-basketball-marketing/877203/",
+    "d": "2026-12-14",
+    "p": "P1",
+    "m": "US",
+    "score": 79
    },
    {
-    "t": "Zenpack Designs Refillable Compacts Using Sustainable Materials For Boomii",
-    "s": "The Dieline 包装设计",
-    "u": "https://thedieline.com/zenpack-designs-refillable-compacts-using-sustainable-materials-for-boomii/",
+    "t": "Dollar General’s SKU cuts hit 1,600",
+    "s": "Retail Dive",
+    "u": "https://www.retaildive.com/news/dollar-generals-sku-cuts-hit-1600/876797/",
     "d": "2026-12-14",
+    "p": "P1",
+    "m": "US",
+    "score": 73
+   },
+   {
+    "t": "6 email marketing trends that will define 2027",
+    "s": "Marketing Dive",
+    "u": "https://www.marketingdive.com/spons/6-email-marketing-trends-that-will-define-2027/877131/",
+    "d": "2026-12-14",
+    "p": "P1",
+    "m": "US",
+    "score": 74
+   },
+   {
+    "t": "2026欧洲电商观察报告：市场规模、消费习惯与监管趋势分析",
+    "s": "白鲸出海",
+    "u": "http://www.baijing.cn/article/57721",
+    "d": "2026-12-15",
     "p": "P2",
-    "m": "GLOBAL",
+    "m": "EU",
     "score": 66
    },
    {
-    "t": "Drake’s Nocta Brand Is Getting a New Collaboration on One of Nike’s Classic Air Max Models",
+    "t": "As Consumers Demand Value, Retailers Are Resorting to More Promotions This Holiday Season",
     "s": "Footwear News",
-    "u": "https://wwd.com/footwear-news/sneaker-news/nocta-nike-air-max-bw-black-white-release-date-iw7854-001-1239493301/",
-    "d": "2026-12-13",
+    "u": "https://wwd.com/footwear-news/shoe-industry-news/boot-sales-consumer-spending-retailers-promotions-sales-1239496706/",
+    "d": "2026-12-14",
     "p": "P2",
-    "m": "GLOBAL",
+    "m": "US",
     "score": 66
    },
    {
-    "t": "KAMAKURA — In Praise of the Pause",
-    "s": "Packaging of World",
-    "u": "https://packagingoftheworld.com/2026/12/kamakura-in-praise-of-the-pause.html",
+    "t": "How Urban Outfitters Is Attracting New Footwear Fans With Adidas Originals Relaunch and More Gen Z-centric Moves",
+    "s": "Footwear News",
+    "u": "https://wwd.com/footwear-news/shoe-features/urban-outfitters-adidas-originals-relaunch-interview-1239497732/",
     "d": "2026-12-14",
-    "p": "P3",
-    "m": "GLOBAL",
-    "score": 56
+    "p": "P2",
+    "m": "JP",
+    "score": 66
    }
   ]
  }
