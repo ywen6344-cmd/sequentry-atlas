@@ -3,7 +3,7 @@
 // added: 该条收录日期。baseline(=2026-06-16) 为存量基线；新增条目盖当天日期。
 //   「最近收录」只显示 added 晚于 baseline 的条目，避免被 264 条存量刷屏。
 window.NAV_DATA = {
-  "updated": "2026-06-16",
+  "updated": "2026-12-16",
   "baseline": "2026-06-16",
   "categories": [
     {

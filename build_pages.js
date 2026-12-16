@@ -120,23 +120,27 @@ function head(o){
 <meta property="og:image" content="${BASE_URL}/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${BASE_URL}/assets/og-cover.png">
-<link rel="icon" type="image/svg+xml" href="${o.pre}assets/sequentry-graphite-app-icon-light.svg">
+<meta name="theme-color" content="#0A2133">
+<link rel="icon" type="image/svg+xml" href="${o.pre}assets/brand/icons/favicon-atlas.svg?v=4.0">
+<link rel="apple-touch-icon" href="${o.pre}assets/brand/icons/atlas-apple-touch-icon.png?v=4.0">
 <link rel="stylesheet" href="${o.pre}pages.css">
+<script>(function(){try{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
 <script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xaaa1cqss1");</script>
 </head><body>`;
 }
 function topbar(pre){
   return `<header class="site-top"><div class="wrap">
-<a class="site-brand" href="${pre}index.html"><img src="${pre}assets/sequentry-graphite-mark-primary.svg" alt="" aria-hidden="true"><b>序引海图</b><span>Sequentry&nbsp;Atlas</span></a>
-<a class="to-app" href="${pre}index.html">打开导航 →</a>
+<a class="site-brand" href="${pre}index.html"><img class="brand-mark-light" src="${pre}assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="" aria-hidden="true"><img class="brand-mark-dark" src="${pre}assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="" aria-hidden="true"><b>序引海图</b><span>Sequentry&nbsp;Atlas</span></a>
+<nav class="site-nav"><a class="nav-link" href="${pre}briefs/">信号中心</a><a class="nav-link" href="${pre}markets/">全球市场</a><a class="nav-link" href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a><button class="theme-btn" id="pageThemeToggle" type="button" aria-label="切换日航/夜航主题"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg><span id="pageThemeLabel">夜航</span></button><a class="to-app" href="${pre}index.html">打开导航 →</a></nav>
 </div></header>`;
 }
 function footer(pre){
   return `<footer><div class="wrap">
-<div><a href="${pre}index.html">序引海图</a> · 品牌出海的工具海图 · <a href="${pre}guides/">出海指南</a> · <a href="${pre}standards.html">收录与评估标准</a></div>
-<div class="cp">© 2026 序引效能（Sequentry）</div>
+<div><a href="${pre}index.html">序引海图</a> · 品牌出海的工具海图 · <a href="${pre}briefs/">信号中心</a> · <a href="${pre}guides/">出海指南</a> · <a href="${pre}standards.html">收录与评估标准</a></div>
+<div class="cp">© 2026 序引延航（Sequentry）</div>
 </div></footer>
+<script>(function(){var b=document.getElementById("pageThemeToggle"),l=document.getElementById("pageThemeLabel");function s(){if(l)l.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}s();if(b)b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark";if(d)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme="dark";try{localStorage.setItem("sq_atlas_theme",d?"light":"dark");}catch(e){}s();});})();</script>
 <script defer src="${pre}analytics-events.js"></script>
 </body></html>`;
 }
@@ -234,8 +238,8 @@ function buildGuide(g){
       {"@type":"ListItem","position":2,"name":"出海指南","item":BASE_URL+'/guides/'},
       {"@type":"ListItem","position":3,"name":g.title,"item":BASE_URL+p}]},
     {"@type":"Article","headline":g.title,"description":desc,"datePublished":g.date||TODAY,"dateModified":g.date||TODAY,
-     "author":{"@type":"Organization","name":"序引效能（Sequentry）","url":"https://www.sequentry.com/"},
-     "publisher":{"@type":"Organization","name":"序引效能（Sequentry）","logo":BASE_URL+'/assets/sequentry-graphite-app-icon-light.svg'},
+     "author":{"@type":"Organization","name":"序引延航（Sequentry）","url":"https://www.sequentry.com/"},
+     "publisher":{"@type":"Organization","name":"序引延航（Sequentry）","logo":BASE_URL+'/assets/brand/icons/atlas-icon-512.png'},
      "image":BASE_URL+'/assets/og-cover.png',"mainEntityOfPage":BASE_URL+p,"inLanguage":"zh-CN"}
   ]};
   const rels=[];
@@ -247,7 +251,7 @@ function buildGuide(g){
     `<div class="wrap"><nav class="crumb"><a href="${pre}index.html">序引海图</a><span>/</span><a href="../">出海指南</a><span>/</span>${esc(g.title)}</nav>
 <main>
 <div class="guide-head"><h1>${esc(g.title)}</h1></div>
-<div class="guide-date">${esc(g.date||'')}　·　序引效能（Sequentry）</div>
+<div class="guide-date">${esc(g.date||'')}　·　序引延航（Sequentry）</div>
 ${tpl}
 <article class="prose">${g.bodyHtml}</article>
 ${relHtml}
@@ -274,7 +278,7 @@ function buildHub(kind, items){
 function buildGuidesHub(guides){
   const p='/guides/', pre='../';
   const title='出海指南 · 品牌出海怎么做 · 序引海图';
-  const desc='序引海图的出海指南：分市场、分环节的实操与判断——平台怎么选、合规怎么过、坑在哪。序引效能（Sequentry）出品。';
+  const desc='序引海图的出海指南：分市场、分环节的实操与判断——平台怎么选、合规怎么过、坑在哪。序引延航（Sequentry）出品。';
   const jsonld={"@context":"https://schema.org","@type":"CollectionPage","name":title,"url":BASE_URL+p,"isPartOf":{"@type":"WebSite","name":"序引海图 Sequentry Atlas","url":BASE_URL+'/'}};
   const list = guides.length
     ? `<div class="guide-list">${guides.map(g=>`<a class="guide-item" href="${esc(g.slug)}/"><strong>${esc(g.title)}</strong><p>${esc(g.description)}</p><div class="d">${esc(g.date)}</div></a>`).join('')}</div>`
@@ -301,6 +305,7 @@ buildGuidesHub(guidePages);
 /* ---- sitemap ---- */
 const urls = [
   {loc:'/', freq:'daily', pri:'1.0'},
+  {loc:'/briefs/', freq:'daily', pri:'0.9'},
   {loc:'/standards.html', freq:'monthly', pri:'0.6'},
   {loc:'/markets/', freq:'weekly', pri:'0.8'},
   {loc:'/categories/', freq:'weekly', pri:'0.8'},

@@ -1,22 +1,13 @@
 $ErrorActionPreference = 'Stop'
 
 $atlas = $PSScriptRoot
-$desktop = [Environment]::GetFolderPath('Desktop')
-$collector = Get-ChildItem -LiteralPath $desktop -Directory -ErrorAction SilentlyContinue |
-    ForEach-Object {
-        $candidate = Join-Path $_.FullName 'feed-collectors-v2'
-        if (Test-Path -LiteralPath (Join-Path $candidate 'run_daily.ps1')) {
-            Get-Item -LiteralPath $candidate
-        }
-    } |
-    Select-Object -First 1
-
-if (-not $collector) {
-    Write-Error 'feed-collectors-v2 was not found under Desktop.'
+$collectorPath = Join-Path $atlas '..\pipeline'
+if (-not (Test-Path -LiteralPath (Join-Path $collectorPath 'run_daily.ps1'))) {
+    Write-Error "pipeline was not found at $collectorPath"
     exit 1
 }
 
-$collectorRoot = $collector.FullName
+$collectorRoot = (Resolve-Path -LiteralPath $collectorPath).Path
 $collectorPython = Join-Path $collectorRoot '.venv\Scripts\python.exe'
 if (-not (Test-Path -LiteralPath $collectorPython)) {
     Write-Error "Collector Python was not found: $collectorPython"

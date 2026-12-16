@@ -16,17 +16,16 @@
 <meta name="twitter:image" content="https://atlas.sequentry.com/assets/og-cover.png">
 <link rel="canonical" href="https://atlas.sequentry.com/standards.html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"序引海图","item":"https://atlas.sequentry.com/"},{"@type":"ListItem","position":2,"name":"收录与评估标准","item":"https://atlas.sequentry.com/standards.html"}]}</script>
-<link rel="icon" type="image/svg+xml" href="./assets/sequentry-graphite-app-icon-light.svg">
-<link rel="apple-touch-icon" href="./assets/sequentry-graphite-app-icon-light.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A2133">
+<link rel="icon" type="image/svg+xml" href="./assets/brand/icons/favicon-atlas.svg?v=4.0">
+<link rel="apple-touch-icon" href="./assets/brand/icons/atlas-apple-touch-icon.png?v=4.0">
+<script>(function(){try{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
 <style>
-:root{--bg:#FAFAFA;--paper:#FFFFFF;--panel:#F4F6F8;--ink:#0F172A;--deep:#1F2937;--muted:#6B7280;--light:#9CA3AF;--line:rgba(15,23,42,.09);--line-strong:rgba(15,23,42,.18);--blue:#1E40AF;--red:#B91C1C;--radius:8px;--sans:Inter,"Noto Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;--serif:Fraunces,"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;--mono:"JetBrains Mono","SF Mono",Consolas,Monaco,monospace}
+:root{--bg:#F8F7F4;--paper:#FFFFFF;--panel:#F2F1EC;--ink:#0A2133;--deep:#0E1D2B;--muted:#586B7A;--light:#7C8E9B;--line:rgba(10,33,51,.10);--line-strong:rgba(10,33,51,.22);--blue:#1A4BB8;--red:#BD4825;--radius:8px;--sans:"Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;--serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;--mono:"Geist Mono","JetBrains Mono","SF Mono",Consolas,Monaco,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;background-image:url("data:image/svg+xml,%3Csvg width='22' height='22' viewBox='0 0 22 22' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1.2' cy='1.2' r='1' fill='%230F172A' fill-opacity='0.04'/%3E%3C/svg%3E")}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.top{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:10;background:rgba(248,247,244,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{width:min(1120px,calc(100% - 36px));height:64px;margin:0 auto;display:flex;align-items:center;gap:16px}
 .brand{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:11px;margin-right:auto}
 .brand img{width:40px;height:auto;display:block}
@@ -59,12 +58,22 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.22;margin:0 0 12px;font
 .notice{border-left:3px solid var(--red);background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 8px 8px 0;padding:14px 15px;color:var(--deep);font-size:13px;line-height:1.7}
 .foot{margin-top:28px;color:var(--light);font:11px/1.6 var(--mono);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media(max-width:760px){.top-in{height:auto;padding:12px 0;align-items:flex-start}.grid,.cards{grid-template-columns:1fr}.rule{grid-template-columns:1fr}h1{font-size:30px}.hero,.section{padding:18px}}
+.brand img.brand-mark-dark{display:none}:root[data-theme="dark"] .brand img.brand-mark-light{display:none}:root[data-theme="dark"] .brand img.brand-mark-dark{display:block}
+.theme-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;background:var(--paper);padding:8px 10px;color:var(--muted);font:11px/1 var(--mono);cursor:pointer}
+.theme-btn:hover{border-color:var(--blue);color:var(--blue)}
+.theme-btn svg{width:12px;height:12px;flex:none}.theme-btn .ic-sun{display:none}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:none}:root[data-theme="dark"] .theme-btn .ic-sun{display:block}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0A2133;--paper:#112D43;--panel:#0D2538;--ink:#F5F3EC;--deep:#D7E2EB;--muted:#90A7B9;--light:#6D869A;--line:rgba(245,243,236,.11);--line-strong:rgba(245,243,236,.24);--blue:#7EA3FF;--red:#FF9D73}
+:root[data-theme="dark"] .top{background:rgba(10,33,51,.93)}
+:root[data-theme="dark"] .section{background:rgba(17,45,67,.72)}
+:root[data-theme="dark"] .notice{background:#0D2538}
+:root[data-theme="dark"] .theme-btn{border-color:rgba(223,192,146,.32);background:rgba(223,192,146,.10);color:#DFC092}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="brand" href="./index.html"><img src="./assets/sequentry-graphite-mark-primary.svg" alt="" aria-hidden="true"><span class="brand-copy"><strong>序引海图</strong><span>Sequentry Atlas</span></span></a>
-  <nav class="nav"><a href="./index.html">返回导航</a></nav>
+  <a class="brand" href="./index.html"><img class="brand-mark-light" src="./assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="" aria-hidden="true"><img class="brand-mark-dark" src="./assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="" aria-hidden="true"><span class="brand-copy"><strong>序引海图</strong><span>Sequentry Atlas</span></span></a>
+  <nav class="nav"><a href="./briefs/">信号中心</a><a href="./index.html">返回导航</a><button class="theme-btn" id="stdThemeToggle" type="button" aria-label="切换日航/夜航主题"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg><span id="stdThemeLabel">夜航</span></button></nav>
 </div></header>
 <main class="wrap">
   <section class="hero">
@@ -105,7 +114,8 @@ h2{font-family:var(--serif);font-size:23px;line-height:1.22;margin:0 0 12px;font
     <div class="notice">不收录无法验证来源、强诱导套利、以规避平台规则为核心卖点、付费排名伪装评测、长期失效或安全风险不可控的入口。确有研究价值的高风险主题，只以“风险识别”和“边界提示”的方式呈现。</div>
   </section>
 
-  <div class="foot"><span>© 2026 序引效能（Sequentry）</span><span>Systematic Entry, Engineered.</span></div>
+  <div class="foot"><span>© 2026 序引延航（Sequentry）· 序引海图 Sequentry Atlas</span></div>
 </main>
+<script>(function(){var b=document.getElementById("stdThemeToggle"),l=document.getElementById("stdThemeLabel");function s(){if(l)l.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}s();if(b)b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark";if(d)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme="dark";try{localStorage.setItem("sq_atlas_theme",d?"light":"dark");}catch(e){}s();});})();</script>
 </body>
 </html>

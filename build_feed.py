@@ -9,7 +9,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-SRC = r"C:\Users\延航\Desktop\sequentry-跨境资讯平台\feed-collectors-v2\briefing.json"
+SRC = Path(__file__).resolve().parent.parent / "pipeline" / "briefing.json"
 SIGNALS = Path(SRC).with_name("signals.json")
 TITLE_CACHE = Path(SRC).with_name("title_cache.json")
 BRIEF_CACHE = Path(SRC).with_name("briefing_cache.json")
@@ -109,19 +109,24 @@ if SIGNALS.exists():
         if signal_url:
             signal_by_url[signal_url] = signal
 
+title_cache = json.loads(TITLE_CACHE.read_text(encoding="utf-8")) if TITLE_CACHE.exists() else {}
+brief_cache = json.loads(BRIEF_CACHE.read_text(encoding="utf-8")) if BRIEF_CACHE.exists() else {}
+
 by = {}
 featured_items = []
 seen = set()
 for it in b.get("items", []):
     cat = THEME2CAT.get(it.get("theme"))
-    title = it.get("title_cn") or it.get("title_src") or ""
     url = it.get("url") or ""
+    signal = signal_by_url.get(canonical_url(url))
+    sig_id = str((signal or {}).get("id") or "")
+    cached_t = title_cache.get(sig_id) if sig_id else ""
+    title = (cached_t if isinstance(cached_t, str) and cached_t.strip() else "") or it.get("title_cn") or it.get("title_src") or ""
     key = normalized_title(it)
     if not cat or not title or not url or not key or key in seen:
         continue
     if not relevant_to_category(it, cat):
         continue
-    signal = signal_by_url.get(canonical_url(url))
     if signal and signal.get("date_known") is False:
         continue
     seen.add(key)
@@ -158,8 +163,6 @@ for it in b.get("items", []):
 
 # 信号中心读取完整合格库存，而不是只读取 briefing.json 的 30 条精选。
 # 低于 60 分和日期不可信的条目仍保留在采集器，但不进入公开信号流。
-title_cache = json.loads(TITLE_CACHE.read_text(encoding="utf-8")) if TITLE_CACHE.exists() else {}
-brief_cache = json.loads(BRIEF_CACHE.read_text(encoding="utf-8")) if BRIEF_CACHE.exists() else {}
 featured_urls = {canonical_url(item.get("original_url")) for item in featured_items}
 commerce_items = []
 full_seen = set()
@@ -212,12 +215,41 @@ commerce_items.sort(
     reverse=True,
 )
 
+# 首页「今日雷达」中文高优精选池：优先中文标题、剔除与跨境无关的纯本土行政杂项、限制单信源刷屏
+NOISE_CN = ("养老金", "信托、结算与遗产", "共享工作空间", "自我评估商业软件", "自动信息交换")
+zh_candidates = [
+    item for item in commerce_items
+    if re.search(r"[\u4e00-\u9fff]", item.get("title") or "")
+    and not any(tok in (item.get("title") or "") for tok in NOISE_CN)
+]
+curated_zh = []
+src_quota = {}
+for item in zh_candidates:
+    src_name = item.get("source") or "行业信源"
+    if src_quota.get(src_name, 0) >= 3:
+        continue
+    src_quota[src_name] = src_quota.get(src_name, 0) + 1
+    curated_zh.append({
+        "t": item.get("title", ""),
+        "s": src_name,
+        "u": item.get("original_url", ""),
+        "d": item.get("published_at", ""),
+        "p": item.get("priority", ""),
+        "m": item.get("market", ""),
+        "cat": item.get("category", ""),
+        "score": item.get("internal_score"),
+    })
+    if len(curated_zh) >= 12:
+        break
+
 updated = (b.get("generated_at") or "")[:10] or "—"
 data = {
     "updated": updated,
     "total": len(commerce_items),
     "source_count": len({item.get("source_id") for item in commerce_items if item.get("source_id")}),
     "score_min": FULL_SCORE_MIN,
+    "overview": clean_summary(b.get("overview") or "", max_chars=520),
+    "curated": curated_zh,
     "by_cat": by,
 }
 out  = "// 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。\n"

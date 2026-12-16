@@ -81,10 +81,13 @@ def build_payload() -> dict:
         ),
         reverse=True,
     )
+    commerce_ts = commerce.get("generated_at", "")
+    aihot_ts = aihot.get("fetched_at", "")
+    latest_ts = max([t for t in (commerce_ts, aihot_ts) if t], default="")
     return {
-        "generated_at": aihot.get("fetched_at") or commerce.get("generated_at") or "",
-        "aihot_updated_at": aihot.get("fetched_at", ""),
-        "commerce_updated_at": commerce.get("generated_at", ""),
+        "generated_at": latest_ts,
+        "aihot_updated_at": aihot_ts,
+        "commerce_updated_at": commerce_ts,
         "aihot_stale": bool(aihot.get("stale")),
         "hot_topics": aihot.get("hot_topics", []),
         "commerce_total": commerce.get("count", 0),
@@ -102,214 +105,293 @@ def build_html(payload: dict) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="序引信号中心：AI 动态、跨境政策与市场信号的每日聚合。">
-  <title>信号中心｜序引 SEQUENTRY</title>
+  <meta name="description" content="序引海图信号中心：AI 动态、跨境政策与市场经营信号的每日聚合，由序引延航（Sequentry）维护。">
+  <meta name="theme-color" content="#0A2133">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/icons/favicon-atlas.svg?v=4.0">
+  <link rel="apple-touch-icon" href="../assets/brand/icons/atlas-apple-touch-icon.png?v=4.0">
+  <link rel="stylesheet" href="../assets/brand/tokens/brand-tokens.css">
+  <script>(function(){{try{{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
+  <title>信号中心 · 序引海图 Sequentry Atlas</title>
   <style>
-    :root{{--ink:#0B0C0E;--graphite:#596579;--muted:#7A8494;--line:#D8DEE7;--panel:#EEF2F6;--bg:#F5F7FA;--paper:#FFF;--blue:#2859FF;--red:#C43B32;--cat-platform:#2F4B6E;--cat-brand:#2F6E5B;--cat-market:#8A5A25;--cat-compliance:#B0341F;--cat-ops:#5D6A2C;--header:64px}}
+    :root{{--ink:#0A2133;--ink-2:#475A69;--muted:#607382;--light:#7F919E;--line:rgba(10,33,51,.10);--line-strong:rgba(10,33,51,.22);--panel:#F2F1EC;--bg:#F8F7F4;--paper:#FFFFFF;--blue:#1A4BB8;--signal:#BD4825;--foil:#DFC092;--ai:#0D7A70;--red:#BD4825;--cat-platform:#1A4BB8;--cat-brand:#0D7A70;--cat-market:#945912;--cat-compliance:#BD4825;--cat-ops:#475A69;--header:60px}}
     *{{box-sizing:border-box}}
-    html{{scroll-behavior:smooth}}
-    body{{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"SF Pro Display","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}}
+    html{{scroll-behavior:smooth;background:var(--bg)}}
+    body{{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
     a{{color:inherit}}
     button,input,select{{font:inherit}}
-    .mono{{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}}
-    .topbar{{height:var(--header);display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(245,247,250,.96);position:sticky;top:0;z-index:20}}
-    .topbar-inner{{width:min(1480px,calc(100% - 40px));margin:auto;display:flex;align-items:center;gap:24px}}
+    .mono{{font-family:"Geist Mono","JetBrains Mono","SFMono-Regular",Consolas,monospace}}
+    .brand img.brand-mark-dark{{display:none}}
+    :root[data-theme="dark"] .brand img.brand-mark-light{{display:none}}
+    :root[data-theme="dark"] .brand img.brand-mark-dark{{display:block}}
+
+    /* 顶栏（与首页 SaaS App Shell 统一） */
+    .topbar{{height:var(--header);display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(248,247,244,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}}
+    .topbar-inner{{width:100%;padding:0 22px;display:flex;align-items:center;gap:20px}}
     .brand{{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:max-content}}
-    .brand img{{width:28px;height:28px}}
-    .brand-copy{{display:flex;align-items:baseline;gap:7px;font-weight:780;letter-spacing:-.02em}}
-    .brand-copy small{{font-size:9px;letter-spacing:.14em;color:var(--graphite)}}
+    .brand img{{width:32px;height:32px;display:block}}
+    .brand-copy{{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--ink)}}
+    .brand-copy small{{font-size:10px;letter-spacing:.14em;color:var(--muted);font-family:"Geist Mono","JetBrains Mono",Consolas,monospace;font-weight:500}}
     .topnav{{margin-left:auto;display:flex;gap:6px;align-items:center}}
-    .topnav a{{text-decoration:none;color:var(--graphite);font-size:13px;padding:8px 10px;border:1px solid transparent}}
-    .topnav a[aria-current="page"],.topnav a:hover{{color:var(--blue);border-color:var(--line);background:var(--paper)}}
-    .layout{{width:min(1480px,calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px;padding:32px 0 72px}}
-    .rail{{position:sticky;top:96px;align-self:start}}
-    .eyebrow{{font-size:10px;letter-spacing:.16em;color:var(--graphite);font-weight:750;text-transform:uppercase}}
-    .rail-title{{font-size:12px;margin:0 0 12px;color:var(--graphite)}}
-    .filter-list{{display:grid;border-top:1px solid var(--line)}}
-    .filter{{appearance:none;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;padding:12px 8px;display:flex;justify-content:space-between;gap:12px;cursor:pointer;color:var(--graphite)}}
-    .filter:hover,.filter.active{{color:var(--blue);background:var(--paper)}}
-    .filter b{{font-size:12px}}.filter span{{font-size:10px}}
-    .rail-block{{margin-top:28px;padding-top:16px;border-top:2px solid var(--ink)}}
-    .topic-list{{margin:10px 0 0;padding:0;list-style:none}}
-    .topic-list li{{font-size:11px;line-height:1.55;color:var(--graphite);padding:7px 0;border-bottom:1px solid var(--line)}}
-    .source-note{{font-size:10px;line-height:1.65;color:var(--muted);margin:12px 0 0}}
-    .hero{{border-top:4px solid var(--ink);padding:24px 0 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;border-bottom:1px solid var(--line)}}
-    .hero h1{{font-size:clamp(34px,5vw,68px);line-height:.96;letter-spacing:-.055em;margin:8px 0 14px;max-width:780px}}
-    .hero p{{margin:0;max-width:690px;color:var(--graphite);font-size:14px;line-height:1.7}}
-    .hero-stats{{display:grid;grid-template-columns:repeat(2,120px);align-content:end}}
-    .stat{{border-left:1px solid var(--line);padding:8px 0 8px 14px}}
-    .stat b{{display:block;font-size:26px;line-height:1;letter-spacing:-.04em}}
-    .stat span{{display:block;margin-top:6px;font-size:9px;letter-spacing:.1em;color:var(--graphite)}}
-    .status{{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:10px;color:var(--graphite)}}
-    .status-dot{{width:7px;height:7px;border:1px solid var(--graphite);background:var(--paper)}}
-    .status-dot.live{{background:var(--blue);border-color:var(--blue)}}
-    .facets{{border-bottom:1px solid var(--line);padding:14px 0 12px;display:grid;gap:9px}}
-    .facet-row{{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start}}
-    .facet-label{{font-size:9px;letter-spacing:.1em;color:var(--graphite);padding-top:7px}}
-    .facet-options{{display:flex;flex-wrap:wrap;gap:5px}}
-    .facet{{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--graphite);padding:6px 9px;font-size:10px;cursor:pointer}}
-    .facet:hover{{border-color:var(--graphite);color:var(--ink)}}
-    .facet.active{{background:var(--ink);border-color:var(--ink);color:var(--paper)}}
-    .date-system{{display:inline-flex;align-items:center;gap:7px;margin-left:4px}}
-    .date-select{{height:29px;min-width:214px;border:1px solid var(--line);background:var(--paper);color:var(--graphite);padding:0 28px 0 9px;font-size:10px;cursor:pointer;outline:0}}
+    .topnav a{{text-decoration:none;color:var(--ink-2);font-size:13px;padding:6px 11px;border:1px solid transparent;border-radius:7px;transition:all .15s}}
+    .topnav a[aria-current="page"]{{color:#F5F3EC;border-color:var(--ink);background:var(--ink);font-weight:600}}
+    .topnav a:hover:not([aria-current="page"]){{color:var(--ink);border-color:var(--line);background:var(--paper)}}
+    .theme-btn{{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink-2);padding:6px 10px;font-size:11px;cursor:pointer;white-space:nowrap;transition:all .15s}}
+    .theme-btn:hover{{border-color:var(--ink);color:var(--ink)}}
+    .theme-btn svg{{width:12px;height:12px;flex:none}}
+    .theme-btn .ic-sun{{display:none}}
+    :root[data-theme="dark"] .theme-btn .ic-moon{{display:none}}
+    :root[data-theme="dark"] .theme-btn .ic-sun{{display:block}}
+
+    /* 全宽 SaaS 双栏工作台 */
+    .layout{{width:100%;display:grid;grid-template-columns:244px minmax(0,1fr);min-height:calc(100vh - var(--header))}}
+    .rail{{position:sticky;top:var(--header);height:calc(100vh - var(--header));overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 12px 24px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}}
+    .rail::-webkit-scrollbar{{width:0;height:0}}
+    .rail-ws{{display:flex;align-items:center;gap:9px;padding:4px 6px 12px;border-bottom:1px solid var(--line)}}
+    .rail-ws-badge{{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#F5F3EC;display:grid;place-items:center;font:11px/1 "Geist Mono",Consolas,monospace;font-weight:700;flex:none}}
+    .rail-ws strong{{display:block;font-size:13px;line-height:1.2;color:var(--ink)}}
+    .rail-ws small{{display:block;font:9.5px/1.1 "Geist Mono",Consolas,monospace;color:var(--muted);letter-spacing:.08em}}
+    .eyebrow{{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;text-transform:uppercase}}
+    .rail-sec-title{{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--light);padding:0 8px;margin:0 0 6px}}
+    .filter-list{{display:grid;gap:3px}}
+    .filter{{appearance:none;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;color:var(--ink-2);transition:all .14s}}
+    .filter:hover{{background:rgba(255,255,255,.72);color:var(--ink)}}
+    .filter.active{{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:0 1px 3px rgba(10,33,51,.05)}}
+    .filter b{{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}}
+    .filter .f-dot{{width:6px;height:6px;border-radius:50%;background:var(--light);flex:none}}
+    .filter.active .f-dot{{background:var(--signal)}}
+    .filter span{{font-size:10px;color:var(--muted);background:rgba(10,33,51,.06);padding:3px 7px;border-radius:99px}}
+    .filter.active span{{background:rgba(189,72,37,.12);color:var(--signal);font-weight:700}}
+    .rail-block{{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}}
+    .topic-list{{margin:8px 0 0;padding:0;list-style:none}}
+    .topic-list li{{font-size:11.5px;line-height:1.5;color:var(--ink-2);padding:7px 0;border-bottom:1px solid var(--line)}}
+    .topic-list li:last-child{{border-bottom:0;padding-bottom:0}}
+    .source-note{{font-size:10.5px;line-height:1.55;color:var(--muted);margin:10px 0 0}}
+
+    /* 右侧主工作流 */
+    .desk-main{{min-width:0;padding:22px 28px 64px}}
+    .desk-inner{{max-width:1120px;margin:0 auto}}
+    .hero{{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 0 16px;margin-bottom:14px;border-bottom:1px solid var(--line)}}
+    .hero-l{{min-width:0}}
+    .hero-title-row{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}}
+    .hero h1{{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0;color:var(--ink)}}
+    .hero p{{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.55}}
+    .status{{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);background:var(--panel);padding:4px 9px;border-radius:99px}}
+    .status-dot{{width:7px;height:7px;border-radius:50%;background:var(--light);position:relative;flex:none}}
+    .status-dot.live{{background:var(--signal)}}
+    .status-dot.live::after{{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--signal);animation:sq-radar-ping 1.9s cubic-bezier(.22,1,.36,1) infinite}}
+    .hero-stats{{display:flex;gap:10px;flex:none}}
+    .stat{{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-width:112px}}
+    .stat b{{display:block;font-size:20px;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}}
+    .stat span{{display:block;margin-top:3px;font-size:10px;color:var(--muted)}}
+
+    /* 紧凑整合控制卡（2 行替代原 4 层条） */
+    .filter-deck{{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;margin-bottom:14px;box-shadow:0 1px 3px rgba(10,33,51,.03)}}
+    .deck-row{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
+    .deck-row+.deck-row{{padding-top:10px;border-top:1px solid var(--line)}}
+    .facet-label{{font-size:10px;letter-spacing:.08em;color:var(--light);text-transform:uppercase;flex:none}}
+    .facet-options{{display:flex;flex-wrap:wrap;gap:5px;align-items:center}}
+    .facet{{appearance:none;border:1px solid transparent;border-radius:6px;background:var(--panel);color:var(--ink-2);padding:5px 10px;font-size:11.5px;cursor:pointer;transition:all .14s}}
+    .facet:hover{{background:var(--bg);border-color:var(--line);color:var(--ink)}}
+    .facet.active{{background:var(--ink);border-color:var(--ink);color:#F5F3EC;font-weight:600}}
+    .date-system{{display:inline-flex;align-items:center;gap:6px}}
+    .date-select{{height:28px;min-width:168px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink-2);padding:0 24px 0 8px;font-size:11px;cursor:pointer;outline:0}}
     .date-select:hover,.date-select:focus{{border-color:var(--blue);color:var(--ink)}}
-    .date-availability{{font-size:9px;color:var(--muted);white-space:nowrap}}
-    .toolbar{{min-height:66px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}}
-    .search{{flex:1;display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);height:38px;padding:0 12px}}
-    .search:focus-within{{border-color:var(--blue)}}
-    .search span{{color:var(--graphite);font-size:12px}}
+    .date-availability{{display:none}}
+    .deck-right{{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
+    .view-options{{display:inline-flex;gap:2px;background:var(--panel);padding:3px;border-radius:7px}}
+    .view-options .facet{{padding:4px 9px;font-size:11px;background:transparent;border:0}}
+    .view-options .facet.active{{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(10,33,51,.08)}}
+    .search{{width:240px;display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:7px;height:32px;padding:0 10px}}
+    .search:focus-within{{border-color:var(--blue);background:var(--paper)}}
+    .search span{{color:var(--light);font-size:12px}}
     .search input{{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}}
-    .result-count{{font-size:10px;color:var(--graphite);white-space:nowrap}}
-    .viewbar{{min-height:44px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}}
-    .viewbar-label{{font-size:9px;letter-spacing:.1em;color:var(--graphite);white-space:nowrap}}
-    .view-options{{display:flex;gap:5px}}
-    .view-hint{{margin-left:auto;color:var(--muted);font-size:9px;text-align:right}}
-    .core-brief{{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:20px 18px 18px;border-bottom:1px solid var(--line);background:var(--panel)}}
-    .core-brief-label{{padding:2px 14px 0 0;color:var(--graphite);font-size:9px;line-height:1.65;letter-spacing:.12em;text-transform:uppercase}}
-    .core-brief-label b{{display:block;color:var(--ink);font-size:11px;letter-spacing:.04em;margin-bottom:4px}}
-    .core-brief-body h2{{margin:0 0 8px;font-size:17px;letter-spacing:-.025em}}
-    .core-brief-body p{{margin:0;max-width:980px;color:var(--graphite);font-size:12px;line-height:1.85}}
-    .core-brief-meta{{margin-top:8px;color:var(--muted);font-size:9px;line-height:1.55}}
-    .feed-head{{display:grid;grid-template-columns:118px minmax(0,1fr) 130px;gap:18px;padding:14px 0 9px;color:var(--graphite);font-size:9px;letter-spacing:.12em;border-bottom:2px solid var(--ink)}}
-    .feed-head-tools{{display:flex;justify-content:flex-end;gap:10px;letter-spacing:0}}
-    .feed-head-tools button{{appearance:none;border:0;background:transparent;color:var(--graphite);padding:0;cursor:pointer;font-size:9px}}
-    .feed-head-tools button:hover{{color:var(--blue);text-decoration:underline;text-underline-offset:3px}}
-    .day{{padding-top:26px}}
-    .day-label{{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}}
-    .day-label h2{{margin:0;font-size:17px;letter-spacing:-.025em}}
-    .day-label span{{font-size:9px;color:var(--graphite)}}
-    .category-group{{border-top:1px solid var(--ink);margin-top:14px}}
-    .category-toggle{{appearance:none;width:100%;border:0;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:12px 4px;text-align:left;cursor:pointer}}
-    .category-toggle:hover{{color:var(--blue)}}
-    .category-toggle-name{{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:780;letter-spacing:-.01em}}
-    .category-dot{{width:7px;height:7px;border-radius:50%;background:var(--graphite);flex:0 0 auto}}
+    .result-count{{font-size:10.5px;color:var(--muted);white-space:nowrap}}
+
+    /* 轻量可折叠核心摘要（无左侧模板粗色条） */
+    .core-brief{{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:14px}}
+    .core-brief-head{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}}
+    .core-brief-head-l{{display:flex;align-items:center;gap:8px;min-width:0}}
+    .cb-pill{{font-size:10px;font-weight:700;color:var(--signal);background:rgba(189,72,37,.11);padding:3px 7px;border-radius:5px;white-space:nowrap}}
+    .core-brief h2{{margin:0;font-size:14px;font-weight:700;color:var(--ink)}}
+    .cb-toggle{{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink-2);padding:4px 9px;font-size:11px;cursor:pointer;white-space:nowrap}}
+    .cb-toggle:hover{{border-color:var(--ink);color:var(--ink)}}
+    .core-brief p{{margin:0;color:var(--ink-2);font-size:12.5px;line-height:1.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+    .core-brief.expanded p{{display:block;-webkit-line-clamp:unset}}
+    .core-brief-meta{{margin-top:6px;color:var(--muted);font-size:10px}}
+
+    /* 列表顶控制行 */
+    .feed-head{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 10px;color:var(--muted);font-size:10.5px}}
+    .feed-head-tools{{display:flex;gap:10px}}
+    .feed-head-tools button{{appearance:none;border:0;background:transparent;color:var(--muted);padding:0;cursor:pointer;font-size:11px}}
+    .feed-head-tools button:hover{{color:var(--blue);text-decoration:underline}}
+
+    /* 现代分组与信号卡片流 */
+    .day{{margin-top:16px}}
+    .day:first-child{{margin-top:0}}
+    .day-label{{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}}
+    .day-label h2{{margin:0;font-size:15px;font-weight:700;color:var(--ink)}}
+    .day-label span{{font-size:10px;color:var(--muted)}}
+    .category-group,.timeline-group{{margin-top:10px}}
+    .category-toggle{{appearance:none;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:10px 14px;text-align:left;cursor:pointer;transition:border-color .15s}}
+    .category-toggle:hover{{border-color:var(--line-strong)}}
+    .category-toggle-name{{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700}}
+    .category-dot{{width:7px;height:7px;border-radius:50%;background:var(--ink-2);flex:0 0 auto}}
     .category-dot.platform-channel{{background:var(--cat-platform)}}
     .category-dot.compliance-fulfillment{{background:var(--cat-compliance)}}
     .category-dot.market-product{{background:var(--cat-market)}}
     .category-dot.brand-retail{{background:var(--cat-brand)}}
     .category-dot.supply-ops{{background:var(--cat-ops)}}
-    .category-toggle-meta{{font-size:9px;color:var(--graphite);white-space:nowrap}}
-    .category-toggle-state{{font-size:9px;color:var(--blue);min-width:26px;text-align:right}}
-    .category-sources[hidden]{{display:none}}
-    .category-sources{{padding-left:14px;border-left:1px solid var(--line)}}
-    .source-group{{border-top:1px solid var(--line)}}
-    .source-group+.source-group{{margin-top:6px}}
-    .source-toggle{{appearance:none;width:100%;border:0;background:var(--panel);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:10px 12px;text-align:left;cursor:pointer}}
-    .source-toggle:hover{{background:var(--paper);color:var(--blue)}}
-    .source-toggle-name{{font-size:11px;font-weight:780;letter-spacing:.02em}}
-    .source-toggle-meta{{font-size:9px;color:var(--graphite);white-space:nowrap}}
-    .source-toggle-state{{font-size:9px;color:var(--blue);min-width:26px;text-align:right}}
-    .source-items[hidden]{{display:none}}
-    .source-items .signal:first-child{{border-top:0}}
-    .timeline-group{{border-top:1px solid var(--ink);margin-top:18px}}
-    .timeline-group:first-child{{margin-top:14px}}
-    .timeline-track[hidden]{{display:none}}
-    .timeline-track{{padding-left:18px;border-left:1px solid var(--line)}}
-    .timeline-day{{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;position:relative}}
-    .timeline-day+.timeline-day{{border-top:1px solid var(--line)}}
-    .timeline-marker{{padding:18px 0;color:var(--graphite);font-size:9px}}
-    .timeline-marker::before{{content:"";position:absolute;left:-22px;top:23px;width:7px;height:7px;border:2px solid var(--paper);background:var(--graphite);border-radius:50%}}
-    .timeline-day-items .signal{{grid-template-columns:104px minmax(0,1fr) 110px}}
-    .timeline-day-items .signal:first-child{{border-top:0}}
-    .signal{{display:grid;grid-template-columns:118px minmax(0,1fr) 130px;gap:18px;padding:18px 0;border-top:1px solid var(--line);transition:background .16s ease}}
-    .signal:hover{{background:var(--paper)}}
-    .meta{{font-size:9px;color:var(--graphite);line-height:1.65;padding-left:4px}}
-    .channel{{display:inline-flex;align-items:center;min-height:19px;padding:2px 6px;border:1px solid var(--line);color:var(--ink);font-size:9px;font-weight:780;letter-spacing:.06em;margin-bottom:7px;background:var(--paper)}}
-    .channel.ai{{border-color:var(--line);color:var(--graphite)}}
-    .source-name{{display:block;font-size:10px;line-height:1.4;color:var(--ink);margin-bottom:6px}}
-    .signal-main h3{{font-size:16px;line-height:1.45;letter-spacing:-.018em;margin:0}}
+    .category-toggle-meta{{font-size:10px;color:var(--muted);white-space:nowrap}}
+    .category-toggle-state{{font-size:10px;color:var(--blue);min-width:26px;text-align:right}}
+    .category-sources[hidden],.source-items[hidden],.timeline-track[hidden]{{display:none}}
+    .category-sources{{padding:8px 0 4px 12px;display:grid;gap:10px}}
+    .source-group{{display:grid;gap:7px}}
+    .source-toggle{{appearance:none;width:100%;border:0;border-radius:7px;background:var(--panel);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:7px 11px;text-align:left;cursor:pointer}}
+    .source-toggle:hover{{color:var(--blue)}}
+    .source-toggle-name{{font-size:11.5px;font-weight:700}}
+    .source-toggle-meta{{font-size:10px;color:var(--muted)}}
+    .source-toggle-state{{font-size:10px;color:var(--blue);min-width:26px;text-align:right}}
+    .source-items,.timeline-day-items{{display:grid;gap:8px}}
+    .timeline-track{{padding:8px 0 4px 14px;border-left:1px solid var(--line);display:grid;gap:12px}}
+    .timeline-day{{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}}
+    .timeline-marker{{padding-top:12px;color:var(--muted);font-size:10.5px}}
+
+    /* 单条信号卡片（干净圆角 SaaS 卡，无宽空白） */
+    .signal{{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 15px;display:grid;gap:7px;transition:border-color .16s ease,box-shadow .18s ease,transform .18s ease}}
+    .signal:hover{{border-color:var(--line-strong);box-shadow:0 8px 20px -12px rgba(10,33,51,.14);transform:translateY(-1px)}}
+    .sig-top{{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}}
+    .sig-top-l{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}}
+    .sig-badge{{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:5px;font-size:10px;font-weight:650;background:rgba(26,75,184,.10);color:var(--blue)}}
+    .sig-badge i{{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}}
+    .sig-badge.ai{{background:rgba(13,122,112,.11);color:var(--ai)}}
+    .sig-badge.high{{background:rgba(189,72,37,.11);color:var(--signal)}}
+    .source-name{{font-size:11.5px;font-weight:650;color:var(--ink)}}
+    .sig-chip{{font-size:10px;color:var(--muted);background:var(--panel);padding:2px 6px;border-radius:4px}}
+    .sig-top-r{{display:flex;align-items:center;gap:10px;flex:none;font-size:10px;color:var(--muted)}}
+    .strength-bar{{display:inline-grid;grid-template-columns:repeat(4,5px);gap:2px;vertical-align:middle}}
+    .strength-bar i{{display:block;height:4px;border-radius:1px;background:var(--line)}}
+    .strength-bar i.on{{background:var(--signal)}}
+    .signal-main h3{{font-size:15px;font-weight:650;line-height:1.45;margin:0;color:var(--ink);overflow-wrap:anywhere}}
     .signal-main h3 a{{text-decoration:none}}
-    .signal-main h3 a:hover{{color:var(--blue);text-decoration:underline;text-underline-offset:3px}}
-    .summary{{font-size:12px;line-height:1.7;color:var(--graphite);margin:8px 0 0;max-width:840px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}}
+    .signal-main h3 a:hover{{color:var(--blue)}}
+    .summary{{font-size:12.5px;line-height:1.68;color:var(--ink-2);margin:6px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
     .summary.expanded{{display:block;-webkit-line-clamp:unset;overflow:visible}}
-    .summary-toggle{{appearance:none;border:0;background:transparent;color:var(--blue);padding:4px 0 0;font-size:9px;cursor:pointer}}
-    .summary-toggle:hover{{text-decoration:underline;text-underline-offset:3px}}
-    .source-row{{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:9px;color:var(--muted)}}
-    .source-row a{{color:var(--blue);text-decoration:none}}
-    .source-row a:hover{{text-decoration:underline}}
-    .strength{{margin-top:8px}}
-    .strength-label{{font-size:8px;color:var(--graphite);margin-bottom:4px}}
-    .strength-bar{{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:72px}}
-    .strength-bar i{{display:block;height:3px;background:var(--line)}}
-    .strength-bar i.on{{background:var(--ink)}}
-    .source-score{{font-size:9px;color:var(--graphite);margin-top:7px}}
-    .action{{display:flex;justify-content:flex-end;align-items:flex-start}}
-    .action a{{display:inline-flex;align-items:center;justify-content:center;width:76px;height:28px;border:1px solid var(--line);font-size:10px;text-decoration:none;color:var(--graphite);background:var(--paper)}}
-    .action a:hover{{border-color:var(--blue);color:var(--blue)}}
-    .empty{{padding:64px 0;border-bottom:1px solid var(--line);color:var(--graphite);font-size:13px}}
-    .load-wrap{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:24px 0;border-top:1px solid var(--line)}}
-    .load-note{{font-size:10px;color:var(--graphite)}}
-    .load-more{{border:1px solid var(--line);background:var(--paper);color:var(--blue);padding:9px 14px;font-size:11px;cursor:pointer}}
-    .load-more:hover{{border-color:var(--blue)}}
-    footer{{border-top:1px solid var(--line);padding:20px 0 0;margin-top:40px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:9px;line-height:1.6}}
-    @media(max-width:920px){{.layout{{grid-template-columns:1fr;gap:20px}}.rail{{position:static}}.filter-list{{grid-template-columns:repeat(3,1fr)}}.filter{{border-right:1px solid var(--line)}}.rail-block{{display:none}}.hero{{grid-template-columns:1fr}}.hero-stats{{grid-template-columns:repeat(2,1fr)}}}}
-    @media(max-width:620px){{.topbar-inner,.layout{{width:calc(100% - 24px)}}.brand-copy small{{display:none}}.topnav a{{font-size:11px;padding:7px 6px}}.hero h1{{font-size:42px}}.facet-row{{grid-template-columns:1fr;gap:5px}}.facet-label{{padding-top:0}}.date-system{{width:100%;margin:3px 0 0;align-items:flex-start;flex-direction:column}}.date-select{{width:100%}}.viewbar{{align-items:flex-start;flex-direction:column;padding:10px 0;gap:7px}}.view-hint{{margin-left:0;text-align:left}}.core-brief{{grid-template-columns:1fr;background:var(--panel);padding:16px 14px;gap:8px}}.core-brief-label{{padding:0}}.feed-head{{display:none}}.category-toggle,.source-toggle{{grid-template-columns:minmax(0,1fr) auto;padding:10px 8px}}.category-toggle-meta,.source-toggle-meta{{grid-column:1}}.category-toggle-state,.source-toggle-state{{grid-column:2;grid-row:1 / span 2}}.category-sources{{padding-left:7px}}.timeline-track{{padding-left:10px}}.timeline-day{{grid-template-columns:1fr;gap:0}}.timeline-marker{{padding:12px 0 0}}.timeline-marker::before{{display:none}}.timeline-day-items .signal,.signal{{grid-template-columns:72px minmax(0,1fr);gap:12px}}.action{{grid-column:2;justify-content:flex-start}}.signal-main h3{{font-size:15px}}footer{{display:block}}}}
+    .sig-foot{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:11px;color:var(--muted)}}
+    .sig-foot-l{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
+    .summary-toggle{{appearance:none;border:0;background:transparent;color:var(--blue);padding:0;font-size:11px;cursor:pointer}}
+    .summary-toggle:hover{{text-decoration:underline}}
+    .sig-open{{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--ink-2);text-decoration:none;background:var(--bg);transition:all .14s;white-space:nowrap}}
+    .sig-open:hover{{border-color:var(--ink);background:var(--ink);color:#F5F3EC}}
+
+    .empty{{padding:48px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px}}
+    .load-wrap{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0}}
+    .load-note{{font-size:11px;color:var(--muted)}}
+    .load-more{{border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer}}
+    .load-more:hover{{border-color:var(--ink)}}
+    footer{{border-top:1px solid var(--line);padding:18px 0 0;margin-top:32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10.5px;line-height:1.6}}
+
+    /* 夜航深海模式 */
+    :root[data-theme="dark"]{{color-scheme:dark;--bg:#0A2133;--paper:#112D43;--panel:#0D2538;--ink:#F5F3EC;--ink-2:#A9BAC6;--muted:#7E97AA;--light:#647E92;--line:rgba(245,243,236,.10);--line-strong:rgba(245,243,236,.24);--blue:#7EA3FF;--signal:#FF9D73;--foil:#DFC092;--ai:#4BC6B8;--red:#FF9D73;--cat-platform:#7EA3FF;--cat-brand:#4BC6B8;--cat-market:#E8AD5A;--cat-compliance:#FF9D73;--cat-ops:#A9BAC6}}
+    :root[data-theme="dark"] .topbar{{background:rgba(10,33,51,.93)}}
+    :root[data-theme="dark"] .rail{{background:#081B2B}}
+    :root[data-theme="dark"] .rail-ws-badge{{background:#F5F3EC;color:#0A2133}}
+    :root[data-theme="dark"] .filter:hover{{background:rgba(245,243,236,.06)}}
+    :root[data-theme="dark"] .filter.active{{background:#112D43;border-color:rgba(223,192,146,.24);box-shadow:none}}
+    :root[data-theme="dark"] .topnav a[aria-current="page"],:root[data-theme="dark"] .facet.active{{background:#F5F3EC;border-color:#F5F3EC;color:#0A2133}}
+    :root[data-theme="dark"] .view-options .facet.active{{background:#163852;color:#F5F3EC;box-shadow:none}}
+    :root[data-theme="dark"] .theme-btn{{border-color:rgba(223,192,146,.32);background:rgba(223,192,146,.10);color:#DFC092}}
+    :root[data-theme="dark"] .sig-open:hover{{background:#F5F3EC;border-color:#F5F3EC;color:#0A2133}}
+    :root[data-theme="dark"] .signal:hover{{background:#15364F;border-color:rgba(223,192,146,.32);box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}}
+
+    @media(max-width:960px){{.layout{{grid-template-columns:1fr}}.rail{{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}}.rail-ws,.rail-block,.rail-sec-title{{display:none}}.filter-list{{grid-template-columns:repeat(3,1fr)}}.desk-main{{padding:16px 14px 48px}}.deck-right{{margin-left:0;width:100%}}.search{{width:100%;flex:1}}}}
+    @media(max-width:620px){{.topbar-inner{{padding:0 12px;gap:10px}}.brand-copy small{{display:none}}.topnav{{gap:3px}}.topnav a{{white-space:nowrap;font-size:11px;padding:6px 6px}}.theme-btn span{{display:none}}.theme-btn{{padding:5px 6px}}.hero-stats{{width:100%}}.stat{{flex:1}}.timeline-day{{grid-template-columns:1fr;gap:4px}}.category-sources{{padding-left:0}}}}
     @media(prefers-reduced-motion:reduce){{*{{scroll-behavior:auto!important;transition:none!important}}}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../" aria-label="返回序引导航首页">
-        <img src="../assets/sequentry-graphite-mark-primary.svg" alt="">
-        <span class="brand-copy">序引 <small>SEQUENTRY</small></span>
+      <a class="brand" href="../" aria-label="返回序引海图导航首页">
+        <img class="brand-mark-light" src="../assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="">
+        <img class="brand-mark-dark" src="../assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="">
+        <span class="brand-copy">序引海图 <small>SEQUENTRY ATLAS</small></span>
       </a>
       <nav class="topnav" aria-label="主导航">
         <a href="../">导航</a>
         <a href="./" aria-current="page">信号</a>
-        <a href="../brand.html">品牌研究</a>
+        <a href="../markets/">市场</a>
+        <a href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a>
+        <button class="theme-btn mono" id="briefThemeToggle" type="button" aria-label="切换日航/夜航主题">
+          <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg>
+          <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>
+          <span id="briefThemeLabel">夜航</span>
+        </button>
       </nav>
     </div>
   </header>
   <main class="layout">
     <aside class="rail" aria-label="信号筛选">
-      <p class="rail-title eyebrow">Signal desk</p>
-      <div class="filter-list" id="channelFilters"></div>
+      <div class="rail-ws">
+        <span class="rail-ws-badge">讯</span>
+        <div><strong>情报工作台</strong><small>SIGNAL DESK · LIVE</small></div>
+      </div>
+      <div>
+        <p class="rail-sec-title mono">频道切换</p>
+        <div class="filter-list" id="channelFilters"></div>
+      </div>
       <div class="rail-block">
-        <div class="eyebrow">今日 AI 资讯</div>
+        <div class="eyebrow">近期 AI 热点</div>
         <ul class="topic-list" id="hotTopics"></ul>
-        <p class="source-note">AI 资讯汇集公开来源，优先展示原始信源与原文链接。部分摘要经智能整理，仅供信息参考。</p>
+        <p class="source-note">AI 资讯汇集公开来源，优先展示原始信源与原文链接，仅供行业参考。</p>
       </div>
     </aside>
-    <section>
+    <section class="desk-main"><div class="desk-inner">
       <div class="hero">
-        <div>
-          <div class="eyebrow">Sequentry intelligence</div>
-          <h1>信号中心</h1>
-          <p>汇集全球平台政策、合规、市场、品牌、供应链与 AI 动态，帮助出海团队更快识别变化、风险与机会。</p>
-          <div class="status"><span class="status-dot" id="statusDot"></span><span id="updatedAt">读取本地快照</span></div>
+        <div class="hero-l">
+          <div class="hero-title-row">
+            <h1>信号中心</h1>
+            <div class="status"><span class="status-dot" id="statusDot"></span><span id="updatedAt">读取本地快照</span></div>
+          </div>
+          <p>汇集全球平台政策、合规、市场、品牌、供应链与 AI 动态，帮助出海团队快速识别变化、风险与机会。</p>
         </div>
         <div class="hero-stats">
           <div class="stat"><b id="commerceCount">0</b><span>跨境信号</span></div>
           <div class="stat"><b id="aiCount">0</b><span>AI 资讯</span></div>
         </div>
       </div>
-      <div class="facets" aria-label="日期与分类筛选">
-        <div class="facet-row"><span class="facet-label mono">日期</span><div class="facet-options" id="dateFilters"></div></div>
-        <div class="facet-row"><span class="facet-label mono">分类</span><div class="facet-options" id="categoryFilters"></div></div>
-      </div>
-      <div class="toolbar">
-        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索标题、摘要、来源、市场" autocomplete="off"></label>
-        <div class="result-count mono" id="resultCount">0 SIGNALS</div>
-      </div>
-      <div class="viewbar" aria-label="信息组织方式">
-        <span class="viewbar-label mono">组织方式</span>
-        <div class="view-options" id="viewFilters"></div>
-        <span class="view-hint" id="viewHint">按日期查看分类与信源</span>
-      </div>
-      <section class="core-brief" aria-labelledby="coreBriefTitle">
-        <div class="core-brief-label mono"><b>核心摘要</b>Core brief</div>
-        <div class="core-brief-body">
-          <h2 id="coreBriefTitle">当前信息主线</h2>
-          <p id="coreBriefText">正在归纳当前范围内的信息主题、重点来源与高强度事件。</p>
-          <div class="core-brief-meta mono" id="coreBriefMeta">依据当前信息整理 · 重要信息请以原始来源为准</div>
+      <div class="filter-deck" aria-label="日期、分类与检索">
+        <div class="deck-row">
+          <span class="facet-label mono">日期</span>
+          <div class="facet-options" id="dateFilters"></div>
+          <div class="deck-right">
+            <div class="view-options" id="viewFilters"></div>
+          </div>
         </div>
+        <div class="deck-row">
+          <span class="facet-label mono">分类</span>
+          <div class="facet-options" id="categoryFilters"></div>
+          <div class="deck-right">
+            <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索标题、摘要、来源、市场" autocomplete="off"></label>
+            <div class="result-count mono" id="resultCount">0 条</div>
+          </div>
+        </div>
+      </div>
+      <section class="core-brief" id="coreBriefBox" aria-labelledby="coreBriefTitle">
+        <div class="core-brief-head">
+          <div class="core-brief-head-l">
+            <span class="cb-pill mono">核心摘要</span>
+            <h2 id="coreBriefTitle">当前信息主线</h2>
+          </div>
+          <button class="cb-toggle" id="coreBriefToggle" type="button">展开全文</button>
+        </div>
+        <p id="coreBriefText">正在归纳当前范围内的信息主题、重点来源与高强度事件。</p>
+        <div class="core-brief-meta mono" id="coreBriefMeta">依据当前信息整理 · 重要信息请以原始来源为准</div>
       </section>
-      <div class="feed-head mono"><span>来源 / 时间</span><span id="feedStructureLabel">按日期、分类与信源归并</span><span class="feed-head-tools"><button id="expandAllGroups" type="button">展开全部</button><button id="collapseAllGroups" type="button">折叠全部</button></span></div>
+      <div class="feed-head mono"><span id="feedStructureLabel">按日期、分类与信源归并</span><span id="viewHint" style="display:none"></span><span class="feed-head-tools"><button id="expandAllGroups" type="button">展开全部</button><button id="collapseAllGroups" type="button">折叠全部</button></span></div>
       <div id="feed"></div>
       <div class="load-wrap" id="loadWrap"><span class="load-note mono" id="loadNote"></span><button class="load-more" id="loadMore" type="button">继续加载</button></div>
-      <footer><span>© Sequentry · 序引信号中心</span><span>信息来自公开来源，版权归原作者及发布机构所有。内容仅供行业研究，不构成商业、投资或法律建议。</span></footer>
-    </section>
+      <footer><span>© 2026 序引海图（Sequentry Atlas）· 序引延航出品</span><span>信息来自公开来源，版权归原作者及发布机构所有。内容仅供行业研究，不构成商业、投资或法律建议。</span></footer>
+    </div></section>
   </main>
   <script>
     const DATA={data};
@@ -343,24 +425,29 @@ def build_html(payload: dict) -> str:
     function filtered(){{return DATA.items.filter(item=>matchesNonDate(item)&&matchesDate(item)).sort((a,b)=>{{const dateOrder=day(b.published_at).localeCompare(day(a.published_at));if(dateOrder)return dateOrder;const channelOrder=(b.channel==='commerce')-(a.channel==='commerce');if(channelOrder)return channelOrder;return Number(b.internal_score||0)-Number(a.internal_score||0);}});}}
     function signalMarkup(item){{
       const isAI=item.channel==='aihot';
-      const label=isAI?'AI资讯':(categoryLabels[item.category]||item.theme||'跨境信号');
+      const label=isAI?'AI 资讯':(categoryLabels[item.category]||item.theme||'跨境信号');
+      const isHigh=!isAI&&Number(item.internal_score||0)>=80;
+      const badgeCls=isAI?'ai':(isHigh?'high':'');
       const primary=safeUrl(item.original_url||item.permalink);
-      const sourceLink=safeUrl(item.original_url);
-      const meter=!isAI&&item.internal_score!=null?`<div class="strength"><div class="strength-label mono">序引信号强度</div><div class="strength-bar">${{[1,2,3,4].map(n=>`<i class="${{n<=strength(item.internal_score)?'on':''}}"></i>`).join('')}}</div></div>`:'';
-      const sourceAction=sourceLink!=='#'?`<a href="${{sourceLink}}" target="_blank" rel="noopener noreferrer">访问原始来源 ↗</a>`:'';
-      const attribution=isAI?'<span>摘要经智能整理 · 请以原文为准</span>':'';
-      const tier=!isAI&&item.tier?`<span>信源 ${{esc(item.tier)}} 级</span>`:'';
-      const hasLongSummary=String(item.summary||'').length>150;
-      const summaryMarkup=item.summary?`<p class="summary">${{esc(item.summary)}}</p>${{hasLongSummary?'<button class="summary-toggle" type="button" data-summary-toggle aria-expanded="false">展开摘要</button>':''}}`:'';
+      const meter=!isAI&&item.internal_score!=null?`<span class="strength-bar" title="序引信号强度 ${{item.internal_score}}">${{[1,2,3,4].map(n=>`<i class="${{n<=strength(item.internal_score)?'on':''}}"></i>`).join('')}}</span>`:'';
+      const tier=!isAI&&item.tier?`<span class="sig-chip mono">${{esc(item.tier)}} 级源</span>`:'';
+      const market=item.market?`<span class="sig-chip mono">${{esc(item.market)}}</span>`:'';
+      const hasLongSummary=String(item.summary||'').length>140;
+      const summaryMarkup=item.summary?`<p class="summary">${{esc(item.summary)}}</p>`:'';
+      const toggleBtn=hasLongSummary?'<button class="summary-toggle" type="button" data-summary-toggle aria-expanded="false">展开摘要</button>':'';
+      const attribution=isAI?'<span>摘要经智能整理 · 以原文为准</span>':'';
       return `<article class="signal">
-        <div class="meta mono"><strong class="source-name">${{esc(item.source||'来源信息待补充')}}</strong><span class="channel ${{isAI?'ai':''}}">${{esc(label)}}</span><br>${{esc(day(item.published_at))}}${{meter}}</div>
-        <div class="signal-main"><h3><a href="${{primary}}" target="_blank" rel="noopener noreferrer">${{esc(item.title)}}</a></h3>${{summaryMarkup}}<div class="source-row">${{sourceAction}}${{attribution}}${{tier}}${{item.market?`<span>${{esc(item.market)}}</span>`:''}}</div></div>
-        <div class="action"><a href="${{primary}}" target="_blank" rel="noopener noreferrer">查看详情</a></div>
+        <div class="sig-top">
+          <div class="sig-top-l"><span class="sig-badge ${{badgeCls}}"><i aria-hidden="true"></i>${{esc(label)}}</span><strong class="source-name">${{esc(item.source||'原始信源')}}</strong>${{tier}}${{market}}</div>
+          <div class="sig-top-r mono">${{meter}}<span>${{esc(day(item.published_at))}}</span></div>
+        </div>
+        <div class="signal-main"><h3><a href="${{primary}}" target="_blank" rel="noopener noreferrer">${{esc(item.title)}}</a></h3>${{summaryMarkup}}</div>
+        <div class="sig-foot"><div class="sig-foot-l">${{toggleBtn}}${{attribution}}</div><a class="sig-open" href="${{primary}}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></div>
       </article>`;
     }}
     function renderFilters(){{
       const counts={{all:DATA.items.length,aihot:DATA.items.filter(x=>x.channel==='aihot').length,commerce:DATA.items.filter(x=>x.channel==='commerce').length}};
-      document.getElementById('channelFilters').innerHTML=Object.keys(labels).map(key=>`<button class="filter ${{state.channel===key?'active':''}}" type="button" data-channel="${{key}}"><b>${{labels[key]}}</b><span class="mono">${{counts[key]}}</span></button>`).join('');
+      document.getElementById('channelFilters').innerHTML=Object.keys(labels).map(key=>`<button class="filter ${{state.channel===key?'active':''}}" type="button" data-channel="${{key}}"><b><i class="f-dot" aria-hidden="true"></i>${{labels[key]}}</b><span class="mono">${{counts[key]}}</span></button>`).join('');
       document.querySelectorAll('[data-channel]').forEach(button=>button.addEventListener('click',()=>{{state.channel=button.dataset.channel;state.category='all';state.limit=120;render();}}));
       document.getElementById('aiCount').textContent=counts.aihot;document.getElementById('commerceCount').textContent=counts.commerce;
     }}
@@ -535,7 +622,7 @@ def build_html(payload: dict) -> str:
       }});
     }}
     function renderFeed(){{
-      const matched=filtered();const items=state.view==='date'?matched.slice(0,state.limit):matched;document.getElementById('resultCount').textContent=`共 ${{matched.length}} 条 · 当前显示 ${{items.length}} 条`;
+      const matched=filtered();const items=state.view==='date'?matched.slice(0,state.limit):matched;document.getElementById('resultCount').textContent=`${{matched.length}} 条信号`;
       renderCoreBrief(matched);
       let feedMarkup='';
       if(items.length&&state.view==='date'){{
@@ -564,15 +651,32 @@ def build_html(payload: dict) -> str:
       }}
       const button=event.target.closest('[data-summary-toggle]');
       if(!button)return;
-      const summary=button.closest('.signal-main')?.querySelector('.summary');
+      const summary=button.closest('.signal')?.querySelector('.summary');
       if(!summary)return;
       const expanded=summary.classList.toggle('expanded');
       button.setAttribute('aria-expanded',String(expanded));
       button.textContent=expanded?'收起摘要':'展开摘要';
     }});
-    document.getElementById('updatedAt').textContent=fmtUpdated(DATA.generated_at)+(DATA.aihot_stale?' · 当前使用缓存':'');
-    document.getElementById('statusDot').classList.toggle('live',!DATA.aihot_stale&&DATA.items.length>0);
+    const updParts=[];
+    if(DATA.commerce_updated_at)updParts.push('跨境信号 '+fmtUpdated(DATA.commerce_updated_at));
+    if(DATA.aihot_updated_at)updParts.push('AI 资讯 '+fmtUpdated(DATA.aihot_updated_at)+(DATA.aihot_stale?'（缓存）':''));
+    document.getElementById('updatedAt').textContent=updParts.join(' · ')||fmtUpdated(DATA.generated_at);
+    document.getElementById('statusDot').classList.toggle('live',DATA.items.length>0);
     renderTopics();render();
+    (function(){{
+      var cbBtn=document.getElementById("coreBriefToggle"),cbBox=document.getElementById("coreBriefBox");
+      if(cbBtn&&cbBox)cbBtn.addEventListener("click",function(){{var ex=cbBox.classList.toggle("expanded");cbBtn.textContent=ex?"收起摘要":"展开全文";}});
+      var btn=document.getElementById("briefThemeToggle"),lbl=document.getElementById("briefThemeLabel");
+      function sync(){{if(lbl)lbl.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}}
+      sync();
+      if(btn)btn.addEventListener("click",function(){{
+        var dark=document.documentElement.dataset.theme==="dark";
+        if(dark)delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme="dark";
+        try{{localStorage.setItem("sq_atlas_theme",dark?"light":"dark");}}catch(e){{}}
+        sync();
+      }});
+    }})();
   </script>
 </body>
 </html>
