@@ -6,10 +6,16 @@
 import json
 import html
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent.parent / "pipeline" / "briefing.json"
+PIPELINE_DIR = Path(__file__).resolve().parent.parent / "pipeline"
+if str(PIPELINE_DIR) not in sys.path:
+    sys.path.insert(0, str(PIPELINE_DIR))
+import seller_filter
+
+SRC = PIPELINE_DIR / "briefing.json"
 SIGNALS = Path(SRC).with_name("signals.json")
 TITLE_CACHE = Path(SRC).with_name("title_cache.json")
 BRIEF_CACHE = Path(SRC).with_name("briefing_cache.json")
@@ -25,6 +31,7 @@ THEME2CAT = {
     "平台政策": "platform-channel",
     "AI电商":   "platform-channel",
     "关税合规": "compliance-fulfillment",
+    "物流履约": "supply-ops",
     "消费趋势": "market-product",
     "品牌·DTC": "brand-retail",
 }
@@ -119,7 +126,15 @@ for it in b.get("items", []):
     cat = THEME2CAT.get(it.get("theme"))
     url = it.get("url") or ""
     signal = signal_by_url.get(canonical_url(url))
-    sig_id = str((signal or {}).get("id") or "")
+    check_obj = signal or {
+        "source_id": it.get("source_id", ""),
+        "source_name": it.get("source", ""),
+        "title": it.get("title_src") or it.get("title_cn") or "",
+        "url": url,
+    }
+    if seller_filter.is_blocked_source(check_obj) or seller_filter.is_noise_text(check_obj):
+        continue
+    sig_id = str((signal or {}).get("id") or it.get("id") or "")
     cached_t = title_cache.get(sig_id) if sig_id else ""
     title = (cached_t if isinstance(cached_t, str) and cached_t.strip() else "") or it.get("title_cn") or it.get("title_src") or ""
     key = normalized_title(it)
@@ -132,6 +147,9 @@ for it in b.get("items", []):
     seen.add(key)
     # 可信时优先使用原始信号的发布日期；briefing.ts 可能是抓取时间。
     ts = ((signal or {}).get("ts") or it.get("ts") or "")[:10]
+    rule_aud, rule_act = seller_filter.infer_audience_and_action(signal or it, it.get("theme"))
+    audience = (it.get("audience") or "").strip() or rule_aud
+    action = (it.get("action") or "").strip() or rule_act
     compact_item = {
         "t": title,
         "s": it.get("source", ""),
@@ -139,7 +157,10 @@ for it in b.get("items", []):
         "d": ts,
         "p": it.get("priority", ""),
         "m": it.get("market", ""),
+        "cat": cat,
         "score": it.get("score"),
+        "audience": audience,
+        "action": action,
     }
     lst = by.setdefault(cat, [])
     if len(lst) < N:
@@ -150,6 +171,8 @@ for it in b.get("items", []):
         "title": title,
         "original_title": it.get("title_src", ""),
         "summary": clean_summary(it.get("reason", "")),
+        "audience": audience,
+        "action": action,
         "source": it.get("source", ""),
         "published_at": ts,
         "category": cat,
@@ -162,12 +185,17 @@ for it in b.get("items", []):
     })
 
 # 信号中心读取完整合格库存，而不是只读取 briefing.json 的 30 条精选。
-# 低于 60 分和日期不可信的条目仍保留在采集器，但不进入公开信号流。
-featured_urls = {canonical_url(item.get("original_url")) for item in featured_items}
+# 低于 60 分、日期不可信及已被去噪拦截的非跨境信源不进入公开信号流。
+featured_by_url = {canonical_url(item.get("original_url")): item for item in featured_items}
+featured_urls = set(featured_by_url.keys())
 commerce_items = []
 full_seen = set()
 for signal in signals_data:
     if signal.get("date_known") is False:
+        continue
+    if seller_filter.is_blocked_source(signal) or seller_filter.is_noise_text(signal):
+        continue
+    if not seller_filter.is_seller_relevant(signal):
         continue
     try:
         score = int(signal.get("score") or 0)
@@ -184,21 +212,33 @@ for signal in signals_data:
     signal_id = str(signal.get("id") or key)
     cached_title = title_cache.get(signal_id)
     cached_brief = brief_cache.get(signal_id) if isinstance(brief_cache.get(signal_id), dict) else {}
-    title = cached_title if isinstance(cached_title, str) and cached_title.strip() else original_title
-    summary = clean_summary(cached_brief.get("reason") or signal.get("summary") or "")
+    feat_match = featured_by_url.get(canonical_url(url)) or {}
+    title = (
+        (cached_title if isinstance(cached_title, str) and cached_title.strip() else "")
+        or feat_match.get("title")
+        or original_title
+    )
+    summary = clean_summary(cached_brief.get("reason") or feat_match.get("summary") or signal.get("summary") or "")
     raw_category = str(signal.get("category") or "")
+    theme = cached_brief.get("theme") or feat_match.get("theme") or seller_filter.classify_seller_theme(signal)
+    rule_aud, rule_act = seller_filter.infer_audience_and_action(signal, theme)
+    audience = (cached_brief.get("audience") or feat_match.get("audience") or "").strip() or rule_aud
+    action = (cached_brief.get("action") or feat_match.get("action") or "").strip() or rule_act
+    cat = THEME2CAT.get(theme) or RAW2CAT.get(raw_category, raw_category or "other")
     commerce_items.append({
         "id": signal_id,
         "channel": "commerce",
         "title": title,
         "original_title": original_title if original_title != title else "",
         "summary": summary,
+        "audience": audience,
+        "action": action,
         "source": signal.get("source_name", ""),
         "source_id": signal.get("source_id", ""),
         "published_at": str(signal.get("ts") or "")[:10],
-        "category": RAW2CAT.get(raw_category, raw_category or "other"),
+        "category": cat,
         "raw_category": raw_category,
-        "theme": cached_brief.get("theme", ""),
+        "theme": theme,
         "market": signal.get("market", ""),
         "priority": signal.get("priority", ""),
         "internal_score": score,
@@ -215,19 +255,27 @@ commerce_items.sort(
     reverse=True,
 )
 
-# 首页「今日雷达」中文高优精选池：优先中文标题、剔除与跨境无关的纯本土行政杂项、限制单信源刷屏
-NOISE_CN = ("养老金", "信托、结算与遗产", "共享工作空间", "自我评估商业软件", "自动信息交换")
-zh_candidates = [
-    item for item in commerce_items
-    if re.search(r"[\u4e00-\u9fff]", item.get("title") or "")
-    and not any(tok in (item.get("title") or "") for tok in NOISE_CN)
-]
+# 首页「今日雷达」精选池：优先当日去噪 featured + 中文跨境高优信号，限制单信源最多 2 条
+curated_pool = sorted(
+    featured_items if featured_items else commerce_items[:40],
+    key=lambda item: (
+        1 if re.search(r"[\u4e00-\u9fff]", item.get("title") or "") else 0,
+        str(item.get("published_at") or ""),
+        int(item.get("internal_score") or 0),
+    ),
+    reverse=True,
+)
 curated_zh = []
 src_quota = {}
-for item in zh_candidates:
-    src_name = item.get("source") or "行业信源"
-    if src_quota.get(src_name, 0) >= 3:
+seen_curated_urls = set()
+for item in curated_pool + commerce_items[:60]:
+    u = canonical_url(item.get("original_url"))
+    if not u or u in seen_curated_urls:
         continue
+    src_name = item.get("source") or "行业信源"
+    if src_quota.get(src_name, 0) >= 2:
+        continue
+    seen_curated_urls.add(u)
     src_quota[src_name] = src_quota.get(src_name, 0) + 1
     curated_zh.append({
         "t": item.get("title", ""),
@@ -238,6 +286,8 @@ for item in zh_candidates:
         "m": item.get("market", ""),
         "cat": item.get("category", ""),
         "score": item.get("internal_score"),
+        "audience": item.get("audience", ""),
+        "action": item.get("action", ""),
     })
     if len(curated_zh) >= 12:
         break

@@ -57,6 +57,8 @@ def build_payload() -> dict:
             "channel": "commerce",
             "title": item.get("title", ""),
             "summary": item.get("summary", ""),
+            "audience": item.get("audience", ""),
+            "action": item.get("action", ""),
             "source": item.get("source", ""),
             "published_at": item.get("published_at", ""),
             "category": item.get("category", "跨境信号"),
@@ -276,6 +278,13 @@ def build_html(payload: dict) -> str:
     .signal-main h3 a:hover{{color:var(--blue)}}
     .summary{{font-size:12.5px;line-height:1.68;color:var(--ink-2);margin:6px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
     .summary.expanded{{display:block;-webkit-line-clamp:unset;overflow:visible}}
+    .sig-advice{{margin:8px 0 0;padding:8px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line);display:grid;gap:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}}
+    .sig-advice-row{{display:flex;gap:6px;align-items:baseline}}
+    .sig-advice b{{flex:none;font-size:10.5px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 6px}}
+    .sig-advice b.act{{color:var(--signal);border-color:rgba(189,72,37,.24);background:rgba(189,72,37,.07)}}
+    :root[data-theme="dark"] .sig-advice{{background:#0D2538;border-color:rgba(245,243,236,.10)}}
+    :root[data-theme="dark"] .sig-advice b{{background:#112D43;color:#F5F3EC}}
+    :root[data-theme="dark"] .sig-advice b.act{{color:#FF9D73;border-color:rgba(255,157,115,.30);background:rgba(255,157,115,.12)}}
     .sig-foot{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:11px;color:var(--muted)}}
     .sig-foot-l{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
     .summary-toggle{{appearance:none;border:0;background:transparent;color:var(--blue);padding:0;font-size:11px;cursor:pointer}}
@@ -318,6 +327,7 @@ def build_html(payload: dict) -> str:
       </a>
       <nav class="topnav" aria-label="主导航">
         <a href="../">导航</a>
+        <a href="../tools/">工具箱</a>
         <a href="./" aria-current="page">信号</a>
         <a href="../markets/">市场</a>
         <a href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a>
@@ -434,6 +444,7 @@ def build_html(payload: dict) -> str:
       const market=item.market?`<span class="sig-chip mono">${{esc(item.market)}}</span>`:'';
       const hasLongSummary=String(item.summary||'').length>140;
       const summaryMarkup=item.summary?`<p class="summary">${{esc(item.summary)}}</p>`:'';
+      const adviceMarkup=(!isAI&&(item.audience||item.action))?`<div class="sig-advice">${{item.audience?`<div class="sig-advice-row"><b>适用卖家</b><span>${{esc(item.audience)}}</span></div>`:''}}${{item.action?`<div class="sig-advice-row"><b class="act">建议动作</b><span>${{esc(item.action)}}</span></div>`:''}}</div>`:'';
       const toggleBtn=hasLongSummary?'<button class="summary-toggle" type="button" data-summary-toggle aria-expanded="false">展开摘要</button>':'';
       const attribution=isAI?'<span>摘要经智能整理 · 以原文为准</span>':'';
       return `<article class="signal">
@@ -441,7 +452,7 @@ def build_html(payload: dict) -> str:
           <div class="sig-top-l"><span class="sig-badge ${{badgeCls}}"><i aria-hidden="true"></i>${{esc(label)}}</span><strong class="source-name">${{esc(item.source||'原始信源')}}</strong>${{tier}}${{market}}</div>
           <div class="sig-top-r mono">${{meter}}<span>${{esc(day(item.published_at))}}</span></div>
         </div>
-        <div class="signal-main"><h3><a href="${{primary}}" target="_blank" rel="noopener noreferrer">${{esc(item.title)}}</a></h3>${{summaryMarkup}}</div>
+        <div class="signal-main"><h3><a href="${{primary}}" target="_blank" rel="noopener noreferrer">${{esc(item.title)}}</a></h3>${{summaryMarkup}}${{adviceMarkup}}</div>
         <div class="sig-foot"><div class="sig-foot-l">${{toggleBtn}}${{attribution}}</div><a class="sig-open" href="${{primary}}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></div>
       </article>`;
     }}

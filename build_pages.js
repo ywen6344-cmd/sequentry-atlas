@@ -132,12 +132,12 @@ function head(o){
 function topbar(pre){
   return `<header class="site-top"><div class="wrap">
 <a class="site-brand" href="${pre}index.html"><img class="brand-mark-light" src="${pre}assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="" aria-hidden="true"><img class="brand-mark-dark" src="${pre}assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="" aria-hidden="true"><b>序引海图</b><span>Sequentry&nbsp;Atlas</span></a>
-<nav class="site-nav"><a class="nav-link" href="${pre}briefs/">信号中心</a><a class="nav-link" href="${pre}markets/">全球市场</a><a class="nav-link" href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a><button class="theme-btn" id="pageThemeToggle" type="button" aria-label="切换日航/夜航主题"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg><span id="pageThemeLabel">夜航</span></button><a class="to-app" href="${pre}index.html">打开导航 →</a></nav>
+<nav class="site-nav"><a class="nav-link" href="${pre}tools/">工具箱</a><a class="nav-link" href="${pre}briefs/">信号中心</a><a class="nav-link" href="${pre}markets/">全球市场</a><a class="nav-link" href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a><button class="theme-btn" id="pageThemeToggle" type="button" aria-label="切换日航/夜航主题"><svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg><svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg><span id="pageThemeLabel">夜航</span></button><a class="to-app" href="${pre}index.html">打开导航 →</a></nav>
 </div></header>`;
 }
 function footer(pre){
   return `<footer><div class="wrap">
-<div><a href="${pre}index.html">序引海图</a> · 品牌出海的工具海图 · <a href="${pre}briefs/">信号中心</a> · <a href="${pre}guides/">出海指南</a> · <a href="${pre}standards.html">收录与评估标准</a></div>
+<div><a href="${pre}index.html">序引海图</a> · 品牌出海的工具海图 · <a href="${pre}tools/">免费工具箱</a> · <a href="${pre}briefs/">信号中心</a> · <a href="${pre}guides/">出海指南</a> · <a href="${pre}standards.html">收录与评估标准</a></div>
 <div class="cp">© 2026 序引延航（Sequentry）</div>
 </div></footer>
 <script>(function(){var b=document.getElementById("pageThemeToggle"),l=document.getElementById("pageThemeLabel");function s(){if(l)l.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}s();if(b)b.addEventListener("click",function(){var d=document.documentElement.dataset.theme==="dark";if(d)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme="dark";try{localStorage.setItem("sq_atlas_theme",d?"light":"dark");}catch(e){}s();});})();</script>
@@ -305,6 +305,10 @@ buildGuidesHub(guidePages);
 /* ---- sitemap ---- */
 const urls = [
   {loc:'/', freq:'daily', pri:'1.0'},
+  {loc:'/tools/', freq:'weekly', pri:'0.9'},
+  {loc:'/tools/main-image-check.html', freq:'monthly', pri:'0.85'},
+  {loc:'/tools/convert.html', freq:'monthly', pri:'0.85'},
+  {loc:'/tools/upscale.html', freq:'monthly', pri:'0.85'},
   {loc:'/briefs/', freq:'daily', pri:'0.9'},
   {loc:'/standards.html', freq:'monthly', pri:'0.6'},
   {loc:'/markets/', freq:'weekly', pri:'0.8'},

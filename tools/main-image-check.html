@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亚马逊主图体检 · 序引海图免费工具箱</title>
+<meta name="description" content="免费检查亚马逊主图：背景是否纯白（RGB 255）、产品是否占画面 85%、尺寸、格式、色彩与边框，逐条告诉你哪里不合格，能修的一键修好。图片不上传。">
+<link rel="canonical" href="https://atlas.sequentry.com/tools/main-image-check.html">
+<meta name="theme-color" content="#0A2133">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/icons/favicon-atlas.svg?v=4.0">
+<link rel="apple-touch-icon" href="../assets/brand/icons/atlas-apple-touch-icon.png?v=4.0">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="./tools.css">
+<script>(function(){try{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+</svg>
+
+<header class="site-top"><div class="wrap">
+  <a class="site-brand" href="../index.html">
+    <img class="brand-mark-light" src="../assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="" aria-hidden="true">
+    <img class="brand-mark-dark" src="../assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="" aria-hidden="true">
+    <b>序引海图</b><span>Sequentry&nbsp;Atlas</span>
+  </a>
+  <nav class="site-nav">
+    <a class="nav-link cur" href="./">工具箱</a>
+    <a class="nav-link" href="../briefs/">信号中心</a>
+    <a class="nav-link" href="../markets/">全球市场</a>
+    <a class="nav-link" href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a>
+    <button class="theme-btn" id="pageThemeToggle" type="button" aria-label="切换日航/夜航主题">
+      <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>
+      <span id="pageThemeLabel">夜航</span>
+    </button>
+    <a class="to-app" href="../index.html">打开导航 →</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="crumb"><a href="../index.html">序引海图</a><span>/</span><a href="./">免费工具箱</a><span>/</span><span>亚马逊主图体检</span></div>
+  <section class="tool-hero">
+    <span class="kicker"><i></i>FREE TOOL · PIXEL AUDIT</span>
+    <h1>亚马逊主图体检 + 一键修好</h1>
+    <p class="lead">上传一张主图，按像素逐条核查哪一项不合格、差多少。背景发灰、产品占比不足 85%、尺寸偏小、格式不对或带有边框，均可一键修好，产品本身像素不动。</p>
+    <div class="hero-meta">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>图片不上传</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>免费 · 无水印</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>规则核对于 2026-11-02</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="mc" id="mc">
+      <label class="drop mc-drop" id="mc-drop">
+        <input type="file" id="mc-file" accept="image/*,.tif,.tiff" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg>
+        <b>把主图拖到这里，或点击选择一张图片</b>
+        <span>支持 JPG / PNG / TIFF / GIF · 纯浏览器本地计算，不上传服务器</span>
+      </label>
+
+      <div class="mc-res" id="mc-res" hidden>
+        <div class="mc-view">
+          <div class="mc-stage"><canvas id="mc-img"></canvas><canvas id="mc-ov"></canvas></div>
+          <div class="mc-bar">
+            <label><input type="checkbox" id="mc-show" checked>显示问题位置</label>
+            <span class="mc-key"><i class="r"></i>非纯白背景<i class="b"></i>产品外框</span>
+            <span class="mono" id="mc-meta"></span>
+          </div>
+        </div>
+        <div class="mc-side">
+          <div class="mc-sum" id="mc-sum"></div>
+          <div class="mc-list" id="mc-list"></div>
+          <div class="mc-act">
+            <button class="btn signal" id="mc-fix" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>一键修好</button>
+            <a class="btn primary" id="mc-dl" hidden><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>下载修好的图</a>
+            <button class="btn secondary" id="mc-again">换一张</button>
+          </div>
+          <p class="mc-note" id="mc-note"></p>
+          <div class="mc-twinlit-mini">
+            <span><b>主图过了，还需要整套辅图 / A+ / 多色变体？</b>序引延航 Twinlit 提供不走样的商品视觉交付。</span>
+            <a href="mailto:yanhang@sequentry.com?subject=Twinlit%20%E4%BA%A7%E5%93%81%E8%A7%86%E8%A7%89%E4%BA%A4%E4%BB%98%E5%92%A8%E8%AF%A2">获取方案与报价 →</a>
+          </div>
+        </div>
+      </div>
+      <div class="mc-busy" id="mc-busy" hidden>正在逐像素检查…</div>
+    </div>
+
+    <div class="promise">
+      <div><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>图片不上传</b><span>在你的浏览器里处理，关掉页面即清除</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>确定性算法</b><span>不靠 AI 猜，同一张图每次检查结果完全一致</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><b>配套工具</b><span>需要批量改格式或放大尺寸，可切到<a href="./convert.html" style="color:var(--blue)">格式转换</a>或<a href="./upscale.html" style="color:var(--blue)">图片放大</a></span></div>
+    </div>
+  </section>
+
+  <section class="sec-block">
+    <h2 class="sec-h">01 · 按亚马逊官方要求逐条查</h2>
+    <div class="kv-list">
+      <div class="kv"><span>背景纯白</span><span>纯白 RGB 255, 255, 255；看起来白、实际 250 的像素会自动标红。<small class="src">来源：<a href="https://sellercentral.amazon.com/seller-forums/discussions/t/13af96ea-6b07-4bf9-8dbe-a13292c2e3b1" target="_blank" rel="noopener">亚马逊官方论坛 TaylorR_Amazon</a></small></span></div>
+      <div class="kv"><span>产品占画面</span><span>产品主体占画面 85% 或以上（按产品外框最长边计算）；一键修好会自动裁去多余白边至 88% 并居中。</span></div>
+      <div class="kv"><span>像素尺寸</span><span>主图最长边至少 1000 像素以支持放大镜；所有图片需在 500–10000 像素之间。<small class="src">来源：<a href="https://sellercentral.amazon.com/seller-forums/discussions/t/4b3c4c39-6f8c-4312-aa0e-99982eb8f5e1" target="_blank" rel="noopener">亚马逊官方论坛 Manny_Amazon</a></small></span></div>
+      <div class="kv"><span>格式与色彩</span><span>支持 JPEG、TIFF、PNG、静态 GIF，推荐 sRGB 色彩空间的 JPEG。一键修好自动转 sRGB JPEG 并铺纯白底。</span></div>
+      <div class="kv"><span>人工复核项</span><span>额外文字/角标/水印、多余道具、是否实拍照片：列表末尾单列提醒，交付前请目视确认。</span></div>
+    </div>
+  </section>
+
+  <section class="twinlit-slot">
+    <div class="twinlit-slot-copy">
+      <span class="ts-kicker">SEQUENTRY · TWINLIT PRODUCT VISUAL</span>
+      <h2>主图过关了，辅图、A+ 与同款多色变体呢？</h2>
+      <p>序引延航旗下 Twinlit 产品视觉团队专注「不走样」的跨境商品视觉：实拍质感合成、7 张主辅图、双端 A+、多色延展及 15–20 秒产品视频。</p>
+    </div>
+    <div class="twinlit-slot-act">
+      <a class="btn-gold" href="mailto:yanhang@sequentry.com?subject=Twinlit%20%E4%BA%A7%E5%93%81%E8%A7%86%E8%A7%89%E4%BA%A4%E4%BB%98%E5%92%A8%E8%AF%A2">获取方案与报价 →</a>
+      <button class="btn-ghost" type="button" data-copy-wx="hangny_">微信：hangny_</button>
+      <a class="btn-ghost" href="./">全部工具</a>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <div><a href="../index.html">序引海图</a> · <a href="./">免费工具箱</a> · <a href="./convert.html">格式转换</a> · <a href="./upscale.html">图片放大</a> · <a href="../briefs/">信号中心</a></div>
+  <div class="cp">© 2026 序引延航（Sequentry）· 杭州序引效能科技有限公司</div>
+</div></footer>
+
+<script src="./assets/main-check.js"></script>
+<script>
+(function(){
+  var b=document.getElementById("pageThemeToggle"),l=document.getElementById("pageThemeLabel");
+  function s(){if(l)l.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}
+  s();
+  if(b)b.addEventListener("click",function(){
+    var d=document.documentElement.dataset.theme==="dark";
+    if(d)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme="dark";
+    try{localStorage.setItem("sq_atlas_theme",d?"light":"dark");}catch(e){}
+    s();
+  });
+  document.querySelectorAll("[data-copy-wx]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var wx=btn.getAttribute("data-copy-wx");
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(wx).then(function(){var old=btn.textContent;btn.textContent="已复制微信号："+wx;setTimeout(function(){btn.textContent=old;},2200);});
+      }
+    });
+  });
+})();
+</script>
+<script defer src="../analytics-events.js"></script>
+</body>
+</html>

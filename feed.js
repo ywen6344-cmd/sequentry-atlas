@@ -1,80 +1,22 @@
 // 近期动态快照 —— build_feed.py 从 feeds 项目生成；已做发布日期校验、跨来源去重与主题相关性过滤。
 window.NAV_FEED = {
- "updated": "2026-12-16",
- "total": 1434,
- "source_count": 55,
+ "updated": "2026-12-17",
+ "total": 547,
+ "source_count": 38,
  "score_min": 60,
- "overview": "今天最值得注意的，是DTC的“产品叙事”正在被两端挤压：一端是配方与工艺的透明化（如人工色素淘汰），另一端是经典款靠形态微创新续命（如空军一号穆勒版）。品牌研究者应关注：当供应链与AI都难讲清全流程时，DTC的差异化正从“故事”转向可验证的产品动作与渠道效率。",
+ "overview": "今日去噪精选 30 条跨境卖家实操信号（含 10 条高优预警，覆盖 美国、全球、英国 等市场），焦点集中在平台政策（11条）、关税合规（10条）、物流履约（5条）。建议优先核对下方平台政策、关税合规与 AI 电商动向，并对照「适用卖家与建议动作」排查在售店铺。",
  "curated": [
   {
-   "t": "中小企业如何简化跨境资金流动并降低成本",
-   "s": "Finextra 金融科技",
-   "u": "https://www.finextra.com/event-info/641/how-smes-can-simplify-cross-border-money-movement-while-reducing-costs-and-complexity?utm_medium=rssfinextra&utm_source=finextrafeed",
-   "d": "2026-12-16",
-   "p": "P1",
-   "m": "GLOBAL",
-   "cat": "platform-channel",
-   "score": 79
-  },
-  {
-   "t": "规模化代理商务：信任成支付新基石",
-   "s": "Finextra 金融科技",
-   "u": "https://www.finextra.com/event-info/650/agentic-commerce-at-scale-why-trust-is-the-new-foundation-for-payments?utm_medium=rssfinextra&utm_source=finextrafeed",
-   "d": "2026-12-16",
-   "p": "P1",
-   "m": "EU",
-   "cat": "platform-channel",
-   "score": 79
-  },
-  {
-   "t": "谁掌控支付发起？支付未来的争夺战",
-   "s": "Finextra 金融科技",
-   "u": "https://www.finextra.com/event-info/648/who-controls-payment-initiation-the-battle-for-the-future-of-payments?utm_medium=rssfinextra&utm_source=finextrafeed",
-   "d": "2026-12-16",
-   "p": "P1",
-   "m": "GLOBAL",
-   "cat": "platform-channel",
-   "score": 69
-  },
-  {
-   "t": "谷歌Flow新增AI智能体，支持多步骤创作并生成最长60秒视频",
-   "s": "白鲸出海",
-   "u": "http://www.baijing.cn/article/57728",
-   "d": "2026-12-16",
-   "p": "P2",
-   "m": "CN",
-   "cat": "platform-channel",
-   "score": 66
-  },
-  {
-   "t": "通知：电子烟产品税及电子烟税印花税法律效力通知",
+   "t": "指南：海关申报服务数据元素2/3：文件及其他参考代码（联盟）",
    "s": "UK HMRC 税务海关",
-   "u": "https://www.gov.uk/government/publications/vaping-products-duty-and-vaping-duty-stamps-force-of-law-notice",
-   "d": "2026-12-15",
+   "u": "https://www.gov.uk/government/publications/data-element-23-documents-and-other-reference-codes-union-of-the-customs-declaration-service-cds",
+   "d": "2026-12-16",
    "p": "P1",
-   "m": "UK",
+   "m": "US",
    "cat": "compliance-fulfillment",
-   "score": 79
-  },
-  {
-   "t": "英国CBAM指南：现行合格碳定价机制",
-   "s": "UK HMRC 税务海关",
-   "u": "https://www.gov.uk/government/publications/uk-cbam-current-qualifying-carbon-pricing-schemes",
-   "d": "2026-12-15",
-   "p": "P1",
-   "m": "UK",
-   "cat": "compliance-fulfillment",
-   "score": 79
-  },
-  {
-   "t": "指南：所得税数字化服务状态",
-   "s": "UK HMRC 税务海关",
-   "u": "https://www.gov.uk/government/publications/use-software-to-send-income-tax-updates-service-availability-and-issues",
-   "d": "2026-12-15",
-   "p": "P1",
-   "m": "UK",
-   "cat": "compliance-fulfillment",
-   "score": 69
+   "score": 79,
+   "audience": "英区跨境卖家与关务/合规负责人",
+   "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
   },
   {
    "t": "今年黑五，海外电商平台开始争夺AI购物入口",
@@ -84,50 +26,194 @@ window.NAV_FEED = {
    "p": "P2",
    "m": "CN",
    "cat": "platform-channel",
-   "score": 66
+   "score": 61,
+   "audience": "独立站及多平台运营/投放团队",
+   "action": "优化商品标题、结构化参数与主图素材以适配 AI 导购抓取，并小步测试新工具提效。"
   },
   {
-   "t": "2026欧洲电商观察报告：市场规模、消费习惯与监管趋势分析",
-   "s": "白鲸出海",
-   "u": "http://www.baijing.cn/article/57721",
-   "d": "2026-12-15",
-   "p": "P2",
-   "m": "EU",
+   "t": "Ambassador Greer Issues a Statement on Framework for Agreement on Reciprocal Trade with Colombia",
+   "s": "USTR 美国贸易代表",
+   "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/ambassador-greer-issues-statement-framework-agreement-reciprocal-trade-colombia",
+   "d": "2026-12-16",
+   "p": "P0",
+   "m": "US",
+   "cat": "compliance-fulfillment",
+   "score": 92,
+   "audience": "美区跨境卖家与关务/合规负责人",
+   "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+  },
+  {
+   "t": "Fact Sheet: The United States and Colombia Reach a Framework for an Agreement on Reciprocal Trade",
+   "s": "USTR 美国贸易代表",
+   "u": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/december/fact-sheet-united-states-and-colombia-reach-framework-agreement-reciprocal-trade",
+   "d": "2026-12-16",
+   "p": "P0",
+   "m": "US",
+   "cat": "compliance-fulfillment",
+   "score": 92,
+   "audience": "美区跨境卖家与关务/合规负责人",
+   "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+  },
+  {
+   "t": "ShopifyQL `sessions` queries now include server-side-only sessions",
+   "s": "Shopify Developer Changelog",
+   "u": "https://shopify.dev/changelog/prepare-session-queries-for-expanded-server-side-activity",
+   "d": "2026-12-16",
+   "p": "P1",
+   "m": "GLOBAL",
    "cat": "platform-channel",
-   "score": 66
+   "score": 84,
+   "audience": "Shopify 独立站技术/建站团队",
+   "action": "检查自研插件、ERP 对接或埋点脚本是否受接口变更影响，避免订单与报表同步异常。"
   },
   {
-   "t": "Cloudflare临时账户",
-   "s": "Product Hunt",
-   "u": "https://www.producthunt.com/products/cloudflare",
-   "d": "2026-12-14",
+   "t": "Amazon showdown in NYC: online retailer sticks to exit threat",
+   "s": "FreightWaves",
+   "u": "https://www.freightwaves.com/news/amazon-showdown-in-nyc-online-retailer-sticks-to-exit-threat",
+   "d": "2026-12-16",
    "p": "P1",
-   "m": "GLOBAL",
-   "cat": "market-product",
-   "score": 74
+   "m": "US",
+   "cat": "platform-channel",
+   "score": 79,
+   "audience": "美区 Amazon 卖家（FBA/FBM）",
+   "action": "核对 Listing 合规、FBA 费用与库存绩效指标，及时调整定价、备货及配送时效配置。"
   },
   {
-   "t": "GPT直播",
-   "s": "Product Hunt",
-   "u": "https://www.producthunt.com/products/openai",
-   "d": "2026-12-14",
-   "p": "P1",
+   "t": "FM Logistic extends partnership with Carrefour",
+   "s": "Parcel & Postal Tech",
+   "u": "https://www.parcelandpostaltechnologyinternational.com/news/logistics/fm-logistic-extends-partnership-with-carrefour.html",
+   "d": "2026-12-16",
+   "p": "P0",
    "m": "GLOBAL",
-   "cat": "market-product",
-   "score": 68
+   "cat": "supply-ops",
+   "score": 79,
+   "audience": "多市场 FBA 头程与海外仓履约卖家",
+   "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
   },
   {
-   "t": "反重力遥控器",
-   "s": "Product Hunt",
-   "u": "https://www.producthunt.com/products/google-antigravity",
-   "d": "2026-12-13",
+   "t": "Why 2027 could put retailers’ AI ambitions to the test",
+   "s": "ChannelX",
+   "u": "https://channelx.world/2026/12/why-2027-could-put-retailers-ai-ambitions-to-the-test/",
+   "d": "2026-12-16",
    "p": "P1",
-   "m": "GLOBAL",
-   "cat": "market-product",
-   "score": 74
+   "m": "UK",
+   "cat": "brand-retail",
+   "score": 79,
+   "audience": "独立站及多平台运营/投放团队",
+   "action": "优化商品标题、结构化参数与主图素材以适配 AI 导购抓取，并小步测试新工具提效。"
+  },
+  {
+   "t": "How Walmart, Newegg and Gap are adapting ecommerce for AI shopping agents",
+   "s": "Digital Commerce 360",
+   "u": "https://www.digitalcommerce360.com/2026/12/16/how-walmart-newegg-and-gap-are-adapting-ecommerce-for-ai-shopping-agents/",
+   "d": "2026-12-16",
+   "p": "P1",
+   "m": "US",
+   "cat": "platform-channel",
+   "score": 79,
+   "audience": "独立站及多平台运营/投放团队",
+   "action": "优化商品标题、结构化参数与主图素材以适配 AI 导购抓取，并小步测试新工具提效。"
+  },
+  {
+   "t": "Flow: New \"updated\" triggers for companies, pages, inventory transfers and shipments, and more",
+   "s": "Shopify 商家更新日志",
+   "u": "https://changelog.shopify.com/posts/flow-new-updated-triggers-for-companies-pages-inventory-transfers-and-shipments-and-more",
+   "d": "2026-12-16",
+   "p": "P1",
+   "m": "US",
+   "cat": "platform-channel",
+   "score": 79,
+   "audience": "Shopify 品牌独立站卖家",
+   "action": "登录后台核对新功能可用范围，优先在复购、自动化（Flow）或结账环节做小流量验证。"
+  },
+  {
+   "t": "How a mindset shift helped Walgreens refine its micro-fulfillment strategy",
+   "s": "Supply Chain Dive",
+   "u": "https://www.supplychaindive.com/news/how-a-mindset-shift-helped-walgreens-refine-its-micro-fulfillment-strategy/882439/",
+   "d": "2026-12-16",
+   "p": "P1",
+   "m": "US",
+   "cat": "supply-ops",
+   "score": 79,
+   "audience": "美区 FBA 头程与海外仓履约卖家",
+   "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
+  },
+  {
+   "t": "Amazon tests robots in Texas that can assist delivery drivers",
+   "s": "Retail Dive",
+   "u": "https://www.retaildive.com/news/amazon-tests-robots-texas-assist-delivery-drivers/877199/",
+   "d": "2026-12-16",
+   "p": "P1",
+   "m": "US",
+   "cat": "platform-channel",
+   "score": 73,
+   "audience": "美区 Amazon 卖家（FBA/FBM）",
+   "action": "核对 Listing 合规、FBA 费用与库存绩效指标，及时调整定价、备货及配送时效配置。"
   }
  ],
  "by_cat": {
+  "compliance-fulfillment": [
+   {
+    "t": "Ambassador Greer Issues a Statement on Framework for Agreement on Reciprocal Trade with Colombia",
+    "s": "USTR 美国贸易代表",
+    "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/ambassador-greer-issues-statement-framework-agreement-reciprocal-trade-colombia",
+    "d": "2026-12-16",
+    "p": "P0",
+    "m": "US",
+    "cat": "compliance-fulfillment",
+    "score": 92,
+    "audience": "美区跨境卖家与关务/合规负责人",
+    "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+   },
+   {
+    "t": "Fact Sheet: The United States and Colombia Reach a Framework for an Agreement on Reciprocal Trade",
+    "s": "USTR 美国贸易代表",
+    "u": "https://ustr.gov/about/policy-offices/press-office/fact-sheets/2026/december/fact-sheet-united-states-and-colombia-reach-framework-agreement-reciprocal-trade",
+    "d": "2026-12-16",
+    "p": "P0",
+    "m": "US",
+    "cat": "compliance-fulfillment",
+    "score": 92,
+    "audience": "美区跨境卖家与关务/合规负责人",
+    "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+   },
+   {
+    "t": "Trump Announces Trade Deals with India, Vietnam at G20",
+    "s": "SupplyChainBrain 合规",
+    "u": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16581572/trump-announces-trade-deals-with-india-vietnam-at-g20",
+    "d": "2026-12-15",
+    "p": "P0",
+    "m": "US",
+    "cat": "compliance-fulfillment",
+    "score": 91,
+    "audience": "美区跨境卖家与关务/合规负责人",
+    "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+   },
+   {
+    "t": "指南：海关申报服务数据元素2/3：文件及其他参考代码（联盟）",
+    "s": "UK HMRC 税务海关",
+    "u": "https://www.gov.uk/government/publications/data-element-23-documents-and-other-reference-codes-union-of-the-customs-declaration-service-cds",
+    "d": "2026-12-16",
+    "p": "P1",
+    "m": "US",
+    "cat": "compliance-fulfillment",
+    "score": 79,
+    "audience": "英区跨境卖家与关务/合规负责人",
+    "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+   },
+   {
+    "t": "US concludes tariff agreement talks with Vietnam, India",
+    "s": "Supply Chain Dive",
+    "u": "https://www.supplychaindive.com/news/us-concludes-tariff-agreement-talks-with-vietnam-india/877235/",
+    "d": "2026-12-15",
+    "p": "P0",
+    "m": "US",
+    "cat": "compliance-fulfillment",
+    "score": 82,
+    "audience": "美区跨境卖家与关务/合规负责人",
+    "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。"
+   }
+  ],
   "platform-channel": [
    {
     "t": "Shopify IDs no longer imply order",
@@ -136,146 +222,146 @@ window.NAV_FEED = {
     "d": "2026-12-15",
     "p": "P0",
     "m": "GLOBAL",
-    "score": 92
+    "cat": "platform-channel",
+    "score": 87,
+    "audience": "Shopify 独立站技术/建站团队",
+    "action": "检查自研插件、ERP 对接或埋点脚本是否受接口变更影响，避免订单与报表同步异常。"
    },
    {
-    "t": "New customerPaymentMethodRemoteBillingAddressUpdate mutation corrects the billing address on a remote payment method",
-    "s": "Shopify Developer Changelog",
-    "u": "https://shopify.dev/changelog/new-customerpaymentmethodremotebillingaddressupdate-mutation-corrects-the-billing-address-on-a-remote-payment-method",
-    "d": "2026-12-15",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 84
-   },
-   {
-    "t": "Buy again in customer accounts now supports subscriptions, customizations, and add-ons",
-    "s": "Shopify 商家更新日志",
-    "u": "https://changelog.shopify.com/posts/buy-again-in-customer-accounts-now-supports-subscriptions-customizations-and-add-ons",
-    "d": "2026-12-15",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 79
-   },
-   {
-    "t": "Google adds new Gemini options for price monitoring and calls to merchants",
-    "s": "Digital Commerce 360",
-    "u": "https://www.digitalcommerce360.com/2026/12/15/google-adds-new-gemini-options-for-price-monitoring-and-calls-to-merchants/",
-    "d": "2026-12-15",
+    "t": "Amazon showdown in NYC: online retailer sticks to exit threat",
+    "s": "FreightWaves",
+    "u": "https://www.freightwaves.com/news/amazon-showdown-in-nyc-online-retailer-sticks-to-exit-threat",
+    "d": "2026-12-16",
     "p": "P1",
     "m": "US",
-    "score": 79
+    "cat": "platform-channel",
+    "score": 79,
+    "audience": "美区 Amazon 卖家（FBA/FBM）",
+    "action": "核对 Listing 合规、FBA 费用与库存绩效指标，及时调整定价、备货及配送时效配置。"
    },
    {
-    "t": "Meta’s Muse is only the beginning of AI agents in retail",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/metas-muse-is-only-the-beginning-of-ai-agents-in-retail/",
+    "t": "Navigating AI’s potential in today’s warehouses",
+    "s": "Supply Chain Quarterly",
+    "u": "https://www.thescxchange.com/move/store/navigating-ais-potential-in-todays-warehouses",
     "d": "2026-12-15",
+    "p": "P0",
+    "m": "US",
+    "cat": "platform-channel",
+    "score": 82,
+    "audience": "美区 FBA 头程与海外仓履约卖家",
+    "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
+   },
+   {
+    "t": "How Walmart, Newegg and Gap are adapting ecommerce for AI shopping agents",
+    "s": "Digital Commerce 360",
+    "u": "https://www.digitalcommerce360.com/2026/12/16/how-walmart-newegg-and-gap-are-adapting-ecommerce-for-ai-shopping-agents/",
+    "d": "2026-12-16",
     "p": "P1",
-    "m": "UK",
-    "score": 79
+    "m": "US",
+    "cat": "platform-channel",
+    "score": 79,
+    "audience": "独立站及多平台运营/投放团队",
+    "action": "优化商品标题、结构化参数与主图素材以适配 AI 导购抓取，并小步测试新工具提效。"
    },
    {
-    "t": "HKEX and HKMA launch digital payments option for derivatives after-hours trading",
-    "s": "Finextra 金融科技",
-    "u": "https://www.finextra.com/pressarticle/111977/hkex-and-hkma-launch-digital-payments-option-for-derivatives-after-hours-trading?utm_medium=rssfinextra&utm_source=finextrafeed",
-    "d": "2026-12-15",
+    "t": "Flow: New \"updated\" triggers for companies, pages, inventory transfers and shipments, and more",
+    "s": "Shopify 商家更新日志",
+    "u": "https://changelog.shopify.com/posts/flow-new-updated-triggers-for-companies-pages-inventory-transfers-and-shipments-and-more",
+    "d": "2026-12-16",
+    "p": "P1",
+    "m": "US",
+    "cat": "platform-channel",
+    "score": 79,
+    "audience": "Shopify 品牌独立站卖家",
+    "action": "登录后台核对新功能可用范围，优先在复购、自动化（Flow）或结账环节做小流量验证。"
+   },
+   {
+    "t": "ShopifyQL `sessions` queries now include server-side-only sessions",
+    "s": "Shopify Developer Changelog",
+    "u": "https://shopify.dev/changelog/prepare-session-queries-for-expanded-server-side-activity",
+    "d": "2026-12-16",
     "p": "P1",
     "m": "GLOBAL",
-    "score": 79
+    "cat": "platform-channel",
+    "score": 84,
+    "audience": "Shopify 独立站技术/建站团队",
+    "action": "检查自研插件、ERP 对接或埋点脚本是否受接口变更影响，避免订单与报表同步异常。"
    }
   ],
-  "market-product": [
+  "supply-ops": [
    {
-    "t": "Victoria’s Secret freight costs rise as some logistics go in-house",
-    "s": "Retail Dive",
-    "u": "https://www.retaildive.com/news/victorias-secret-freight-costs-rise-q3/877201/",
+    "t": "FM Logistic extends partnership with Carrefour",
+    "s": "Parcel & Postal Tech",
+    "u": "https://www.parcelandpostaltechnologyinternational.com/news/logistics/fm-logistic-extends-partnership-with-carrefour.html",
+    "d": "2026-12-16",
+    "p": "P0",
+    "m": "GLOBAL",
+    "cat": "supply-ops",
+    "score": 79,
+    "audience": "多市场 FBA 头程与海外仓履约卖家",
+    "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
+   },
+   {
+    "t": "Rail Rates Up 10%? The 2027 Freight Market Warning",
+    "s": "FreightWaves",
+    "u": "https://www.freightwaves.com/news/rail-rates-up-10-the-2027-freight-market-warning",
     "d": "2026-12-15",
-    "p": "P1",
+    "p": "P0",
     "m": "US",
-    "score": 83
+    "cat": "supply-ops",
+    "score": 82,
+    "audience": "美区 FBA 头程与海外仓履约卖家",
+    "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
    },
    {
-    "t": "Swedish ecommerce increased 7% in Q3",
-    "s": "Ecommerce News Europe",
-    "u": "https://ecommercenews.eu/swedish-ecommerce-increased-7-in-q3/",
-    "d": "2026-12-15",
-    "p": "P1",
-    "m": "EU",
-    "score": 79
-   },
-   {
-    "t": "State Farm’s talking stanchion pad returns to support basketball marketing",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/news/state-farms-talking-stanchion-pad-returns-to-support-basketball-marketing/877203/",
-    "d": "2026-12-14",
+    "t": "How a mindset shift helped Walgreens refine its micro-fulfillment strategy",
+    "s": "Supply Chain Dive",
+    "u": "https://www.supplychaindive.com/news/how-a-mindset-shift-helped-walgreens-refine-its-micro-fulfillment-strategy/882439/",
+    "d": "2026-12-16",
     "p": "P1",
     "m": "US",
-    "score": 74
+    "cat": "supply-ops",
+    "score": 79,
+    "audience": "美区 FBA 头程与海外仓履约卖家",
+    "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
    },
    {
-    "t": "6 email marketing trends that will define 2027",
-    "s": "Marketing Dive",
-    "u": "https://www.marketingdive.com/spons/6-email-marketing-trends-that-will-define-2027/877131/",
-    "d": "2026-12-14",
-    "p": "P1",
+    "t": "Small parcel tax the death warrant for French cargo airport",
+    "s": "The Loadstar",
+    "u": "https://theloadstar.com/small-parcel-tax-the-death-warrant-for-french-cargo-airport/",
+    "d": "2026-12-16",
+    "p": "P2",
+    "m": "GLOBAL",
+    "cat": "supply-ops",
+    "score": 66,
+    "audience": "Temu / SHEIN / 跨境直邮及托管卖家",
+    "action": "核算小包税与平台规则变动对单品毛利的影响，提前评估海外仓备货或渠道分散方案。"
+   },
+   {
+    "t": "Freight Company: Bill Driegert’s $20m bet that a broker isn’t a broker",
+    "s": "The Loadstar",
+    "u": "https://theloadstar.com/freight-company-bill-driegerts-20m-bet-that-a-broker-isnt-a-broker/",
+    "d": "2026-12-16",
+    "p": "P2",
     "m": "US",
-    "score": 74
+    "cat": "supply-ops",
+    "score": 66,
+    "audience": "美区 FBA 头程与海外仓履约卖家",
+    "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。"
    }
   ],
   "brand-retail": [
    {
-    "t": "Brands Briefing: This bag brand has a 5X growth plan — and it’s betting on loyalty to get there",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/operations/brands-briefing-this-bag-brand-has-a-5x-growth-plan-and-its-betting-on-loyalty-to-get-there/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-15",
+    "t": "Why 2027 could put retailers’ AI ambitions to the test",
+    "s": "ChannelX",
+    "u": "https://channelx.world/2026/12/why-2027-could-put-retailers-ai-ambitions-to-the-test/",
+    "d": "2026-12-16",
     "p": "P1",
-    "m": "US",
-    "score": 79
-   },
-   {
-    "t": "New York or Nowhere moves into Rockefeller Center, leaning into its popularity with tourists",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/marketing/new-york-or-nowhere-moves-into-rockefeller-center-leaning-into-its-popularity-with-tourists/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-15",
-    "p": "P1",
-    "m": "US",
-    "score": 79
-   },
-   {
-    "t": "Glossy 50 2026: The people who shaped fashion and beauty this year",
-    "s": "Glossy",
-    "u": "https://www.glossy.co/announcement/glossy-50-2026-the-people-who-shaped-fashion-and-beauty-this-year/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-14",
-    "p": "P1",
-    "m": "US",
-    "score": 74
-   },
-   {
-    "t": "My Path in Payments: Hitee Chandra Jha, Principal Product Manager",
-    "s": "Checkout.com Blog",
-    "u": "https://www.checkout.com/blog/my-path-in-payments-hitee-chandra-jha-product-manager-growth",
-    "d": "2026-12-15",
-    "p": "P1",
-    "m": "GLOBAL",
-    "score": 69
-   },
-   {
-    "t": "Chime Recruits Intuit CFO Ahead of Planned Stride Bank Acquisition",
-    "s": "PYMNTS 支付新闻",
-    "u": "https://www.pymnts.com/personnel/2026/chime-recruits-intuit-executive-as-cfo-ahead-of-planned-stride-bank-acquisition/",
-    "d": "2026-12-15",
-    "p": "P2",
-    "m": "US",
-    "score": 66
-   },
-   {
-    "t": "Here Are Some Surprising Shoe Brands That Are Attracting Gen Z Now",
-    "s": "Footwear News",
-    "u": "https://wwd.com/footwear-news/shoe-industry-news/gen-z-demographics-fashion-footwear-sneakers-1239493370/",
-    "d": "2026-12-15",
-    "p": "P2",
-    "m": "GLOBAL",
-    "score": 66
+    "m": "UK",
+    "cat": "brand-retail",
+    "score": 79,
+    "audience": "独立站及多平台运营/投放团队",
+    "action": "优化商品标题、结构化参数与主图素材以适配 AI 导购抓取，并小步测试新工具提效。"
    }
   ]
  }

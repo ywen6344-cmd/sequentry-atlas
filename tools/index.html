@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>免费视觉工具箱 · 序引海图 Sequentry Atlas</title>
+<meta name="description" content="序引海图免费跨境产品图工具箱：亚马逊主图体检与一键修、JPG/PNG/WebP/AVIF/HEIC 批量格式转换、Real-ESRGAN 本地图片放大。纯浏览器运行，图片不上传。">
+<link rel="canonical" href="https://atlas.sequentry.com/tools/">
+<meta property="og:title" content="免费视觉工具箱 · 序引海图 Sequentry Atlas">
+<meta property="og:description" content="跨境卖家免费纯本地产品图工具：亚马逊主图体检、格式转换与压缩、图片放大。图片不上传、不加水印。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atlas.sequentry.com/tools/">
+<meta property="og:image" content="https://atlas.sequentry.com/assets/og-cover.png">
+<meta name="theme-color" content="#0A2133">
+<link rel="icon" type="image/svg+xml" href="../assets/brand/icons/favicon-atlas.svg?v=4.0">
+<link rel="apple-touch-icon" href="../assets/brand/icons/atlas-apple-touch-icon.png?v=4.0">
+<link rel="stylesheet" href="../pages.css">
+<link rel="stylesheet" href="./tools.css">
+<script>(function(){try{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+</svg>
+
+<header class="site-top"><div class="wrap">
+  <a class="site-brand" href="../index.html">
+    <img class="brand-mark-light" src="../assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="" aria-hidden="true">
+    <img class="brand-mark-dark" src="../assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="" aria-hidden="true">
+    <b>序引海图</b><span>Sequentry&nbsp;Atlas</span>
+  </a>
+  <nav class="site-nav">
+    <a class="nav-link cur" href="./">工具箱</a>
+    <a class="nav-link" href="../briefs/">信号中心</a>
+    <a class="nav-link" href="../markets/">全球市场</a>
+    <a class="nav-link" href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a>
+    <button class="theme-btn" id="pageThemeToggle" type="button" aria-label="切换日航/夜航主题">
+      <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>
+      <span id="pageThemeLabel">夜航</span>
+    </button>
+    <a class="to-app" href="../index.html">打开导航 →</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="crumb"><a href="../index.html">序引海图</a><span>/</span><span>免费视觉工具箱</span></div>
+  <section class="tool-hero">
+    <span class="kicker"><i></i>SEQUENTRY ATLAS · FREE LOCAL TOOLKIT</span>
+    <h1>跨境卖家免费视觉工具箱</h1>
+    <p class="lead">将产品图上架前的高频小活拆成开箱即用的纯本地工具：所有图片都在你的浏览器中完成计算，不上传服务器、不用注册、不加水印。</p>
+    <div class="hero-meta">
+      <span><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>纯本地运行 · 图片不离机</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>免费 · 无水印 · 免登录</span>
+      <span><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>推荐桌面端 Chrome / Edge</span>
+    </div>
+  </section>
+
+  <section>
+    <div class="tool-grid">
+      <a class="tool-card" href="./main-image-check.html">
+        <div class="tc-top">
+          <span class="tc-ic"><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg></span>
+          <span class="tstat live"><i></i>可用 · 瞬时</span>
+        </div>
+        <h3>亚马逊主图体检 + 一键修</h3>
+        <p>按像素逐条核查 RGB 255 纯白底、产品 85% 占比、像素尺寸、色彩配置与边框；背景发灰、留白过多、格式不对均可一键修好，产品本身不动。</p>
+        <div class="tc-foot">
+          <span class="tc-spec">纯像素规则 · 零模型下载</span>
+          <span class="tc-go">打开工具 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="./convert.html">
+        <div class="tc-top">
+          <span class="tc-ic"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span>
+          <span class="tstat live"><i></i>可用 · 批量</span>
+        </div>
+        <h3>格式转换与批量压缩</h3>
+        <p>JPG、PNG、WebP、AVIF 互转，支持直接读取 iPhone 拍摄的 HEIC 照片；可批量缩小到指定最长边、调压缩质量并一键打包 ZIP 下载。</p>
+        <div class="tc-foot">
+          <span class="tc-spec">上架 JPG / 独立站 WebP · AVIF</span>
+          <span class="tc-go">打开工具 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+
+      <a class="tool-card" href="./upscale.html">
+        <div class="tc-top">
+          <span class="tc-ic"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></span>
+          <span class="tstat live"><i></i>可用 · 本地模型</span>
+        </div>
+        <h3>图片 2× / 4× 清晰放大</h3>
+        <p>内置 Real-ESRGAN 超分辨率模型，在浏览器内自动分块放大 2 倍或 4 倍（优先调用显卡 WebGPU），附局部细节对照，把偏小原图补足上架像素。</p>
+        <div class="tc-foot">
+          <span class="tc-spec">首次加载约 5 MB 模型并缓存</span>
+          <span class="tc-go">打开工具 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+
+      <div class="tool-card is-soon" aria-disabled="true">
+        <div class="tc-top">
+          <span class="tc-ic"><svg class="ic" aria-hidden="true"><use href="#i-eraser"/></svg></span>
+          <span class="tstat soon">即将开放</span>
+        </div>
+        <h3>一键白底（ISNet 本地抠图）</h3>
+        <p>自动抠出实拍产品、去除边缘彩边、铺纯白底并按 88% 占比居中导出主图与透明底 PNG。84 MB 精细抠图模型正在接入高速分发节点，就绪即开。</p>
+        <div class="tc-foot">
+          <span class="tc-spec">待模型 CDN 就绪后开放</span>
+          <span class="tc-spec">敬请期待</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="promise">
+      <div><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><b>隐私安全</b><span>新品未上市的实拍图也放心用，文件不离开本机浏览器</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><b>零门槛使用</b><span>无需注册账号、不限次数、不往导出图里塞水印</span></div>
+      <div><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg><b>与海图工作台打通</b><span>在海图首页按 ⌘K 搜索工具名，随时一键直达</span></div>
+    </div>
+  </section>
+
+  <section class="twinlit-slot" aria-label="产品视觉交付服务">
+    <div class="twinlit-slot-copy">
+      <span class="ts-kicker">SEQUENTRY · TWINLIT PRODUCT VISUAL</span>
+      <h2>单张图用小工具；整套主辅图、A+ 与多色变体交给专业交付</h2>
+      <p>小工具解决单张图的合规、格式与尺寸问题；若需要整套「不走样」的亚马逊主辅图、双端 A+、同款多色延展及 15–20 秒产品短视频，可联系序引延航旗下 Twinlit 视觉团队获取方案与报价。</p>
+    </div>
+    <div class="twinlit-slot-act">
+      <a class="btn-gold" href="mailto:yanhang@sequentry.com?subject=Twinlit%20%E4%BA%A7%E5%93%81%E8%A7%86%E8%A7%89%E4%BA%A4%E4%BB%98%E5%92%A8%E8%AF%A2">获取方案与报价 →</a>
+      <button class="btn-ghost" type="button" data-copy-wx="hangny_">微信：hangny_</button>
+    </div>
+  </section>
+
+  <section class="sec-block" id="oss">
+    <h2 class="sec-h">开源组件与许可声明</h2>
+    <div class="kv-list">
+      <div class="kv"><span>Real-ESRGAN general x4v3</span><span>本地图片放大模型 · BSD-3-Clause<small class="src"><a href="./models/LICENSE-Real-ESRGAN.txt" target="_blank" rel="noopener">查看许可证</a></small></span></div>
+      <div class="kv"><span>ONNX Runtime Web</span><span>浏览器端 WebGPU / WASM 模型推理引擎 · MIT</span></div>
+      <div class="kv"><span>jSquash AVIF（Google Squoosh）</span><span>浏览器端 AVIF 编码器 · Apache-2.0<small class="src"><a href="./vendor/jsquash-avif/LICENSE" target="_blank" rel="noopener">查看许可证</a></small></span></div>
+      <div class="kv"><span>libheif</span><span>iPhone HEIC 照片解码器（独立加载文件） · LGPL-3.0<small class="src"><a href="./vendor/libheif/LICENSE" target="_blank" rel="noopener">查看许可证</a></small></span></div>
+      <div class="kv"><span>fflate</span><span>浏览器端高速 ZIP 打包 · MIT<small class="src"><a href="./vendor/fflate/LICENSE" target="_blank" rel="noopener">查看许可证</a></small></span></div>
+    </div>
+  </section>
+</div></main>
+
+<footer><div class="wrap">
+  <div><a href="../index.html">序引海图</a> · <a href="./">免费工具箱</a> · <a href="../briefs/">信号中心</a> · <a href="../markets/">全球市场</a> · <a href="../standards.html">收录与评估标准</a></div>
+  <div class="cp">© 2026 序引延航（Sequentry）· 杭州序引效能科技有限公司</div>
+</div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById("pageThemeToggle"),l=document.getElementById("pageThemeLabel");
+  function s(){if(l)l.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}
+  s();
+  if(b)b.addEventListener("click",function(){
+    var d=document.documentElement.dataset.theme==="dark";
+    if(d)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme="dark";
+    try{localStorage.setItem("sq_atlas_theme",d?"light":"dark");}catch(e){}
+    s();
+  });
+  document.querySelectorAll("[data-copy-wx]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var wx=btn.getAttribute("data-copy-wx");
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(wx).then(function(){var old=btn.textContent;btn.textContent="已复制微信号："+wx;setTimeout(function(){btn.textContent=old;},2200);});
+      }
+    });
+  });
+})();
+</script>
+<script defer src="../analytics-events.js"></script>
+</body>
+</html>
