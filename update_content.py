@@ -48,7 +48,8 @@ def main() -> int:
     before = {path: digest(path) for path in OUTPUTS}
     if not args.skip_commerce:
         run("build_feed.py")
-    run("fetch_aihot.py", *( ["--force"] if args.force_aihot else [] ))
+    # 对外海图已改由 build_feed.py 使用自有 pipeline 原始 AI 信源生成 aihot.js / data/aihot.json，
+    # 不再调用第三方 fetch_aihot.py 对外再分发（本机 AIHOT RSS 由 pipeline/fetch_aihot_local.py 单独服务内部雷达）。
     run("build_briefs.py")
     changed = [path.relative_to(ROOT) for path in OUTPUTS if before[path] != digest(path)]
 

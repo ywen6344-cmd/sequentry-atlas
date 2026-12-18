@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build the standalone Sequentry signal center from local snapshots."""
+"""Build the standalone Sequentry Atlas public signal center from local snapshots.
 
+Brand v4.0 居中清爽版式 + 日航/夜航双主题 + 近30天可点击日趋势 + 每日主线回看 + 扁平直读信号流。
+"""
 from __future__ import annotations
 
 import json
+import re
+from collections import Counter
 from pathlib import Path
-
 
 ROOT = Path(__file__).resolve().parent
 AIHOT_PATH = ROOT / "data" / "aihot.json"
@@ -24,305 +27,294 @@ def read_json(path: Path) -> dict:
 
 
 def script_json(value: object) -> str:
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
 def build_payload() -> dict:
     aihot = read_json(AIHOT_PATH)
     commerce = read_json(COMMERCE_PATH)
     items = []
-
-    for item in aihot.get("items", []):
-        if not isinstance(item, dict):
-            continue
-        items.append({
-            "id": item.get("id", ""),
-            "channel": "aihot",
-            "title": item.get("title", ""),
-            "summary": item.get("summary", ""),
-            "source": item.get("source", "AI 资讯"),
-            "published_at": item.get("published_at", ""),
-            "category": item.get("category", "AI 动态"),
-            "raw_category": "ai",
-            "source_score": item.get("source_score"),
-            "permalink": item.get("permalink", ""),
-            "original_url": item.get("original_url", ""),
-        })
+    seen_urls = set()
 
     for item in commerce.get("items", []):
         if not isinstance(item, dict):
             continue
+        url = str(item.get("original_url") or "").strip()
+        if url:
+            seen_urls.add(url.split("?", 1)[0].rstrip("/"))
         items.append({
             "id": item.get("id", ""),
-            "channel": "commerce",
-            "title": item.get("title", ""),
-            "summary": item.get("summary", ""),
-            "audience": item.get("audience", ""),
-            "action": item.get("action", ""),
-            "source": item.get("source", ""),
-            "published_at": item.get("published_at", ""),
-            "category": item.get("category", "跨境信号"),
-            "raw_category": item.get("raw_category", ""),
+            "ch": "commerce",
+            "t": item.get("title", ""),
+            "orig": item.get("original_title", ""),
+            "sum": item.get("summary", ""),
+            "aud": item.get("audience", ""),
+            "act": item.get("action", ""),
+            "src": item.get("source", ""),
+            "d": str(item.get("published_at") or "")[:10],
+            "cat": item.get("category", "platform-channel"),
             "theme": item.get("theme", ""),
-            "market": item.get("market", ""),
-            "priority": item.get("priority", ""),
-            "internal_score": item.get("internal_score"),
+            "mkt": item.get("market", ""),
+            "sc": int(item.get("internal_score") or 0),
             "tier": item.get("tier", ""),
-            "source_id": item.get("source_id", ""),
-            "featured": bool(item.get("featured")),
-            "original_title": item.get("original_title", ""),
-            "confirmations": item.get("confirmations", 0),
-            "original_url": item.get("original_url", ""),
+            "hi": bool(item.get("priority") == "P0" or item.get("escalated") or int(item.get("internal_score") or 0) >= 82),
+            "feat": bool(item.get("featured")),
+            "u": url,
+        })
+
+    ai_only_count = 0
+    for item in aihot.get("items", []):
+        if not isinstance(item, dict):
+            continue
+        url = str(item.get("original_url") or item.get("permalink") or "").strip()
+        canon = url.split("?", 1)[0].rstrip("/")
+        # Keep AI channel entries distinct even if URL also appears in commerce (marked ch='ai')
+        ai_only_count += 1
+        items.append({
+            "id": "ai_" + str(item.get("id") or ai_only_count),
+            "ch": "ai",
+            "t": item.get("title", ""),
+            "orig": item.get("title_en", ""),
+            "sum": item.get("summary", ""),
+            "aud": "",
+            "act": "",
+            "src": item.get("source", "行业信源"),
+            "d": str(item.get("published_at") or "")[:10],
+            "cat": "ai",
+            "theme": item.get("category", "AI 动态"),
+            "mkt": "",
+            "sc": int(item.get("source_score") or 70),
+            "tier": "",
+            "hi": bool(item.get("selected") or int(item.get("source_score") or 0) >= 82),
+            "feat": bool(item.get("selected")),
+            "u": url,
+            "dup": canon in seen_urls,
         })
 
     items.sort(
-        key=lambda item: (
-            str(item.get("published_at") or ""),
-            item.get("channel") == "commerce",
-            int(item.get("internal_score") or item.get("source_score") or 0),
-        ),
+        key=lambda x: (x["d"], 1 if x["feat"] else 0, x["sc"]),
         reverse=True,
     )
+
+    # Build daily counts for 30-day timeline bar chart (based on commerce + non-duplicate AI)
+    day_tot = Counter()
+    day_hi = Counter()
+    for it in items:
+        if it.get("dup"):
+            continue
+        if re.match(r"^\d{4}-\d{2}-\d{2}$", it["d"]):
+            day_tot[it["d"]] += 1
+            if it["hi"]:
+                day_hi[it["d"]] += 1
+
+    timeline = [
+        {"d": d, "n": day_tot[d], "h": day_hi[d]}
+        for d in sorted(day_tot.keys())[-30:]
+    ]
+
     commerce_ts = commerce.get("generated_at", "")
     aihot_ts = aihot.get("fetched_at", "")
     latest_ts = max([t for t in (commerce_ts, aihot_ts) if t], default="")
+
     return {
         "generated_at": latest_ts,
-        "aihot_updated_at": aihot_ts,
-        "commerce_updated_at": commerce_ts,
-        "aihot_stale": bool(aihot.get("stale")),
-        "hot_topics": aihot.get("hot_topics", []),
-        "commerce_total": commerce.get("count", 0),
+        "history_days": commerce.get("history_days", 30),
+        "commerce_count": commerce.get("count", 0),
+        "ai_count": ai_only_count,
+        "featured_count": commerce.get("featured_count", 0),
         "source_count": commerce.get("source_count", 0),
-        "score_min": commerce.get("score_min", 60),
-        "editorial_overview": commerce.get("overview", ""),
+        "overview": commerce.get("overview", ""),
+        "daily_overviews": commerce.get("daily_overviews", {}),
+        "timeline": timeline,
         "items": items,
     }
 
 
-def build_html(payload: dict) -> str:
-    data = script_json(payload)
-    return f'''<!doctype html>
+HTML_TEMPLATE = r"""<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="序引海图信号中心：AI 动态、跨境政策与市场经营信号的每日聚合，由序引延航（Sequentry）维护。">
+  <meta name="description" content="序引海图信号中心：近 30 天跨境政策、平台规则、供应链与 AI 电商信号的每日聚合与主线回看，由序引延航（Sequentry）维护。">
   <meta name="theme-color" content="#0A2133">
   <link rel="icon" type="image/svg+xml" href="../assets/brand/icons/favicon-atlas.svg?v=4.0">
   <link rel="apple-touch-icon" href="../assets/brand/icons/atlas-apple-touch-icon.png?v=4.0">
   <link rel="stylesheet" href="../assets/brand/tokens/brand-tokens.css">
-  <script>(function(){{try{{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}}catch(e){{}}}})();</script>
+  <script>(function(){try{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
   <title>信号中心 · 序引海图 Sequentry Atlas</title>
   <style>
-    :root{{--ink:#0A2133;--ink-2:#475A69;--muted:#607382;--light:#7F919E;--line:rgba(10,33,51,.10);--line-strong:rgba(10,33,51,.22);--panel:#F2F1EC;--bg:#F8F7F4;--paper:#FFFFFF;--blue:#1A4BB8;--signal:#BD4825;--foil:#DFC092;--ai:#0D7A70;--red:#BD4825;--cat-platform:#1A4BB8;--cat-brand:#0D7A70;--cat-market:#945912;--cat-compliance:#BD4825;--cat-ops:#475A69;--header:60px}}
-    *{{box-sizing:border-box}}
-    html{{scroll-behavior:smooth;background:var(--bg)}}
-    body{{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}}
-    a{{color:inherit}}
-    button,input,select{{font:inherit}}
-    .mono{{font-family:"Geist Mono","JetBrains Mono","SFMono-Regular",Consolas,monospace}}
-    .brand img.brand-mark-dark{{display:none}}
-    :root[data-theme="dark"] .brand img.brand-mark-light{{display:none}}
-    :root[data-theme="dark"] .brand img.brand-mark-dark{{display:block}}
+    :root{
+      --bg:#F5F3EC; --paper:#FCFBF7; --panel:#EDEAE0;
+      --ink:#0A2133; --ink-2:#475A69; --muted:#6C7D8A;
+      --line:rgba(10,33,51,.12); --line-strong:rgba(10,33,51,.24);
+      --blue:#1A4BB8; --ai:#0D7A70; --amber:#945912; --signal:#BD4825; --foil:#DFC092;
+      --header:62px; --ease:cubic-bezier(.22,1,.36,1);
+    }
+    :root[data-theme="dark"]{
+      color-scheme:dark;
+      --bg:#0A2133; --paper:#112D43; --panel:#0D2538;
+      --ink:#F5F3EC; --ink-2:#A9BAC6; --muted:#7F95A6;
+      --line:rgba(245,243,236,.12); --line-strong:rgba(245,243,236,.26);
+      --blue:#7EA3FF; --ai:#4BC6B8; --amber:#E8AD5A; --signal:#FF9D73; --foil:#DFC092;
+    }
+    *{box-sizing:border-box}
+    html{background:var(--bg)}
+    body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit;color:inherit}
+    button,select{cursor:pointer}
+    .mono{font-family:"Geist Mono","JetBrains Mono",Consolas,monospace}
+    .serif{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif}
 
-    /* 顶栏（与首页 SaaS App Shell 统一） */
-    .topbar{{height:var(--header);display:flex;align-items:center;border-bottom:1px solid var(--line);background:rgba(248,247,244,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}}
-    .topbar-inner{{width:100%;padding:0 22px;display:flex;align-items:center;gap:20px}}
-    .brand{{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:max-content}}
-    .brand img{{width:32px;height:32px;display:block}}
-    .brand-copy{{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:16px;letter-spacing:.02em;color:var(--ink)}}
-    .brand-copy small{{font-size:10px;letter-spacing:.14em;color:var(--muted);font-family:"Geist Mono","JetBrains Mono",Consolas,monospace;font-weight:500}}
-    .topnav{{margin-left:auto;display:flex;gap:6px;align-items:center}}
-    .topnav a{{text-decoration:none;color:var(--ink-2);font-size:13px;padding:6px 11px;border:1px solid transparent;border-radius:7px;transition:all .15s}}
-    .topnav a[aria-current="page"]{{color:#F5F3EC;border-color:var(--ink);background:var(--ink);font-weight:600}}
-    .topnav a:hover:not([aria-current="page"]){{color:var(--ink);border-color:var(--line);background:var(--paper)}}
-    .theme-btn{{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink-2);padding:6px 10px;font-size:11px;cursor:pointer;white-space:nowrap;transition:all .15s}}
-    .theme-btn:hover{{border-color:var(--ink);color:var(--ink)}}
-    .theme-btn svg{{width:12px;height:12px;flex:none}}
-    .theme-btn .ic-sun{{display:none}}
-    :root[data-theme="dark"] .theme-btn .ic-moon{{display:none}}
-    :root[data-theme="dark"] .theme-btn .ic-sun{{display:block}}
+    .brand img.mark-dark{display:none}
+    :root[data-theme="dark"] .brand img.mark-light{display:none}
+    :root[data-theme="dark"] .brand img.mark-dark{display:block}
 
-    /* 全宽 SaaS 双栏工作台 */
-    .layout{{width:100%;display:grid;grid-template-columns:244px minmax(0,1fr);min-height:calc(100vh - var(--header))}}
-    .rail{{position:sticky;top:var(--header);height:calc(100vh - var(--header));overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:14px 12px 24px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}}
-    .rail::-webkit-scrollbar{{width:0;height:0}}
-    .rail-ws{{display:flex;align-items:center;gap:9px;padding:4px 6px 12px;border-bottom:1px solid var(--line)}}
-    .rail-ws-badge{{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#F5F3EC;display:grid;place-items:center;font:11px/1 "Geist Mono",Consolas,monospace;font-weight:700;flex:none}}
-    .rail-ws strong{{display:block;font-size:13px;line-height:1.2;color:var(--ink)}}
-    .rail-ws small{{display:block;font:9.5px/1.1 "Geist Mono",Consolas,monospace;color:var(--muted);letter-spacing:.08em}}
-    .eyebrow{{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;text-transform:uppercase}}
-    .rail-sec-title{{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--light);padding:0 8px;margin:0 0 6px}}
-    .filter-list{{display:grid;gap:3px}}
-    .filter{{appearance:none;border:1px solid transparent;border-radius:8px;background:transparent;text-align:left;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;color:var(--ink-2);transition:all .14s}}
-    .filter:hover{{background:rgba(255,255,255,.72);color:var(--ink)}}
-    .filter.active{{background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:0 1px 3px rgba(10,33,51,.05)}}
-    .filter b{{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px}}
-    .filter .f-dot{{width:6px;height:6px;border-radius:50%;background:var(--light);flex:none}}
-    .filter.active .f-dot{{background:var(--signal)}}
-    .filter span{{font-size:10px;color:var(--muted);background:rgba(10,33,51,.06);padding:3px 7px;border-radius:99px}}
-    .filter.active span{{background:rgba(189,72,37,.12);color:var(--signal);font-weight:700}}
-    .rail-block{{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}}
-    .topic-list{{margin:8px 0 0;padding:0;list-style:none}}
-    .topic-list li{{font-size:11.5px;line-height:1.5;color:var(--ink-2);padding:7px 0;border-bottom:1px solid var(--line)}}
-    .topic-list li:last-child{{border-bottom:0;padding-bottom:0}}
-    .source-note{{font-size:10.5px;line-height:1.55;color:var(--muted);margin:10px 0 0}}
+    /* 居中顶栏（与全站日航/夜航无缝统一） */
+    .topbar{height:var(--header);border-bottom:1px solid var(--line);background:rgba(245,243,236,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}
+    :root[data-theme="dark"] .topbar{background:rgba(10,33,51,.94)}
+    .topbar-inner{max-width:1280px;height:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+    .brand img{width:30px;height:30px;display:block}
+    .brand-copy{display:flex;align-items:baseline;gap:8px;font-weight:700;font-size:16px;letter-spacing:.02em}
+    .brand-copy small{font:500 10px/1 "Geist Mono",Consolas,monospace;letter-spacing:.13em;color:var(--muted)}
+    .topnav{margin-left:auto;display:flex;gap:6px;align-items:center}
+    .topnav a{color:var(--ink-2);font-size:13px;padding:6px 12px;border:1px solid transparent;border-radius:6px;transition:all .18s var(--ease)}
+    .topnav a[aria-current="page"]{color:#F5F3EC;background:#0A2133;font-weight:600}
+    :root[data-theme="dark"] .topnav a[aria-current="page"]{color:#0A2133;background:#F5F3EC}
+    .topnav a:hover:not([aria-current="page"]){color:var(--ink);border-color:var(--line);background:var(--paper)}
+    .theme-btn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink-2);padding:6px 10px;font-size:12px;white-space:nowrap;transition:all .18s var(--ease)}
+    .theme-btn:hover{border-color:var(--ink);color:var(--ink)}
+    .theme-btn svg{width:13px;height:13px;flex:none}
+    .theme-btn .ic-sun{display:none}
+    :root[data-theme="dark"] .theme-btn .ic-moon{display:none}
+    :root[data-theme="dark"] .theme-btn .ic-sun{display:block}
+    :root[data-theme="dark"] .theme-btn{border-color:rgba(223,192,146,.32);background:rgba(223,192,146,.10);color:var(--foil)}
 
-    /* 右侧主工作流 */
-    .desk-main{{min-width:0;padding:22px 28px 64px}}
-    .desk-inner{{max-width:1120px;margin:0 auto}}
-    .hero{{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 0 16px;margin-bottom:14px;border-bottom:1px solid var(--line)}}
-    .hero-l{{min-width:0}}
-    .hero-title-row{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}}
-    .hero h1{{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0;color:var(--ink)}}
-    .hero p{{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.55}}
-    .status{{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);background:var(--panel);padding:4px 9px;border-radius:99px}}
-    .status-dot{{width:7px;height:7px;border-radius:50%;background:var(--light);position:relative;flex:none}}
-    .status-dot.live{{background:var(--signal)}}
-    .status-dot.live::after{{content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid var(--signal);animation:sq-radar-ping 1.9s cubic-bezier(.22,1,.36,1) infinite}}
-    .hero-stats{{display:flex;gap:10px;flex:none}}
-    .stat{{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-width:112px}}
-    .stat b{{display:block;font-size:20px;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}}
-    .stat span{{display:block;margin-top:3px;font-size:10px;color:var(--muted)}}
+    /* 居中主骨架：无底色粘性左栏 + 清晰主阅读区 */
+    .shell{max-width:1280px;margin:0 auto;padding:24px 28px 64px;display:grid;grid-template-columns:224px minmax(0,1fr);gap:28px;align-items:start}
+    .rail{position:sticky;top:calc(var(--header) + 20px);display:flex;flex-direction:column;gap:16px}
+    .rail-sec h4{margin:0 0 6px;padding:0 10px;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+    .nav-list{display:flex;flex-direction:column;gap:3px}
+    .nav-btn{width:100%;display:flex;align-items:center;gap:8px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink-2);font-size:13.5px;text-align:left;transition:all .16s var(--ease)}
+    .nav-btn:hover{background:var(--panel);color:var(--ink)}
+    .nav-btn.on{background:#0A2133;color:#F5F3EC;font-weight:600}
+    :root[data-theme="dark"] .nav-btn.on{background:#F5F3EC;color:#0A2133}
+    .nav-btn .dot{width:7px;height:7px;border-radius:50%;flex:none}
+    .nav-btn .cnt{margin-left:auto;font:11.5px "Geist Mono",Consolas,monospace;color:var(--muted);background:var(--panel);padding:1px 7px;border-radius:99px}
+    .nav-btn.on .cnt{background:rgba(255,255,255,.18);color:inherit}
+    :root[data-theme="dark"] .nav-btn.on .cnt{background:rgba(10,33,51,.14);color:#0A2133}
 
-    /* 紧凑整合控制卡（2 行替代原 4 层条） */
-    .filter-deck{{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:10px;margin-bottom:14px;box-shadow:0 1px 3px rgba(10,33,51,.03)}}
-    .deck-row{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
-    .deck-row+.deck-row{{padding-top:10px;border-top:1px solid var(--line)}}
-    .facet-label{{font-size:10px;letter-spacing:.08em;color:var(--light);text-transform:uppercase;flex:none}}
-    .facet-options{{display:flex;flex-wrap:wrap;gap:5px;align-items:center}}
-    .facet{{appearance:none;border:1px solid transparent;border-radius:6px;background:var(--panel);color:var(--ink-2);padding:5px 10px;font-size:11.5px;cursor:pointer;transition:all .14s}}
-    .facet:hover{{background:var(--bg);border-color:var(--line);color:var(--ink)}}
-    .facet.active{{background:var(--ink);border-color:var(--ink);color:#F5F3EC;font-weight:600}}
-    .date-system{{display:inline-flex;align-items:center;gap:6px}}
-    .date-select{{height:28px;min-width:168px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink-2);padding:0 24px 0 8px;font-size:11px;cursor:pointer;outline:0}}
-    .date-select:hover,.date-select:focus{{border-color:var(--blue);color:var(--ink)}}
-    .date-availability{{display:none}}
-    .deck-right{{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}}
-    .view-options{{display:inline-flex;gap:2px;background:var(--panel);padding:3px;border-radius:7px}}
-    .view-options .facet{{padding:4px 9px;font-size:11px;background:transparent;border:0}}
-    .view-options .facet.active{{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(10,33,51,.08)}}
-    .search{{width:240px;display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--line);border-radius:7px;height:32px;padding:0 10px}}
-    .search:focus-within{{border-color:var(--blue);background:var(--paper)}}
-    .search span{{color:var(--light);font-size:12px}}
-    .search input{{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:12px}}
-    .result-count{{font-size:10.5px;color:var(--muted);white-space:nowrap}}
+    .rail-tools{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+    .rail-tools strong{display:block;font-size:13px;color:var(--ink);margin-bottom:4px}
+    .rail-tools p{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.55}
+    .rail-tools a{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+    .rail-tools a:hover{color:var(--blue)}
 
-    /* 轻量可折叠核心摘要（无左侧模板粗色条） */
-    .core-brief{{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin-bottom:14px}}
-    .core-brief-head{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}}
-    .core-brief-head-l{{display:flex;align-items:center;gap:8px;min-width:0}}
-    .cb-pill{{font-size:10px;font-weight:700;color:var(--signal);background:rgba(189,72,37,.11);padding:3px 7px;border-radius:5px;white-space:nowrap}}
-    .core-brief h2{{margin:0;font-size:14px;font-weight:700;color:var(--ink)}}
-    .cb-toggle{{border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink-2);padding:4px 9px;font-size:11px;cursor:pointer;white-space:nowrap}}
-    .cb-toggle:hover{{border-color:var(--ink);color:var(--ink)}}
-    .core-brief p{{margin:0;color:var(--ink-2);font-size:12.5px;line-height:1.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
-    .core-brief.expanded p{{display:block;-webkit-line-clamp:unset}}
-    .core-brief-meta{{margin-top:6px;color:var(--muted);font-size:10px}}
+    .main{min-width:0}
+    .hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+    .hero h1{margin:0;font-size:26px;line-height:1.25;letter-spacing:.01em}
+    .hero-sub{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:13px;color:var(--muted)}
+    .live-pill{display:inline-flex;align-items:center;gap:6px;background:var(--panel);padding:3px 9px;border-radius:99px;font-size:11.5px;color:var(--ink-2)}
+    .live-pill i{width:7px;height:7px;border-radius:50%;background:var(--signal);display:inline-block}
+    .kpis{display:flex;gap:10px;flex-wrap:wrap}
+    .kpi{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:9px 14px;min-width:104px}
+    .kpi b{display:block;font:700 20px/1.1 "Geist Mono",Consolas,monospace;color:var(--ink)}
+    .kpi span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 
-    /* 列表顶控制行 */
-    .feed-head{{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 10px;color:var(--muted);font-size:10.5px}}
-    .feed-head-tools{{display:flex;gap:10px}}
-    .feed-head-tools button{{appearance:none;border:0;background:transparent;color:var(--muted);padding:0;cursor:pointer;font-size:11px}}
-    .feed-head-tools button:hover{{color:var(--blue);text-decoration:underline}}
+    /* 每日主线精装卡片（纯净呈现 DeepSeek 研判，无规则废话稀释） */
+    .mainline{background:#0A2133;color:#F5F3EC;border-radius:8px;padding:18px 20px;margin-bottom:16px;border:1px solid rgba(223,192,146,.22)}
+    :root[data-theme="dark"] .mainline{background:#112D43;border-color:rgba(223,192,146,.28)}
+    .ml-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+    .ml-kicker{display:inline-flex;align-items:center;gap:8px;font:600 11.5px "Geist Mono",Consolas,monospace;letter-spacing:.06em;color:var(--foil)}
+    .ml-kicker i{width:7px;height:7px;border-radius:50%;background:#FF9D73;display:inline-block}
+    .ml-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .ml-chip{border:1px solid rgba(245,243,236,.22);background:transparent;color:#C8D6E0;border-radius:99px;padding:3px 9px;font:11.5px "Geist Mono",Consolas,monospace;transition:all .15s}
+    .ml-chip:hover,.ml-chip.on{background:rgba(223,192,146,.18);border-color:var(--foil);color:#F5F3EC}
+    .mainline p{margin:0;font-size:14.5px;line-height:1.78;color:#ECECE6}
+    .mainline .ml-note{margin-top:8px;font-size:11.5px;color:#8FA4B5}
 
-    /* 现代分组与信号卡片流 */
-    .day{{margin-top:16px}}
-    .day:first-child{{margin-top:0}}
-    .day-label{{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}}
-    .day-label h2{{margin:0;font-size:15px;font-weight:700;color:var(--ink)}}
-    .day-label span{{font-size:10px;color:var(--muted)}}
-    .category-group,.timeline-group{{margin-top:10px}}
-    .category-toggle{{appearance:none;width:100%;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;padding:10px 14px;text-align:left;cursor:pointer;transition:border-color .15s}}
-    .category-toggle:hover{{border-color:var(--line-strong)}}
-    .category-toggle-name{{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:700}}
-    .category-dot{{width:7px;height:7px;border-radius:50%;background:var(--ink-2);flex:0 0 auto}}
-    .category-dot.platform-channel{{background:var(--cat-platform)}}
-    .category-dot.compliance-fulfillment{{background:var(--cat-compliance)}}
-    .category-dot.market-product{{background:var(--cat-market)}}
-    .category-dot.brand-retail{{background:var(--cat-brand)}}
-    .category-dot.supply-ops{{background:var(--cat-ops)}}
-    .category-toggle-meta{{font-size:10px;color:var(--muted);white-space:nowrap}}
-    .category-toggle-state{{font-size:10px;color:var(--blue);min-width:26px;text-align:right}}
-    .category-sources[hidden],.source-items[hidden],.timeline-track[hidden]{{display:none}}
-    .category-sources{{padding:8px 0 4px 12px;display:grid;gap:10px}}
-    .source-group{{display:grid;gap:7px}}
-    .source-toggle{{appearance:none;width:100%;border:0;border-radius:7px;background:var(--panel);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:7px 11px;text-align:left;cursor:pointer}}
-    .source-toggle:hover{{color:var(--blue)}}
-    .source-toggle-name{{font-size:11.5px;font-weight:700}}
-    .source-toggle-meta{{font-size:10px;color:var(--muted)}}
-    .source-toggle-state{{font-size:10px;color:var(--blue);min-width:26px;text-align:right}}
-    .source-items,.timeline-day-items{{display:grid;gap:8px}}
-    .timeline-track{{padding:8px 0 4px 14px;border-left:1px solid var(--line);display:grid;gap:12px}}
-    .timeline-day{{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:start}}
-    .timeline-marker{{padding-top:12px;color:var(--muted);font-size:10.5px}}
+    /* 近 30 天可点击日趋势柱状图 */
+    .chart-box{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:13px 16px 11px;margin-bottom:14px}
+    .chart-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .chart-head strong{font-size:13px;color:var(--ink)}
+    .chart-head span{font-size:11.5px;color:var(--muted)}
+    .bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;height:74px;padding-top:6px}
+    .dbar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;border:0;background:transparent;padding:0}
+    .dbar .col{width:100%;max-width:22px;border-radius:3px 3px 0 0;background:rgba(10,33,51,.22);position:relative;overflow:hidden;min-height:3px;transition:background .15s}
+    :root[data-theme="dark"] .dbar .col{background:rgba(245,243,236,.22)}
+    .dbar .col .hi{position:absolute;bottom:0;left:0;right:0;background:var(--signal)}
+    .dbar:hover .col{background:var(--blue)}
+    .dbar.on .col{background:var(--ink);outline:2px solid var(--ink);outline-offset:1px}
+    .dbar small{font:10px "Geist Mono",Consolas,monospace;color:var(--muted);line-height:1}
+    .dbar.on small{color:var(--ink);font-weight:700}
 
-    /* 单条信号卡片（干净圆角 SaaS 卡，无宽空白） */
-    .signal{{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 15px;display:grid;gap:7px;transition:border-color .16s ease,box-shadow .18s ease,transform .18s ease}}
-    .signal:hover{{border-color:var(--line-strong);box-shadow:0 8px 20px -12px rgba(10,33,51,.14);transform:translateY(-1px)}}
-    .sig-top{{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}}
-    .sig-top-l{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}}
-    .sig-badge{{display:inline-flex;align-items:center;gap:5px;padding:3px 7px;border-radius:5px;font-size:10px;font-weight:650;background:rgba(26,75,184,.10);color:var(--blue)}}
-    .sig-badge i{{width:5px;height:5px;border-radius:50%;background:currentColor;display:inline-block}}
-    .sig-badge.ai{{background:rgba(13,122,112,.11);color:var(--ai)}}
-    .sig-badge.high{{background:rgba(189,72,37,.11);color:var(--signal)}}
-    .source-name{{font-size:11.5px;font-weight:650;color:var(--ink)}}
-    .sig-chip{{font-size:10px;color:var(--muted);background:var(--panel);padding:2px 6px;border-radius:4px}}
-    .sig-top-r{{display:flex;align-items:center;gap:10px;flex:none;font-size:10px;color:var(--muted)}}
-    .strength-bar{{display:inline-grid;grid-template-columns:repeat(4,5px);gap:2px;vertical-align:middle}}
-    .strength-bar i{{display:block;height:4px;border-radius:1px;background:var(--line)}}
-    .strength-bar i.on{{background:var(--signal)}}
-    .signal-main h3{{font-size:15px;font-weight:650;line-height:1.45;margin:0;color:var(--ink);overflow-wrap:anywhere}}
-    .signal-main h3 a{{text-decoration:none}}
-    .signal-main h3 a:hover{{color:var(--blue)}}
-    .summary{{font-size:12.5px;line-height:1.68;color:var(--ink-2);margin:6px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}}
-    .summary.expanded{{display:block;-webkit-line-clamp:unset;overflow:visible}}
-    .sig-advice{{margin:8px 0 0;padding:8px 10px;border-radius:7px;background:var(--panel);border:1px solid var(--line);display:grid;gap:4px;font-size:12px;line-height:1.55;color:var(--ink-2)}}
-    .sig-advice-row{{display:flex;gap:6px;align-items:baseline}}
-    .sig-advice b{{flex:none;font-size:10.5px;font-weight:700;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 6px}}
-    .sig-advice b.act{{color:var(--signal);border-color:rgba(189,72,37,.24);background:rgba(189,72,37,.07)}}
-    :root[data-theme="dark"] .sig-advice{{background:#0D2538;border-color:rgba(245,243,236,.10)}}
-    :root[data-theme="dark"] .sig-advice b{{background:#112D43;color:#F5F3EC}}
-    :root[data-theme="dark"] .sig-advice b.act{{color:#FF9D73;border-color:rgba(255,157,115,.30);background:rgba(255,157,115,.12)}}
-    .sig-foot{{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;font-size:11px;color:var(--muted)}}
-    .sig-foot-l{{display:flex;align-items:center;gap:10px;flex-wrap:wrap}}
-    .summary-toggle{{appearance:none;border:0;background:transparent;color:var(--blue);padding:0;font-size:11px;cursor:pointer}}
-    .summary-toggle:hover{{text-decoration:underline}}
-    .sig-open{{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:6px;padding:4px 10px;font-size:11px;color:var(--ink-2);text-decoration:none;background:var(--bg);transition:all .14s;white-space:nowrap}}
-    .sig-open:hover{{border-color:var(--ink);background:var(--ink);color:#F5F3EC}}
+    /* 紧凑筛选条 */
+    .controls{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:9px}
+    .ctrl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .pills{display:flex;flex-wrap:wrap;gap:5px}
+    .pill{border:1px solid var(--line);background:var(--bg);color:var(--ink-2);padding:5px 11px;border-radius:99px;font-size:12.5px;transition:all .15s}
+    .pill:hover{border-color:var(--ink);color:var(--ink)}
+    .pill.on{background:#0A2133;border-color:#0A2133;color:#F5F3EC;font-weight:600}
+    :root[data-theme="dark"] .pill.on{background:#F5F3EC;border-color:#F5F3EC;color:#0A2133}
+    .input,select{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 10px;font-size:13px;color:var(--ink)}
+    .input{flex:1;min-width:190px}
+    select{max-width:180px}
+    .chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink-2);cursor:pointer;user-select:none}
+    .chk input{accent-color:var(--ink);width:14px;height:14px}
+    .res-meta{margin-left:auto;font:12px "Geist Mono",Consolas,monospace;color:var(--muted)}
 
-    .empty{{padding:48px 16px;text-align:center;color:var(--muted);font-size:13px;background:var(--paper);border:1px dashed var(--line-strong);border-radius:10px}}
-    .load-wrap{{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0}}
-    .load-note{{font-size:11px;color:var(--muted)}}
-    .load-more{{border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);padding:8px 16px;font-size:12px;font-weight:600;cursor:pointer}}
-    .load-more:hover{{border-color:var(--ink)}}
-    footer{{border-top:1px solid var(--line);padding:18px 0 0;margin-top:32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:10.5px;line-height:1.6}}
+    /* 扁平直读信号卡片（严格零左侧色块） */
+    .feed{display:flex;flex-direction:column;gap:10px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:15px 18px;transition:border-color .16s var(--ease)}
+    .card:hover{border-color:var(--line-strong)}
+    .card-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:12px;color:var(--muted);margin-bottom:7px}
+    .tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:11.5px;font-weight:600;line-height:1.4}
+    .tag.cat{background:rgba(26,75,184,.10);color:var(--blue)}
+    .tag.ai{background:rgba(13,122,112,.12);color:var(--ai)}
+    .tag.hi{background:rgba(189,72,37,.12);color:var(--signal)}
+    .tag.mkt{background:var(--panel);color:var(--ink-2);font-weight:500}
+    .card-date{margin-left:auto;font:12px "Geist Mono",Consolas,monospace;color:var(--muted)}
+    .card-title{display:block;font-size:16px;font-weight:600;line-height:1.48;color:var(--ink)}
+    .card-title:hover{color:var(--blue)}
+    .card-orig{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+    .card-sum{font-size:13px;color:var(--ink-2);margin-top:7px;line-height:1.68}
+    .advice{margin-top:10px;padding:9px 12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;font-size:12.5px;line-height:1.6;display:grid;gap:3px;color:var(--ink-2)}
+    .advice b{font-weight:600;margin-right:6px;color:var(--blue)}
+    .advice .act b{color:var(--ai)}
 
-    /* 夜航深海模式 */
-    :root[data-theme="dark"]{{color-scheme:dark;--bg:#0A2133;--paper:#112D43;--panel:#0D2538;--ink:#F5F3EC;--ink-2:#A9BAC6;--muted:#7E97AA;--light:#647E92;--line:rgba(245,243,236,.10);--line-strong:rgba(245,243,236,.24);--blue:#7EA3FF;--signal:#FF9D73;--foil:#DFC092;--ai:#4BC6B8;--red:#FF9D73;--cat-platform:#7EA3FF;--cat-brand:#4BC6B8;--cat-market:#E8AD5A;--cat-compliance:#FF9D73;--cat-ops:#A9BAC6}}
-    :root[data-theme="dark"] .topbar{{background:rgba(10,33,51,.93)}}
-    :root[data-theme="dark"] .rail{{background:#081B2B}}
-    :root[data-theme="dark"] .rail-ws-badge{{background:#F5F3EC;color:#0A2133}}
-    :root[data-theme="dark"] .filter:hover{{background:rgba(245,243,236,.06)}}
-    :root[data-theme="dark"] .filter.active{{background:#112D43;border-color:rgba(223,192,146,.24);box-shadow:none}}
-    :root[data-theme="dark"] .topnav a[aria-current="page"],:root[data-theme="dark"] .facet.active{{background:#F5F3EC;border-color:#F5F3EC;color:#0A2133}}
-    :root[data-theme="dark"] .view-options .facet.active{{background:#163852;color:#F5F3EC;box-shadow:none}}
-    :root[data-theme="dark"] .theme-btn{{border-color:rgba(223,192,146,.32);background:rgba(223,192,146,.10);color:#DFC092}}
-    :root[data-theme="dark"] .sig-open:hover{{background:#F5F3EC;border-color:#F5F3EC;color:#0A2133}}
-    :root[data-theme="dark"] .signal:hover{{background:#15364F;border-color:rgba(223,192,146,.32);box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}}
+    .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px;font-size:13px;color:var(--muted)}
+    .btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:6px 13px;font-size:12.5px;transition:all .16s}
+    .btn:hover:not(:disabled){border-color:var(--ink)}
+    .btn:disabled{opacity:.42;cursor:not-allowed}
+    .empty{background:var(--paper);border:1px dashed var(--line-strong);border-radius:8px;padding:42px 20px;text-align:center;color:var(--muted);font-size:13.5px}
 
-    @media(max-width:960px){{.layout{{grid-template-columns:1fr}}.rail{{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 14px}}.rail-ws,.rail-block,.rail-sec-title{{display:none}}.filter-list{{grid-template-columns:repeat(3,1fr)}}.desk-main{{padding:16px 14px 48px}}.deck-right{{margin-left:0;width:100%}}.search{{width:100%;flex:1}}}}
-    @media(max-width:620px){{.topbar-inner{{padding:0 12px;gap:10px}}.brand-copy small{{display:none}}.topnav{{gap:3px}}.topnav a{{white-space:nowrap;font-size:11px;padding:6px 6px}}.theme-btn span{{display:none}}.theme-btn{{padding:5px 6px}}.hero-stats{{width:100%}}.stat{{flex:1}}.timeline-day{{grid-template-columns:1fr;gap:4px}}.category-sources{{padding-left:0}}}}
-    @media(prefers-reduced-motion:reduce){{*{{scroll-behavior:auto!important;transition:none!important}}}}
+    footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+    footer a{color:var(--ink-2)}
+    footer a:hover{color:var(--blue)}
+
+    @media(max-width:940px){
+      .shell{grid-template-columns:1fr;padding:16px 16px 48px;gap:16px}
+      .topbar-inner{padding:0 16px}
+      .rail{position:static}
+      .nav-list{flex-direction:row;flex-wrap:wrap}
+      .nav-btn{width:auto}
+      .rail-tools{display:none}
+    }
+    @media(max-width:600px){
+      .brand-copy small,.theme-btn span{display:none}
+      .topnav a{padding:5px 8px;font-size:12px}
+      .kpis{width:100%}.kpi{flex:1}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../" aria-label="返回序引海图导航首页">
-        <img class="brand-mark-light" src="../assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="">
-        <img class="brand-mark-dark" src="../assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="">
+        <img class="mark-light" src="../assets/brand/logo/svg/sequentry-atlas-mark-primary.svg" alt="">
+        <img class="mark-dark" src="../assets/brand/logo/svg/sequentry-atlas-mark-reverse.svg" alt="">
         <span class="brand-copy">序引海图 <small>SEQUENTRY ATLAS</small></span>
       </a>
       <nav class="topnav" aria-label="主导航">
@@ -331,375 +323,377 @@ def build_html(payload: dict) -> str:
         <a href="./" aria-current="page">信号</a>
         <a href="../markets/">市场</a>
         <a href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航 ↗</a>
-        <button class="theme-btn mono" id="briefThemeToggle" type="button" aria-label="切换日航/夜航主题">
+        <button class="theme-btn mono" id="themeBtn" type="button" aria-label="切换日航/夜航主题">
           <svg class="ic-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.8 5.8 0 1 0 7 7z"/></svg>
           <svg class="ic-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="8" cy="8" r="2.8"/><path d="M8 1.6v1.6M8 12.8v1.6M1.6 8h1.6M12.8 8h1.6M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1"/></svg>
-          <span id="briefThemeLabel">夜航</span>
+          <span id="themeLbl">夜航</span>
         </button>
       </nav>
     </div>
   </header>
-  <main class="layout">
-    <aside class="rail" aria-label="信号筛选">
-      <div class="rail-ws">
-        <span class="rail-ws-badge">讯</span>
-        <div><strong>情报工作台</strong><small>SIGNAL DESK · LIVE</small></div>
-      </div>
-      <div>
-        <p class="rail-sec-title mono">频道切换</p>
-        <div class="filter-list" id="channelFilters"></div>
-      </div>
-      <div class="rail-block">
-        <div class="eyebrow">近期 AI 热点</div>
-        <ul class="topic-list" id="hotTopics"></ul>
-        <p class="source-note">AI 资讯汇集公开来源，优先展示原始信源与原文链接，仅供行业参考。</p>
-      </div>
-    </aside>
-    <section class="desk-main"><div class="desk-inner">
-      <div class="hero">
-        <div class="hero-l">
-          <div class="hero-title-row">
-            <h1>信号中心</h1>
-            <div class="status"><span class="status-dot" id="statusDot"></span><span id="updatedAt">读取本地快照</span></div>
-          </div>
-          <p>汇集全球平台政策、合规、市场、品牌、供应链与 AI 动态，帮助出海团队快速识别变化、风险与机会。</p>
-        </div>
-        <div class="hero-stats">
-          <div class="stat"><b id="commerceCount">0</b><span>跨境信号</span></div>
-          <div class="stat"><b id="aiCount">0</b><span>AI 资讯</span></div>
-        </div>
-      </div>
-      <div class="filter-deck" aria-label="日期、分类与检索">
-        <div class="deck-row">
-          <span class="facet-label mono">日期</span>
-          <div class="facet-options" id="dateFilters"></div>
-          <div class="deck-right">
-            <div class="view-options" id="viewFilters"></div>
-          </div>
-        </div>
-        <div class="deck-row">
-          <span class="facet-label mono">分类</span>
-          <div class="facet-options" id="categoryFilters"></div>
-          <div class="deck-right">
-            <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="搜索标题、摘要、来源、市场" autocomplete="off"></label>
-            <div class="result-count mono" id="resultCount">0 条</div>
-          </div>
-        </div>
-      </div>
-      <section class="core-brief" id="coreBriefBox" aria-labelledby="coreBriefTitle">
-        <div class="core-brief-head">
-          <div class="core-brief-head-l">
-            <span class="cb-pill mono">核心摘要</span>
-            <h2 id="coreBriefTitle">当前信息主线</h2>
-          </div>
-          <button class="cb-toggle" id="coreBriefToggle" type="button">展开全文</button>
-        </div>
-        <p id="coreBriefText">正在归纳当前范围内的信息主题、重点来源与高强度事件。</p>
-        <div class="core-brief-meta mono" id="coreBriefMeta">依据当前信息整理 · 重要信息请以原始来源为准</div>
-      </section>
-      <div class="feed-head mono"><span id="feedStructureLabel">按日期、分类与信源归并</span><span id="viewHint" style="display:none"></span><span class="feed-head-tools"><button id="expandAllGroups" type="button">展开全部</button><button id="collapseAllGroups" type="button">折叠全部</button></span></div>
-      <div id="feed"></div>
-      <div class="load-wrap" id="loadWrap"><span class="load-note mono" id="loadNote"></span><button class="load-more" id="loadMore" type="button">继续加载</button></div>
-      <footer><span>© 2026 序引海图（Sequentry Atlas）· 序引延航出品</span><span>信息来自公开来源，版权归原作者及发布机构所有。内容仅供行业研究，不构成商业、投资或法律建议。</span></footer>
-    </div></section>
-  </main>
+
+  <div class="shell">
+    <aside class="rail" id="rail"></aside>
+    <main class="main" id="main"></main>
+  </div>
+
+  <script type="application/json" id="atlas-briefs-data">__DATA_JSON__</script>
   <script>
-    const DATA={data};
-    const state={{channel:'all',date:'1',exactDate:'',category:'all',query:'',view:'date',limit:120,groupOverrides:new Map()}};
-    const labels={{all:'全部信号',commerce:'跨境资讯',aihot:'AI 资讯'}};
-    const dateOptions=[['1','今日'],['3','近 3 天'],['7','近 7 天'],['30','近 30 天'],['all','全部日期']];
-    const categoryOptions=[['all','全部分类'],['platform-channel','平台政策'],['compliance-fulfillment','合规履约'],['market-product','市场需求'],['brand-retail','品牌媒体'],['supply-ops','供应链物流'],['ai','AI 资讯']];
-    const categoryLabels=Object.fromEntries(categoryOptions);
-    const viewOptions=[['date','日期视图'],['category','分类时间线'],['source','信源时间线']];
-    const viewHints={{date:'按日期查看大分类与信源',category:'按模块查看跨日期变化',source:'按媒体查看跨日期报道'}};
-    const categoryInterpretations={{
-      'platform-channel':'平台政策与产品能力更新较集中，卖家运营流程、流量入口和平台依赖关系可能发生调整。',
-      'compliance-fulfillment':'合规与政策变化正在提高进入门槛，应优先核查税务、认证、关务和平台执行节点。',
-      'market-product':'市场需求与消费变化较多，选品和区域机会需要结合趋势、竞争与转化数据继续验证。',
-      'brand-retail':'品牌与媒体动作集中，内容、渠道组合和品牌表达正成为主要竞争信号。',
-      'supply-ops':'供应链与物流信号密集，成本、时效和运输稳定性是当前最直接的经营变量。',
-      'ai':'AI 资讯以产品与工具更新为主，更适合作为自动化、研发和内容效率的补充观察。'
-    }};
-    const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[char]));
-    const safeUrl=value=>/^https?:\/\//i.test(String(value||''))?String(value):'#';
-    const day=value=>String(value||'').slice(0,10)||'日期待核验';
-    const fmtUpdated=value=>{{if(!value)return '暂无更新时间';const d=new Date(value);return Number.isNaN(d.getTime())?String(value):new Intl.DateTimeFormat('zh-CN',{{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Shanghai'}}).format(d)+' 更新';}};
-    const strength=score=>{{const n=Number(score);if(!Number.isFinite(n))return 0;if(n>=90)return 4;if(n>=80)return 3;if(n>=70)return 2;return 1;}};
-    const latestDay=DATA.items.map(item=>day(item.published_at)).filter(value=>/^\d{{4}}-\d{{2}}-\d{{2}}$/.test(value)).sort().reverse()[0]||day(new Date().toISOString());
-    function itemText(item){{return [item.title,item.original_title,item.summary,item.source,item.category,item.theme,item.market].join(' ').toLowerCase();}}
-    function itemCategory(item){{return item.channel==='aihot'?'ai':(item.category||item.raw_category||'other');}}
-    function matchesChannelAndQuery(item){{const q=state.query.trim().toLowerCase();return (state.channel==='all'||item.channel===state.channel)&&(!q||itemText(item).includes(q));}}
-    function matchesNonDate(item){{return matchesChannelAndQuery(item)&&(state.category==='all'||itemCategory(item)===state.category);}}
-    function matchesDate(item){{if(state.exactDate)return day(item.published_at)===state.exactDate;if(state.date==='all')return true;const a=new Date(latestDay+'T00:00:00Z');const b=new Date(day(item.published_at)+'T00:00:00Z');const delta=(a-b)/86400000;return Number.isFinite(delta)&&delta>=0&&delta<Number(state.date);}}
-    function availableDateCounts(){{return DATA.items.filter(matchesNonDate).reduce((acc,item)=>{{const value=day(item.published_at);if(/^\d{{4}}-\d{{2}}-\d{{2}}$/.test(value))acc[value]=(acc[value]||0)+1;return acc;}},{{}});}}
-    function filtered(){{return DATA.items.filter(item=>matchesNonDate(item)&&matchesDate(item)).sort((a,b)=>{{const dateOrder=day(b.published_at).localeCompare(day(a.published_at));if(dateOrder)return dateOrder;const channelOrder=(b.channel==='commerce')-(a.channel==='commerce');if(channelOrder)return channelOrder;return Number(b.internal_score||0)-Number(a.internal_score||0);}});}}
-    function signalMarkup(item){{
-      const isAI=item.channel==='aihot';
-      const label=isAI?'AI 资讯':(categoryLabels[item.category]||item.theme||'跨境信号');
-      const isHigh=!isAI&&Number(item.internal_score||0)>=80;
-      const badgeCls=isAI?'ai':(isHigh?'high':'');
-      const primary=safeUrl(item.original_url||item.permalink);
-      const meter=!isAI&&item.internal_score!=null?`<span class="strength-bar" title="序引信号强度 ${{item.internal_score}}">${{[1,2,3,4].map(n=>`<i class="${{n<=strength(item.internal_score)?'on':''}}"></i>`).join('')}}</span>`:'';
-      const tier=!isAI&&item.tier?`<span class="sig-chip mono">${{esc(item.tier)}} 级源</span>`:'';
-      const market=item.market?`<span class="sig-chip mono">${{esc(item.market)}}</span>`:'';
-      const hasLongSummary=String(item.summary||'').length>140;
-      const summaryMarkup=item.summary?`<p class="summary">${{esc(item.summary)}}</p>`:'';
-      const adviceMarkup=(!isAI&&(item.audience||item.action))?`<div class="sig-advice">${{item.audience?`<div class="sig-advice-row"><b>适用卖家</b><span>${{esc(item.audience)}}</span></div>`:''}}${{item.action?`<div class="sig-advice-row"><b class="act">建议动作</b><span>${{esc(item.action)}}</span></div>`:''}}</div>`:'';
-      const toggleBtn=hasLongSummary?'<button class="summary-toggle" type="button" data-summary-toggle aria-expanded="false">展开摘要</button>':'';
-      const attribution=isAI?'<span>摘要经智能整理 · 以原文为准</span>':'';
-      return `<article class="signal">
-        <div class="sig-top">
-          <div class="sig-top-l"><span class="sig-badge ${{badgeCls}}"><i aria-hidden="true"></i>${{esc(label)}}</span><strong class="source-name">${{esc(item.source||'原始信源')}}</strong>${{tier}}${{market}}</div>
-          <div class="sig-top-r mono">${{meter}}<span>${{esc(day(item.published_at))}}</span></div>
+  'use strict';
+  const D = JSON.parse(document.getElementById('atlas-briefs-data').textContent);
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? String(u) : '#';
+
+  const CATS = [
+    ['all', '全部分类', '#6C7D8A'],
+    ['platform-channel', '平台政策', '#1A4BB8'],
+    ['compliance-fulfillment', '合规履约', '#BD4825'],
+    ['supply-ops', '供应链物流', '#475A69'],
+    ['brand-retail', '品牌与零售', '#0D7A70'],
+    ['market-product', '市场与需求', '#945912'],
+    ['ai', 'AI 电商动态', '#0D7A70'],
+  ];
+  const CAT_LABEL = Object.fromEntries(CATS.map(([k, l]) => [k, l]));
+  const ALL_DAYS = [...new Set(D.items.map(x => x.d).filter(Boolean))].sort().reverse();
+  const LATEST_DAY = ALL_DAYS[0] || '';
+  const ALL_MKTS = [...new Set(D.items.map(x => x.mkt).filter(Boolean))].sort();
+  const OV_DAYS = Object.keys(D.daily_overviews || {}).sort().reverse();
+
+  const state = {
+    ch: 'all',          // all | featured | commerce | ai
+    cat: 'all',
+    range: '3',         // 1 | 3 | 7 | 30 | exact
+    exactDay: '',
+    mkt: '',
+    q: '',
+    hiOnly: false,
+    sort: 'date',       // date | score
+    page: 0,
+  };
+
+  function fmtUpdated(iso) {
+    if (!iso) return '本地快照';
+    const dt = new Date(iso);
+    if (Number.isNaN(dt.getTime())) return String(iso).slice(0, 16);
+    return new Intl.DateTimeFormat('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Shanghai' }).format(dt) + ' 更新';
+  }
+
+  function inRange(dStr) {
+    if (state.exactDay) return dStr === state.exactDay;
+    if (state.range === '30') return true;
+    if (!LATEST_DAY || !dStr) return true;
+    const diff = (new Date(LATEST_DAY + 'T00:00:00Z') - new Date(dStr + 'T00:00:00Z')) / 86400000;
+    return diff >= 0 && diff < Number(state.range);
+  }
+
+  function getFiltered() {
+    const q = state.q.trim().toLowerCase();
+    const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+    let out = D.items.filter(it => {
+      if (state.ch === 'all' && it.dup) return false;
+      if (state.ch === 'featured' && (!it.feat || it.dup)) return false;
+      if (state.ch === 'commerce' && it.ch !== 'commerce') return false;
+      if (state.ch === 'ai' && it.ch !== 'ai') return false;
+      if (state.cat !== 'all' && it.cat !== state.cat) return false;
+      if (!inRange(it.d)) return false;
+      if (state.mkt && it.mkt !== state.mkt) return false;
+      if (state.hiOnly && !it.hi) return false;
+      if (terms.length) {
+        const hay = (it.t + ' ' + it.orig + ' ' + it.sum + ' ' + it.src + ' ' + it.mkt + ' ' + it.theme).toLowerCase();
+        if (!terms.every(t => hay.includes(t))) return false;
+      }
+      return true;
+    });
+    if (state.sort === 'score') {
+      out = [...out].sort((a, b) => (b.sc - a.sc) || b.d.localeCompare(a.d));
+    }
+    return out;
+  }
+
+  function renderRail() {
+    const totalAll = D.items.filter(x => !x.dup).length;
+    const featAll = D.items.filter(x => x.feat && !x.dup).length;
+    const comAll = D.items.filter(x => x.ch === 'commerce').length;
+    const aiAll = D.items.filter(x => x.ch === 'ai').length;
+
+    const chBtns = [
+      ['all', '全部信号', '#0A2133', totalAll],
+      ['featured', '精选推荐', '#BD4825', featAll],
+      ['commerce', '跨境经营信号', '#1A4BB8', comAll],
+      ['ai', 'AI 电商动态', '#0D7A70', aiAll],
+    ].map(([k, lab, col, cnt]) => `<button class="nav-btn${state.ch === k ? ' on' : ''}" data-ch="${k}"><span class="dot" style="background:${col}"></span>${lab}<span class="cnt">${cnt}</span></button>`).join('');
+
+    const catBtns = CATS.map(([k, lab, col]) => {
+      const cnt = k === 'all'
+        ? totalAll
+        : D.items.filter(x => (!x.dup || k === 'ai') && x.cat === k).length;
+      return `<button class="nav-btn${state.cat === k ? ' on' : ''}" data-cat="${k}"><span class="dot" style="background:${col}"></span>${lab}<span class="cnt">${cnt}</span></button>`;
+    }).join('');
+
+    $('#rail').innerHTML = `
+      <div class="rail-sec"><h4>频道视图</h4><div class="nav-list">${chBtns}</div></div>
+      <div class="rail-sec"><h4>业务分类</h4><div class="nav-list">${catBtns}</div></div>
+      <div class="rail-tools">
+        <strong>纯本地免费视觉工具</strong>
+        <p>在浏览器本地运行，商品图不上传服务器。</p>
+        <a href="../tools/main-image-check.html"><span>亚马逊主图体检</span><span>→</span></a>
+        <a href="../tools/format-convert.html"><span>批量格式转换压缩</span><span>→</span></a>
+        <a href="../tools/upscale.html"><span>图片 2×/4× 无损放大</span><span>→</span></a>
+      </div>`;
+  }
+
+  function renderMainline() {
+    const activeDay = state.exactDay || LATEST_DAY;
+    const saved = (D.daily_overviews || {})[activeDay];
+    let text = '';
+    let label = '';
+    let note = '';
+
+    if (saved) {
+      label = activeDay === LATEST_DAY ? '今日主线研判' : `${activeDay} 原版主线`;
+      text = saved;
+      note = '基于当日去噪跨境信号自动研判，并随每日更新持久化留档。';
+    } else {
+      const dayItems = D.items.filter(x => x.d === activeDay && !x.dup);
+      const hiCnt = dayItems.filter(x => x.hi).length;
+      const topCats = Object.entries(dayItems.reduce((a, x) => { a[x.cat] = (a[x.cat] || 0) + 1; return a; }, {}))
+        .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${CAT_LABEL[k] || k}（${n}条）`).join('、');
+      label = `${activeDay} 当日概览`;
+      text = dayItems.length
+        ? `${activeDay} 共收录 ${dayItems.length} 条去噪信号（高优 ${hiCnt} 条），主要集中在${topCats || '多类目动态'}。点击右上角日期可回看已留档的原版深度主线。`
+        : `${activeDay} 暂无收录记录，可点击下方柱状图切换有数据的日期。`;
+      note = '该日期早于主线逐日留档启用时间，展示当日归档事实概览。';
+    }
+
+    const chips = OV_DAYS.slice(0, 6).map(d => `<button class="ml-chip${activeDay === d ? ' on' : ''}" data-pick-day="${esc(d)}">${esc(d.slice(5))}</button>`).join('');
+    return `
+      <section class="mainline" aria-label="每日主线">
+        <div class="ml-top">
+          <span class="ml-kicker"><i></i>${esc(label)} · ${esc(activeDay)}</span>
+          ${chips ? `<div class="ml-nav"><span style="font-size:11px;color:#8FA4B5">主线回看：</span>${chips}</div>` : ''}
         </div>
-        <div class="signal-main"><h3><a href="${{primary}}" target="_blank" rel="noopener noreferrer">${{esc(item.title)}}</a></h3>${{summaryMarkup}}${{adviceMarkup}}</div>
-        <div class="sig-foot"><div class="sig-foot-l">${{toggleBtn}}${{attribution}}</div><a class="sig-open" href="${{primary}}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></div>
-      </article>`;
-    }}
-    function renderFilters(){{
-      const counts={{all:DATA.items.length,aihot:DATA.items.filter(x=>x.channel==='aihot').length,commerce:DATA.items.filter(x=>x.channel==='commerce').length}};
-      document.getElementById('channelFilters').innerHTML=Object.keys(labels).map(key=>`<button class="filter ${{state.channel===key?'active':''}}" type="button" data-channel="${{key}}"><b><i class="f-dot" aria-hidden="true"></i>${{labels[key]}}</b><span class="mono">${{counts[key]}}</span></button>`).join('');
-      document.querySelectorAll('[data-channel]').forEach(button=>button.addEventListener('click',()=>{{state.channel=button.dataset.channel;state.category='all';state.limit=120;render();}}));
-      document.getElementById('aiCount').textContent=counts.aihot;document.getElementById('commerceCount').textContent=counts.commerce;
-    }}
-    function renderFacets(){{
-      const dateCounts=availableDateCounts();
-      const availableDates=Object.keys(dateCounts).sort().reverse();
-      if(state.exactDate&&!dateCounts[state.exactDate]){{state.exactDate='';state.date='1';}}
-      const categoryScope=DATA.items.filter(item=>matchesChannelAndQuery(item)&&matchesDate(item));
-      const quickDates=dateOptions.map(option=>`<button class="facet ${{!state.exactDate&&state.date===option[0]?'active':''}}" type="button" data-date="${{option[0]}}">${{option[1]}}</button>`).join('');
-      const exactOptions=availableDates.map(value=>`<option value="${{value}}" ${{state.exactDate===value?'selected':''}}>${{value}} · ${{dateCounts[value]}} 条</option>`).join('');
-      const availability=availableDates.length?`可选 ${{availableDates.length}} 天 · ${{availableDates.at(-1)}}—${{availableDates[0]}}`:'当前条件无可选日期';
-      document.getElementById('dateFilters').innerHTML=quickDates+`<span class="date-system"><select class="date-select" id="exactDateSelect" aria-label="选择有信号的具体日期"><option value="">选择具体日期（仅列有数据日期）</option>${{exactOptions}}</select><span class="date-availability mono">${{availability}}</span></span>`;
-      document.getElementById('categoryFilters').innerHTML=categoryOptions.map(option=>{{const count=option[0]==='all'?categoryScope.length:categoryScope.filter(item=>itemCategory(item)===option[0]).length;return `<button class="facet ${{state.category===option[0]?'active':''}}" type="button" data-category="${{option[0]}}">${{option[1]}} <span class="mono">${{count}}</span></button>`;}}).join('');
-      document.querySelectorAll('[data-date]').forEach(button=>button.addEventListener('click',()=>{{state.date=button.dataset.date;state.exactDate='';state.limit=120;render();}}));
-      document.getElementById('exactDateSelect').addEventListener('change',event=>{{if(!event.target.value)return;state.exactDate=event.target.value;state.date='exact';state.limit=120;render();}});
-      document.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>{{state.category=button.dataset.category;state.limit=120;render();}}));
-    }}
-    function renderTopics(){{
-      const topics=Array.isArray(DATA.hot_topics)?DATA.hot_topics.slice(0,5):[];
-      document.getElementById('hotTopics').innerHTML=topics.length?topics.map(topic=>`<li>${{esc(typeof topic==='string'?topic:(topic.title||topic.topic||topic.name||JSON.stringify(topic)))}}</li>`).join(''):'<li>等待下一次热点快照</li>';
-    }}
-    function ranked(items,keyFn){{
-      const counts={{}};
-      items.forEach(item=>{{const key=String(keyFn(item)||'').trim();if(key)counts[key]=(counts[key]||0)+1;}});
-      return Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
-    }}
-    function compactTitle(value,limit=38){{const text=String(value||'').trim();return text.length>limit?text.slice(0,limit).trim()+'…':text;}}
-    function scopeLabel(){{
-      const relative=(dateOptions.find(option=>option[0]===state.date)||[])[1]||'当前日期';
-      const parts=[state.exactDate||relative];
-      if(state.channel!=='all')parts.push(labels[state.channel]);
-      if(state.category!=='all')parts.push(categoryLabels[state.category]||state.category);
-      if(state.query.trim())parts.push(`搜索“${{compactTitle(state.query.trim(),14)}}”`);
-      return parts.join(' / ');
-    }}
-    function renderCoreBrief(items){{
-      const title=document.getElementById('coreBriefTitle');
-      const text=document.getElementById('coreBriefText');
-      const meta=document.getElementById('coreBriefMeta');
-      title.textContent=scopeLabel()+' · 信息主线';
-      if(!items.length){{text.textContent='当前条件下暂无可汇总的信息，请调整日期、来源、分类或搜索条件。';meta.textContent='当前范围暂无信息';return;}}
-      const commerce=items.filter(item=>item.channel==='commerce');
-      const ai=items.length-commerce.length;
-      const categories=ranked(items,item=>itemCategory(item)).filter(entry=>categoryLabels[entry[0]]).slice(0,3);
-      const sources=ranked(items,item=>item.source).slice(0,3);
-      const strong=commerce.filter(item=>Number(item.internal_score||0)>=80).sort((a,b)=>Number(b.internal_score||0)-Number(a.internal_score||0)).slice(0,2);
-      const parts=[];
-      const useEditorial=Boolean(DATA.editorial_overview)&&!state.exactDate&&state.date==='1'&&state.channel==='all'&&state.category==='all'&&!state.query.trim();
-      if(useEditorial)parts.push(`今日精选研判：${{String(DATA.editorial_overview).trim()}}`);
-      parts.push(`当前范围共收录 ${{items.length}} 条信号，其中跨境资讯 ${{commerce.length}} 条、AI 资讯 ${{ai}} 条。`);
-      if(categories.length)parts.push(`信息主要集中在${{categories.map(entry=>`${{categoryLabels[entry[0]]}}（${{entry[1]}}）`).join('、')}}。`);
-      if(sources.length)parts.push(`高频来源包括${{sources.map(entry=>`${{entry[0]}}（${{entry[1]}}）`).join('、')}}。`);
-      if(strong.length)parts.push(`高强度事件优先指向${{strong.map(item=>`「${{compactTitle(item.title)}}」`).join('与')}}。`);
-      const leadCategory=categories[0]?.[0];
-      if(leadCategory&&categoryInterpretations[leadCategory])parts.push(`整体解读：${{categoryInterpretations[leadCategory]}}`);
-      text.textContent=parts.join('');
-      meta.textContent=`依据当前筛选结果整理 · ${{sources.length?`涉及至少 ${{ranked(items,item=>item.source).length}} 个公开来源 · `:''}}重要信息请以原始来源为准`;
-    }}
-    function maxGroupScore(items){{return items.reduce((max,item)=>Math.max(max,Number(item.internal_score||0)),0);}}
-    function sourceGroups(items){{
-      const groups={{}};
-      items.forEach(item=>{{const source=String(item.source||'来源信息待补充').trim()||'来源信息待补充';(groups[source]??=[]).push(item);}});
-      return Object.entries(groups).sort((a,b)=>{{
-        const aiOrder=Number(a[1].every(item=>item.channel==='aihot'))-Number(b[1].every(item=>item.channel==='aihot'));
-        if(aiOrder)return aiOrder;
-        const scoreOrder=maxGroupScore(b[1])-maxGroupScore(a[1]);
-        if(scoreOrder)return scoreOrder;
-        return b[1].length-a[1].length||a[0].localeCompare(b[0]);
-      }});
-    }}
-    function categoryGroups(items){{
-      const groups={{}};
-      items.forEach(item=>{{const category=itemCategory(item);(groups[category]??=[]).push(item);}});
-      return Object.entries(groups).sort((a,b)=>{{
-        const aiOrder=Number(a[0]==='ai')-Number(b[0]==='ai');
-        if(aiOrder)return aiOrder;
-        const scoreOrder=maxGroupScore(b[1])-maxGroupScore(a[1]);
-        if(scoreOrder)return scoreOrder;
-        return b[1].length-a[1].length||a[0].localeCompare(b[0]);
-      }});
-    }}
-    function categoryIsOpen(date,category,dateIndex,categoryIndex){{
-      if(state.query.trim()||state.category!=='all'||state.channel!=='all')return true;
-      const key=`category::${{date}}::${{category}}`;
-      if(state.groupOverrides.has(key))return state.groupOverrides.get(key);
-      return dateIndex===0&&categoryIndex<2;
-    }}
-    function sourceIsOpen(date,category,source,dateIndex,sourceIndex){{
-      if(state.query.trim())return true;
-      const key=`source::${{date}}::${{category}}::${{source}}`;
-      if(state.groupOverrides.has(key))return state.groupOverrides.get(key);
-      return dateIndex===0&&sourceIndex<2;
-    }}
-    function sourceGroupMarkup(date,category,items,dateIndex){{
-      return sourceGroups(items).map((entry,sourceIndex)=>{{
-        const [source,sourceItems]=entry;
-        const key=`source::${{date}}::${{category}}::${{source}}`;
-        const panelId=`source-${{date.replace(/[^a-z0-9-]/gi,'-')}}-${{category.replace(/[^a-z0-9-]/gi,'-')}}-${{sourceIndex}}`;
-        const open=sourceIsOpen(date,category,source,dateIndex,sourceIndex);
-        const strongCount=sourceItems.filter(item=>Number(item.internal_score||0)>=80).length;
-        const meta=[`${{sourceItems.length}} 条`,strongCount?`${{strongCount}} 条高强度`:'' ].filter(Boolean).join(' · ');
-        return `<section class="source-group" data-source-group="${{esc(key)}}">
-          <button class="source-toggle" type="button" data-group-toggle data-group-key="${{esc(key)}}" aria-expanded="${{open}}" aria-controls="${{panelId}}">
-            <span class="source-toggle-name">${{esc(source)}}</span><span class="source-toggle-meta mono">${{esc(meta)}}</span><span class="source-toggle-state group-toggle-state">${{open?'收起':'展开'}}</span>
-          </button>
-          <div class="source-items" id="${{panelId}}" ${{open?'':'hidden'}}>${{sourceItems.map(signalMarkup).join('')}}</div>
-        </section>`;
-      }}).join('');
-    }}
-    function categoryGroupMarkup(date,items,dateIndex){{
-      return categoryGroups(items).map((entry,categoryIndex)=>{{
-        const [category,categoryItems]=entry;
-        const key=`category::${{date}}::${{category}}`;
-        const panelId=`category-${{date.replace(/[^a-z0-9-]/gi,'-')}}-${{categoryIndex}}`;
-        const open=categoryIsOpen(date,category,dateIndex,categoryIndex);
-        const strongCount=categoryItems.filter(item=>Number(item.internal_score||0)>=80).length;
-        const meta=[`${{categoryItems.length}} 条`,`${{sourceGroups(categoryItems).length}} 个信源`,strongCount?`${{strongCount}} 条高强度`:'' ].filter(Boolean).join(' · ');
-        return `<section class="category-group" data-category-group="${{esc(key)}}">
-          <button class="category-toggle" type="button" data-group-toggle data-group-key="${{esc(key)}}" aria-expanded="${{open}}" aria-controls="${{panelId}}">
-            <span class="category-toggle-name"><i class="category-dot ${{esc(category)}}"></i>${{esc(categoryLabels[category]||'其它信号')}}</span><span class="category-toggle-meta mono">${{esc(meta)}}</span><span class="category-toggle-state group-toggle-state">${{open?'收起':'展开'}}</span>
-          </button>
-          <div class="category-sources" id="${{panelId}}" ${{open?'':'hidden'}}>${{sourceGroupMarkup(date,category,categoryItems,dateIndex)}}</div>
-        </section>`;
-      }}).join('');
-    }}
-    function timelineDaysMarkup(items){{
-      const groups={{}};
-      items.forEach(item=>{{(groups[day(item.published_at)]??=[]).push(item);}});
-      return Object.keys(groups).sort().reverse().map(date=>`<section class="timeline-day"><div class="timeline-marker mono">${{esc(date)}}</div><div class="timeline-day-items">${{groups[date].sort((a,b)=>Number(b.internal_score||0)-Number(a.internal_score||0)).map(signalMarkup).join('')}}</div></section>`).join('');
-    }}
-    function timelineGroupIsOpen(mode,key,groupIndex){{
-      if(state.query.trim()||state.category!=='all'||state.channel!=='all')return true;
-      const overrideKey=`timeline::${{mode}}::${{key}}`;
-      if(state.groupOverrides.has(overrideKey))return state.groupOverrides.get(overrideKey);
-      return groupIndex<2;
-    }}
-    function timelineGroupMarkup(mode,key,items,groupIndex){{
-      const overrideKey=`timeline::${{mode}}::${{key}}`;
-      const panelId=`timeline-${{mode}}-${{groupIndex}}`;
-      const open=timelineGroupIsOpen(mode,key,groupIndex);
-      const dates=new Set(items.map(item=>day(item.published_at))).size;
-      const relatedCount=mode==='category'?sourceGroups(items).length:categoryGroups(items).length;
-      const relatedLabel=mode==='category'?'个信源':'个分类';
-      const meta=`${{items.length}} 条 · ${{dates}} 个日期 · ${{relatedCount}} ${{relatedLabel}}`;
-      const name=mode==='category'?(categoryLabels[key]||'其它信号'):key;
-      const dot=mode==='category'?`<i class="category-dot ${{esc(key)}}"></i>`:'';
-      return `<section class="timeline-group">
-        <button class="category-toggle" type="button" data-group-toggle data-group-key="${{esc(overrideKey)}}" aria-expanded="${{open}}" aria-controls="${{panelId}}">
-          <span class="category-toggle-name">${{dot}}${{esc(name)}}</span><span class="category-toggle-meta mono">${{esc(meta)}}</span><span class="category-toggle-state group-toggle-state">${{open?'收起':'展开'}}</span>
-        </button>
-        <div class="timeline-track" id="${{panelId}}" ${{open?'':'hidden'}}>${{timelineDaysMarkup(items)}}</div>
+        <p>${esc(text)}</p>
+        <div class="ml-note">${esc(note)}</div>
       </section>`;
-    }}
-    function renderTimeline(mode,items){{
-      const groups=mode==='category'?categoryGroups(items):sourceGroups(items);
-      return groups.map((entry,index)=>timelineGroupMarkup(mode,entry[0],entry[1],index)).join('');
-    }}
-    function renderViewFilters(){{
-      document.getElementById('viewFilters').innerHTML=viewOptions.map(option=>`<button class="facet ${{state.view===option[0]?'active':''}}" type="button" data-view="${{option[0]}}" aria-pressed="${{state.view===option[0]}}">${{option[1]}}</button>`).join('');
-      document.getElementById('viewHint').textContent=viewHints[state.view];
-      document.getElementById('feedStructureLabel').textContent=state.view==='date'?'按日期、分类与信源归并':state.view==='category'?'按分类查看跨日期时间线':'按信源查看跨日期时间线';
-      document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{{state.view=button.dataset.view;state.limit=120;render();}}));
-    }}
-    function setVisibleGroups(open){{
-      document.querySelectorAll('[data-group-toggle]').forEach(button=>{{
-        state.groupOverrides.set(button.dataset.groupKey,open);
-        button.setAttribute('aria-expanded',String(open));
-        const panel=document.getElementById(button.getAttribute('aria-controls'));
-        if(panel)panel.hidden=!open;
-        const label=button.querySelector('.group-toggle-state');
-        if(label)label.textContent=open?'收起':'展开';
-      }});
-    }}
-    function renderFeed(){{
-      const matched=filtered();const items=state.view==='date'?matched.slice(0,state.limit):matched;document.getElementById('resultCount').textContent=`${{matched.length}} 条信号`;
-      renderCoreBrief(matched);
-      let feedMarkup='';
-      if(items.length&&state.view==='date'){{
-        const groups={{}};items.forEach(item=>{{(groups[day(item.published_at)]??=[]).push(item);}});
-        feedMarkup=Object.keys(groups).sort().reverse().map((date,dateIndex)=>`<section class="day"><div class="day-label"><h2>${{esc(date)}}</h2><span class="mono">${{groups[date].length}} 条信号 · ${{categoryGroups(groups[date]).length}} 个分类 · ${{sourceGroups(groups[date]).length}} 个信源</span></div>${{categoryGroupMarkup(date,groups[date],dateIndex)}}</section>`).join('');
-      }}else if(items.length){{feedMarkup=renderTimeline(state.view,items);}}
-      document.getElementById('feed').innerHTML=feedMarkup||'<div class="empty">当前条件下暂无相关信号，请调整日期、来源、分类或搜索词。</div>';
-      document.getElementById('loadWrap').style.display=state.view==='date'&&matched.length?'flex':'none';document.getElementById('loadMore').style.display=matched.length>items.length?'inline-flex':'none';document.getElementById('loadNote').textContent=`已显示 ${{items.length}} / ${{matched.length}} 条`;
-    }}
-    function render(){{renderFilters();renderFacets();renderViewFilters();renderFeed();}}
-    document.getElementById('searchInput').addEventListener('input',event=>{{state.query=event.target.value;state.limit=120;render();}});
-    document.getElementById('loadMore').addEventListener('click',()=>{{state.limit+=120;renderFeed();}});
-    document.getElementById('expandAllGroups').addEventListener('click',()=>setVisibleGroups(true));
-    document.getElementById('collapseAllGroups').addEventListener('click',()=>setVisibleGroups(false));
-    document.addEventListener('click',event=>{{
-      const groupButton=event.target.closest('[data-group-toggle]');
-      if(groupButton){{
-        const open=groupButton.getAttribute('aria-expanded')!=='true';
-        state.groupOverrides.set(groupButton.dataset.groupKey,open);
-        groupButton.setAttribute('aria-expanded',String(open));
-        const panel=document.getElementById(groupButton.getAttribute('aria-controls'));
-        if(panel)panel.hidden=!open;
-        const label=groupButton.querySelector('.group-toggle-state');
-        if(label)label.textContent=open?'收起':'展开';
-        return;
-      }}
-      const button=event.target.closest('[data-summary-toggle]');
-      if(!button)return;
-      const summary=button.closest('.signal')?.querySelector('.summary');
-      if(!summary)return;
-      const expanded=summary.classList.toggle('expanded');
-      button.setAttribute('aria-expanded',String(expanded));
-      button.textContent=expanded?'收起摘要':'展开摘要';
-    }});
-    const updParts=[];
-    if(DATA.commerce_updated_at)updParts.push('跨境信号 '+fmtUpdated(DATA.commerce_updated_at));
-    if(DATA.aihot_updated_at)updParts.push('AI 资讯 '+fmtUpdated(DATA.aihot_updated_at)+(DATA.aihot_stale?'（缓存）':''));
-    document.getElementById('updatedAt').textContent=updParts.join(' · ')||fmtUpdated(DATA.generated_at);
-    document.getElementById('statusDot').classList.toggle('live',DATA.items.length>0);
-    renderTopics();render();
-    (function(){{
-      var cbBtn=document.getElementById("coreBriefToggle"),cbBox=document.getElementById("coreBriefBox");
-      if(cbBtn&&cbBox)cbBtn.addEventListener("click",function(){{var ex=cbBox.classList.toggle("expanded");cbBtn.textContent=ex?"收起摘要":"展开全文";}});
-      var btn=document.getElementById("briefThemeToggle"),lbl=document.getElementById("briefThemeLabel");
-      function sync(){{if(lbl)lbl.textContent=document.documentElement.dataset.theme==="dark"?"日航":"夜航";}}
+  }
+
+  function renderCard(it) {
+    const isAI = it.ch === 'ai';
+    const catLbl = isAI ? (it.theme || 'AI 动态') : (CAT_LABEL[it.cat] || it.theme || '跨境信号');
+    const adv = (!isAI && (it.aud || it.act)) ? `
+      <div class="advice">
+        ${it.aud ? `<div><b>适用卖家</b>${esc(it.aud)}</div>` : ''}
+        ${it.act ? `<div class="act"><b>建议动作</b>${esc(it.act)}</div>` : ''}
+      </div>` : '';
+    return `
+      <article class="card">
+        <div class="card-meta">
+          <span class="tag ${isAI ? 'ai' : 'cat'}">${esc(catLbl)}</span>
+          ${it.hi ? '<span class="tag hi">高优</span>' : ''}
+          ${it.mkt ? `<span class="tag mkt">${esc(it.mkt)}</span>` : ''}
+          <span>${esc(it.src)}</span>
+          <span class="card-date">${esc(it.d)}</span>
+        </div>
+        <a class="card-title" href="${safeUrl(it.u)}" target="_blank" rel="noopener noreferrer">${esc(it.t)} ↗</a>
+        ${it.orig ? `<div class="card-orig">${esc(it.orig)}</div>` : ''}
+        ${it.sum ? `<div class="card-sum">${esc(it.sum)}</div>` : ''}
+        ${adv}
+      </article>`;
+  }
+
+  function renderMain() {
+    const list = getFiltered();
+    const perPage = 24;
+    const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+    if (state.page >= totalPages) state.page = totalPages - 1;
+    const slice = list.slice(state.page * perPage, state.page * perPage + perPage);
+
+    const maxBar = Math.max(1, ...D.timeline.map(x => x.n));
+    const bars = D.timeline.map((x, idx) => {
+      const h = Math.max(6, Math.round(x.n / maxBar * 100));
+      const hh = x.n ? Math.round(x.h / x.n * 100) : 0;
+      const lbl = (idx === 0 || idx === D.timeline.length - 1 || idx % 5 === 0) ? x.d.slice(5) : '';
+      return `<button class="dbar${state.exactDay === x.d ? ' on' : ''}" data-bar-day="${esc(x.d)}" title="${esc(x.d)}：${x.n} 条（高优 ${x.h} 条），点击锁定该日">
+        <div class="col" style="height:${h}%">${hh ? `<div class="hi" style="height:${hh}%"></div>` : ''}</div>
+        <small>${esc(lbl)}</small>
+      </button>`;
+    }).join('');
+
+    const rangePills = [['1','今日'],['3','近 3 天'],['7','近 7 天'],['30','近 30 天']].map(([k, lab]) =>
+      `<button class="pill${!state.exactDay && state.range === k ? ' on' : ''}" data-range="${k}">${lab}</button>`
+    ).join('');
+
+    const dayOpts = ALL_DAYS.map(d => `<option value="${esc(d)}"${state.exactDay === d ? ' selected' : ''}>${esc(d)}</option>`).join('');
+    const mktOpts = ALL_MKTS.map(m => `<option value="${esc(m)}"${state.mkt === m ? ' selected' : ''}>${esc(m)}</option>`).join('');
+
+    $('#main').innerHTML = `
+      <div class="hero">
+        <div>
+          <h1 class="serif">信号中心</h1>
+          <div class="hero-sub">
+            <span class="live-pill"><i></i>${esc(fmtUpdated(D.generated_at))}</span>
+            <span>近 ${D.history_days} 天去噪跨境政策、平台规则、供应链与自采 AI 电商信号</span>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b>${D.commerce_count}</b><span>跨境信号(30天)</span></div>
+          <div class="kpi"><b>${D.ai_count}</b><span>AI 电商动态</span></div>
+          <div class="kpi"><b>${D.source_count}</b><span>活跃信源</span></div>
+        </div>
+      </div>
+
+      ${renderMainline()}
+
+      <section class="chart-box" aria-label="近30天信号趋势">
+        <div class="chart-head">
+          <strong>近 ${D.timeline.length} 天信号走势（陶橙为高优占比）</strong>
+          <span>点击任意一天锁定当日信号与主线 · 再点取消</span>
+        </div>
+        <div class="bars">${bars}</div>
+      </section>
+
+      <section class="controls" aria-label="筛选与搜索">
+        <div class="ctrl-row">
+          <div class="pills">${rangePills}</div>
+          <select id="daySel" aria-label="按具体日期回看"><option value="">按具体日期回看…</option>${dayOpts}</select>
+          <select id="mktSel" aria-label="按市场筛选"><option value="">全部市场</option>${mktOpts}</select>
+          <select id="sortSel" aria-label="排序方式"><option value="date"${state.sort === 'date' ? ' selected' : ''}>按日期最新</option><option value="score"${state.sort === 'score' ? ' selected' : ''}>按信号强度</option></select>
+        </div>
+        <div class="ctrl-row">
+          <input class="input" id="qInput" type="search" value="${esc(state.q)}" placeholder="搜索标题、摘要、来源或市场（按 / 聚焦）…">
+          <label class="chk"><input type="checkbox" id="hiChk"${state.hiOnly ? ' checked' : ''}>仅看高优信号</label>
+          <span class="res-meta">当前匹配 ${list.length} 条</span>
+        </div>
+      </section>
+
+      <div class="feed">${slice.length ? slice.map(renderCard).join('') : '<div class="empty">当前筛选条件下暂无信号，试试切回「近 7 天」或「近 30 天」。</div>'}</div>
+
+      ${list.length > perPage ? `
+        <div class="pager">
+          <button class="btn" data-pg="${state.page - 1}"${state.page <= 0 ? ' disabled' : ''}>上一页</button>
+          <span>第 ${state.page + 1} / ${totalPages} 页（共 ${list.length} 条）</span>
+          <button class="btn" data-pg="${state.page + 1}"${state.page >= totalPages - 1 ? ' disabled' : ''}>下一页</button>
+        </div>` : ''}
+
+      <footer>
+        <span>© 2026 序引海图（Sequentry Atlas）· 序引延航出品</span>
+        <span>信息均来自公开原始信源，直链原文供行业研究参考 · <a href="../tools/">免费视觉工具箱</a> · <a href="https://www.sequentry.com/" target="_blank" rel="noopener">序引延航官网 ↗</a></span>
+      </footer>`;
+
+    bindEvents();
+  }
+
+  function render() {
+    renderRail();
+    renderMain();
+  }
+
+  function bindEvents() {
+    const q = $('#qInput');
+    if (q) {
+      q.addEventListener('input', e => {
+        state.q = e.target.value;
+        state.page = 0;
+        const pos = q.selectionStart;
+        renderMain();
+        const again = $('#qInput');
+        if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+      });
+    }
+    const ds = $('#daySel');
+    if (ds) ds.addEventListener('change', e => {
+      state.exactDay = e.target.value;
+      state.range = state.exactDay ? 'exact' : '3';
+      state.page = 0;
+      renderMain();
+    });
+    const ms = $('#mktSel');
+    if (ms) ms.addEventListener('change', e => { state.mkt = e.target.value; state.page = 0; renderMain(); });
+    const ss = $('#sortSel');
+    if (ss) ss.addEventListener('change', e => { state.sort = e.target.value; state.page = 0; renderMain(); });
+    const hc = $('#hiChk');
+    if (hc) hc.addEventListener('change', e => { state.hiOnly = e.target.checked; state.page = 0; renderMain(); });
+  }
+
+  document.addEventListener('click', e => {
+    const ch = e.target.closest('[data-ch]');
+    if (ch) {
+      state.ch = ch.dataset.ch;
+      state.cat = 'all';
+      // Smart anti-empty: when switching to AI channel, widen range to 30d if current range has 0 items
+      if (state.ch === 'ai' && !getFiltered().length) { state.exactDay = ''; state.range = '30'; }
+      state.page = 0;
+      render();
+      return;
+    }
+    const cat = e.target.closest('[data-cat]');
+    if (cat) {
+      state.cat = cat.dataset.cat;
+      if (state.cat === 'ai') state.ch = 'ai';
+      else if (state.ch === 'ai') state.ch = 'all';
+      if (!getFiltered().length && state.range === '1') { state.exactDay = ''; state.range = '7'; }
+      state.page = 0;
+      render();
+      return;
+    }
+    const rg = e.target.closest('[data-range]');
+    if (rg) { state.range = rg.dataset.range; state.exactDay = ''; state.page = 0; renderMain(); return; }
+
+    const bd = e.target.closest('[data-bar-day]');
+    if (bd) {
+      state.exactDay = state.exactDay === bd.dataset.barDay ? '' : bd.dataset.barDay;
+      state.range = state.exactDay ? 'exact' : '3';
+      state.page = 0;
+      renderMain();
+      return;
+    }
+    const pd = e.target.closest('[data-pick-day]');
+    if (pd) {
+      state.exactDay = pd.dataset.pickDay;
+      state.range = 'exact';
+      state.page = 0;
+      renderMain();
+      return;
+    }
+    const pg = e.target.closest('[data-pg]');
+    if (pg && !pg.disabled) { state.page = Number(pg.dataset.pg); renderMain(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) {
+      e.preventDefault();
+      $('#qInput')?.focus();
+    }
+  });
+
+  (function initTheme() {
+    const btn = $('#themeBtn'), lbl = $('#themeLbl');
+    function sync() { if (lbl) lbl.textContent = document.documentElement.dataset.theme === 'dark' ? '日航' : '夜航'; }
+    sync();
+    if (btn) btn.addEventListener('click', () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      if (dark) delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = 'dark';
+      try { localStorage.setItem('sq_atlas_theme', dark ? 'light' : 'dark'); } catch (e) {}
       sync();
-      if(btn)btn.addEventListener("click",function(){{
-        var dark=document.documentElement.dataset.theme==="dark";
-        if(dark)delete document.documentElement.dataset.theme;
-        else document.documentElement.dataset.theme="dark";
-        try{{localStorage.setItem("sq_atlas_theme",dark?"light":"dark");}}catch(e){{}}
-        sync();
-      }});
-    }})();
+    });
+  })();
+
+  render();
   </script>
 </body>
 </html>
-'''
+"""
 
 
 def main() -> int:
     payload = build_payload()
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(build_html(payload), encoding="utf-8")
+    html_out = HTML_TEMPLATE.replace("__DATA_JSON__", script_json(payload))
+    OUT.write_text(html_out, encoding="utf-8")
     print(f"briefs: {OUT}")
-    print(f"signals: {len(payload['items'])}")
+    print(f"signals: {len(payload['items'])} (commerce={payload['commerce_count']}, ai={payload['ai_count']}, timeline={len(payload['timeline'])}d)")
     return 0
 
 
