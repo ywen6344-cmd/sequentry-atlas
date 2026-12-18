@@ -127,6 +127,7 @@ function head(o){
 <script>(function(){try{if(localStorage.getItem("sq_atlas_theme")==="dark")document.documentElement.dataset.theme="dark";}catch(e){}})();</script>
 <script type="application/ld+json">${JSON.stringify(o.jsonld)}</script>
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","xaaa1cqss1");</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9b292109e7a543dda6114054b88c8294"}'></script><!-- End Cloudflare Web Analytics -->
 </head><body>`;
 }
 function topbar(pre){
