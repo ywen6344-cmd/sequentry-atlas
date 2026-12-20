@@ -1,10 +1,10 @@
 // 近期动态快照 —— build_feed.py 从 pipeline 生成；近30天去噪 + 每日主线。
 window.NAV_FEED = {
- "updated": "2026-12-19",
- "total": 829,
+ "updated": "2026-12-20",
+ "total": 810,
  "source_count": 49,
  "score_min": 60,
- "overview": "平台侧的合规与数据主权正在同步收紧：Shopify 对闲置自建应用断供 API、G20 推动强迫劳动产品进口禁令、英国 CBAM 核查指南落地，叠加美国核心 PPI 涨 4.9% 与跨太平洋航运的关税不确定性，说明“技术接入权”和“合规履约成本”已从后台问题变成增长前置条件。出海团队当下最该盯紧的不是选品，而是自有数据资产是否握在自己手里、供应链能否拿出可验证的合规证据链——这两项决定你在渠道分化与关税重构中是被动挨打还是主动换轨。",
+ "overview": "反倾销终裁与核心PPI 4.9%的涨幅指向同一件事：关税已从政策变量变成成本常量，并沿供应链向上游传导。与此同时，亚马逊2027年落地葡萄牙站、英国CBAM核查指南出台，说明渠道扩张与合规门槛正同步抬升。出海团队当下最该盯紧的不是选哪个新市场，而是把关税、碳排与平台API依赖（如Shopify闲置180天停权）纳入同一张履约与合规成本表，重新核算单市场盈亏平衡点。",
  "curated": [
   {
    "t": "美国核心生产者价格涨4.9%，关税与AI供应链冲击推高",
@@ -14,7 +14,7 @@ window.NAV_FEED = {
    "p": "P0",
    "m": "US",
    "cat": "supply-ops",
-   "score": 87,
+   "score": 82,
    "audience": "美区Amazon FBA卖家",
    "action": "重算美区采购与头程成本，提前锁定Q4报价并评估调价窗口。"
   },
@@ -26,7 +26,7 @@ window.NAV_FEED = {
    "p": "P0",
    "m": "GLOBAL",
    "cat": "compliance-fulfillment",
-   "score": 87,
+   "score": 82,
    "audience": "美线海运货代与出口卖家",
    "action": "提前锁定2027长约运价，并为关键航线准备关税情景备选方案。"
   },
@@ -38,7 +38,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "platform-channel",
-   "score": 84,
+   "score": 79,
    "audience": "Shopify 应用开发者",
    "action": "升级至 2.1-rc 后测试日期选择器与 App Bridge 保存栏，确认代码写入不触发商家编辑状态。"
   },
@@ -50,7 +50,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "platform-channel",
-   "score": 84,
+   "score": 79,
    "audience": "Shopify 商家自建应用团队",
    "action": "排查Dev Dashboard中闲置自建应用，按需恢复或卸载，避免接口403。"
   },
@@ -62,7 +62,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "supply-ops",
-   "score": 83,
+   "score": 78,
    "audience": "美国供应链与物流运营团队",
    "action": "梳理需求预测等环节的AI试点，同步评估人才与数据安全投入。"
   },
@@ -74,7 +74,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "compliance-fulfillment",
-   "score": 83,
+   "score": 78,
    "audience": "美区汽配及工业品供应商",
    "action": "核查对美客户订单，评估中国零件备货周期与库存资金占用，提前锁定产能。"
   },
@@ -86,7 +86,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "platform-channel",
-   "score": 79,
+   "score": 74,
    "audience": "美国仓配履约运营团队",
    "action": "按巷道宽度、SKU密度与订单特征分区，为AMR配置不同并发拣选模式。"
   },
@@ -98,7 +98,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "market-product",
-   "score": 79,
+   "score": 74,
    "audience": "美区电商卖家与独立站团队",
    "action": "复盘2026假日季转化率与AI流量数据，据此调整2027年Q1投放与选品。"
   },
@@ -110,9 +110,21 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "GLOBAL",
    "cat": "platform-channel",
-   "score": 79,
+   "score": 74,
    "audience": "Shopify 独立站运营与财务团队",
    "action": "账单页点 Shopify Tax 行「View report」，逐单核对费用并留存对账。"
+  },
+  {
+   "t": "美国20个品牌假日营销活动盘点",
+   "s": "Multichannel Merchant",
+   "u": "https://www.eventmarketer.com/article/20-merry-and-bright-holiday-activations/",
+   "d": "2026-12-18",
+   "p": "P1",
+   "m": "US",
+   "cat": "brand-retail",
+   "score": 74,
+   "audience": "美区品牌营销与独立站团队",
+   "action": "梳理文中20个案例的联名与怀旧玩法，挑选1个低成本形式在下一节点复刻测试。"
   },
   {
    "t": "选多渠软件前必问的签约问题",
@@ -122,7 +134,7 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "US",
    "cat": "platform-channel",
-   "score": 79,
+   "score": 74,
    "audience": "美区多平台卖家",
    "action": "签约前列出适配与厂商投入清单，逐项向供应商书面确认后再决定。"
   },
@@ -134,21 +146,9 @@ window.NAV_FEED = {
    "p": "P1",
    "m": "UK",
    "cat": "compliance-fulfillment",
-   "score": 79,
+   "score": 74,
    "audience": "英国市场进口商与海外工厂",
    "action": "核对自身是否属CBAM责任方，按指南建立排放监测与报告流程。"
-  },
-  {
-   "t": "英国税务海关总署发布英欧增值税合作委员会透明度数据",
-   "s": "UK HMRC 税务海关",
-   "u": "https://www.gov.uk/government/publications/trade-specialised-committee-on-administrative-co-operation-in-vat-and-recovery-of-taxes-and-duties-third-meeting",
-   "d": "2026-12-18",
-   "p": "P1",
-   "m": "UK",
-   "cat": "compliance-fulfillment",
-   "score": 79,
-   "audience": "英国站及欧盟跨境卖家",
-   "action": "查阅HMRC透明度数据，核查增值税申报与税款追缴合规风险。"
   }
  ],
  "by_cat": {
@@ -161,7 +161,7 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "platform-channel",
-    "score": 84,
+    "score": 79,
     "audience": "Shopify 应用开发者",
     "action": "升级至 2.1-rc 后测试日期选择器与 App Bridge 保存栏，确认代码写入不触发商家编辑状态。"
    },
@@ -173,7 +173,7 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "platform-channel",
-    "score": 84,
+    "score": 79,
     "audience": "Shopify 商家自建应用团队",
     "action": "排查Dev Dashboard中闲置自建应用，按需恢复或卸载，避免接口403。"
    },
@@ -185,21 +185,9 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "platform-channel",
-    "score": 79,
+    "score": 74,
     "audience": "美国仓配履约运营团队",
     "action": "按巷道宽度、SKU密度与订单特征分区，为AMR配置不同并发拣选模式。"
-   },
-   {
-    "t": "研究：Alexa购物推荐42%依赖产品规格事实",
-    "s": "ChannelX",
-    "u": "https://channelx.world/2026/12/how-amazons-alexa-for-shopping-relies-on-product-specifications/",
-    "d": "2026-12-17",
-    "p": "P1",
-    "m": "UK",
-    "cat": "platform-channel",
-    "score": 74,
-    "audience": "Amazon 品牌卖家与Listing运营",
-    "action": "补全Listing规格字段，把包装清单与材质写入五点描述和A+。"
    },
    {
     "t": "Shopify Tax 交易费可按订单查看明细",
@@ -209,7 +197,7 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "GLOBAL",
     "cat": "platform-channel",
-    "score": 79,
+    "score": 74,
     "audience": "Shopify 独立站运营与财务团队",
     "action": "账单页点 Shopify Tax 行「View report」，逐单核对费用并留存对账。"
    },
@@ -221,9 +209,21 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "platform-channel",
-    "score": 79,
+    "score": 74,
     "audience": "美区多平台卖家",
     "action": "签约前列出适配与厂商投入清单，逐项向供应商书面确认后再决定。"
+   },
+   {
+    "t": "亚马逊将于2027年上线葡萄牙站 Amazon.pt",
+    "s": "Cross-Border Magazine",
+    "u": "https://cross-border-magazine.com/amazon-pt-launch-2027/",
+    "d": "2026-12-18",
+    "p": "P1",
+    "m": "EU",
+    "cat": "platform-channel",
+    "score": 74,
+    "audience": "欧洲站 Amazon 卖家",
+    "action": "通过西班牙卖家中心提前准备葡萄牙语Listing，暂不备货，待费率与配送政策公布。"
    }
   ],
   "supply-ops": [
@@ -235,7 +235,7 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "supply-ops",
-    "score": 83,
+    "score": 78,
     "audience": "美国供应链与物流运营团队",
     "action": "梳理需求预测等环节的AI试点，同步评估人才与数据安全投入。"
    },
@@ -247,33 +247,9 @@ window.NAV_FEED = {
     "p": "P0",
     "m": "US",
     "cat": "supply-ops",
-    "score": 87,
+    "score": 82,
     "audience": "美区Amazon FBA卖家",
     "action": "重算美区采购与头程成本，提前锁定Q4报价并评估调价窗口。"
-   },
-   {
-    "t": "G20 未达成协议，美墨货运面临更多贸易不确定性",
-    "s": "FreightWaves",
-    "u": "https://www.freightwaves.com/news/no-deal-at-g20-us-mexico-freight-braces-for-more-trade-uncertainty",
-    "d": "2026-12-17",
-    "p": "P0",
-    "m": "US",
-    "cat": "supply-ops",
-    "score": 82,
-    "audience": "美墨跨境物流与墨西哥设厂卖家",
-    "action": "评估墨西哥产能布局，预留关税波动成本，暂缓新设厂决策。"
-   },
-   {
-    "t": "毕马威贸易负责人预计关税短期内不会消失",
-    "s": "Supply Chain Dive",
-    "u": "https://www.supplychaindive.com/news/tariffs-arent-going-away-anytime-soon-kpmg-trade-chief/877357/",
-    "d": "2026-12-17",
-    "p": "P0",
-    "m": "US",
-    "cat": "supply-ops",
-    "score": 82,
-    "audience": "美国市场出口卖家",
-    "action": "复核在售SKU的关税成本，提前测算并锁定替代供应链报价。"
    },
    {
     "t": "美国EPA'27柴油机氮氧化物排放新规落地",
@@ -283,9 +259,33 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "supply-ops",
-    "score": 79,
+    "score": 74,
     "audience": "美线卡车运输与物流卖家",
     "action": "提前核算2027款柴油车采购与运输成本，评估运价上调并调整报价。"
+   },
+   {
+    "t": "美初创公司推挂车尾部广告，为承运商增收",
+    "s": "FreightWaves",
+    "u": "https://www.freightwaves.com/news/big-rig-partners-trailer-advertising-carriers",
+    "d": "2026-12-18",
+    "p": "P1",
+    "m": "US",
+    "cat": "supply-ops",
+    "score": 74,
+    "audience": "美国物流承运商与车队运营方",
+    "action": "评估挂车后门广告位出租方案，测算单车年增收与合同条款。"
+   },
+   {
+    "t": "卡车司机短缺推高金宝汤运费成本",
+    "s": "Supply Chain Dive",
+    "u": "https://www.supplychaindive.com/news/campbells-freight-costs-pushed-higher-by-truck-driver-shortage/886112/",
+    "d": "2026-12-18",
+    "p": "P1",
+    "m": "US",
+    "cat": "supply-ops",
+    "score": 74,
+    "audience": "美区食品类目卖家",
+    "action": "复核美线卡车运价与旺季附加费，提前锁定Q2运力并重算到岸成本。"
    },
    {
     "t": "Uncommon Goods 创始人谈新奇商品与AI张力",
@@ -295,24 +295,12 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "supply-ops",
-    "score": 79,
+    "score": 74,
     "audience": "美区独立站与DTC卖家",
     "action": "借鉴其小步测试法：先小批量上新测款，再按数据放量，避免库存积压。"
    }
   ],
   "compliance-fulfillment": [
-   {
-    "t": "美国贸易代表办公室回顾 G20 峰会对美国企业和农业的影响",
-    "s": "USTR 美国贸易代表",
-    "u": "https://ustr.gov/about/policy-offices/press-office/press-releases/2026/december/president-trump-delivers-lasting-wins-american-farmers-workers-and-businesses-g20-leaders-summit",
-    "d": "2026-12-17",
-    "p": "P0",
-    "m": "US",
-    "cat": "compliance-fulfillment",
-    "score": 87,
-    "audience": "美区Amazon FBA及独立站卖家",
-    "action": "核查供应链溯源文件，确认无强迫劳动风险并留存合规证明。"
-   },
    {
     "t": "关税动荡与网络风险笼罩2027跨太平洋航运前景",
     "s": "Seatrade Maritime",
@@ -321,7 +309,7 @@ window.NAV_FEED = {
     "p": "P0",
     "m": "GLOBAL",
     "cat": "compliance-fulfillment",
-    "score": 87,
+    "score": 82,
     "audience": "美线海运货代与出口卖家",
     "action": "提前锁定2027长约运价，并为关键航线准备关税情景备选方案。"
    },
@@ -333,7 +321,7 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "UK",
     "cat": "compliance-fulfillment",
-    "score": 79,
+    "score": 74,
     "audience": "英国市场进口商与海外工厂",
     "action": "核对自身是否属CBAM责任方，按指南建立排放监测与报告流程。"
    },
@@ -345,33 +333,45 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "UK",
     "cat": "compliance-fulfillment",
-    "score": 79,
+    "score": 74,
     "audience": "英国站及欧盟跨境卖家",
     "action": "查阅HMRC透明度数据，核查增值税申报与税款追缴合规风险。"
    },
    {
-    "t": "欧盟委员会更新钢铁关税配额分配",
-    "s": "EU 委员会新闻",
-    "u": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2852",
-    "d": "2026-12-17",
-    "p": "P0",
-    "m": "EU",
+    "t": "通用汽车放缓供应链撤离中国，要求供应商囤积中国零件",
+    "s": "SupplyChainBrain 供应链风险",
+    "u": "https://www.supplychainbrain.com/industries/automotive/article/16582347/gm-decelerates-effort-to-pull-supply-chains-from-china-sources-say",
+    "d": "2026-12-18",
+    "p": "P1",
+    "m": "US",
     "cat": "compliance-fulfillment",
-    "score": 82,
-    "audience": "对欧出口钢铁及金属制品卖家",
-    "action": "核对新配额分配，确认产品HS编码是否受影响，并调整对欧出货计划。"
+    "score": 78,
+    "audience": "美区汽配及工业品供应商",
+    "action": "核查对美客户订单，评估中国零件备货周期与库存资金占用，提前锁定产能。"
    },
    {
-    "t": "欧洲电商媒体报道欧盟放宽小型跨境网店的包装要求",
-    "s": "Ecommerce News Europe",
-    "u": "https://ecommercenews.eu/eu-eases-packaging-rules-for-smaller-cross-border-online-retailers/",
-    "d": "2026-12-17",
-    "p": "P0",
-    "m": "EU",
+    "t": "DX收购Countrywide Freight，强化英爱跨境物流",
+    "s": "Parcel & Postal Tech",
+    "u": "https://www.parcelandpostaltechnologyinternational.com/news/business-diversification/dx-expands-cross-border-logistics-with-countrywide-freight-group-acquisition.html",
+    "d": "2026-12-18",
+    "p": "P2",
+    "m": "US",
     "cat": "compliance-fulfillment",
-    "score": 82,
-    "audience": "欧盟跨境中小卖家",
-    "action": "核算各国年包装投放量，低于1000公斤的市场可暂缓委任包装代表。"
+    "score": 61,
+    "audience": "英爱市场跨境物流与独立站卖家",
+    "action": "评估英爱线路尾程与清关外包方案，对比DX新网络报价与时效"
+   },
+   {
+    "t": "印度出口量增长，海运运价将再度上涨",
+    "s": "The Loadstar",
+    "u": "https://theloadstar.com/ocean-freight-rates-ex-india-set-to-rise-as-export-volumes-grow/",
+    "d": "2026-12-18",
+    "p": "P2",
+    "m": "IN",
+    "cat": "compliance-fulfillment",
+    "score": 61,
+    "audience": "印度出口及经印中转的跨境卖家",
+    "action": "核对已订舱位与船期，提前锁定运价并预留涨价缓冲成本。"
    }
   ],
   "market-product": [
@@ -383,21 +383,9 @@ window.NAV_FEED = {
     "p": "P1",
     "m": "US",
     "cat": "market-product",
-    "score": 79,
+    "score": 74,
     "audience": "美区电商卖家与独立站团队",
     "action": "复盘2026假日季转化率与AI流量数据，据此调整2027年Q1投放与选品。"
-   },
-   {
-    "t": "购物车弃购率高，购物智能体能帮上什么忙？",
-    "s": "Modern Retail",
-    "u": "https://www.modernretail.co/sponsored/unpacked-the-cart-abandonment-crisis-and-how-agentic-commerce-helps-solve-it/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
-    "d": "2026-12-17",
-    "p": "P1",
-    "m": "US",
-    "cat": "market-product",
-    "score": 74,
-    "audience": "美区独立站与DTC团队",
-    "action": "梳理结账流程摩擦点，试点代理式购物助手并对比转化率。"
    },
    {
     "t": "WooCommerce 11.4 发布：商店向 AI 购物者开放",
@@ -407,9 +395,47 @@ window.NAV_FEED = {
     "p": "P2",
     "m": "GLOBAL",
     "cat": "market-product",
-    "score": 74,
+    "score": 69,
     "audience": "WooCommerce 独立站卖家",
     "action": "升级至 11.4 并测试 AI 购物入口与商品筛选，确认商品数据可被智能体读取。"
+   },
+   {
+    "t": "黑五暴涨219%，TikTok Shop巴西排名升至第四",
+    "s": "白鲸出海",
+    "u": "http://www.baijing.cn/article/57760",
+    "d": "2026-12-18",
+    "p": "P2",
+    "m": "CN",
+    "cat": "market-product",
+    "score": 44,
+    "audience": "巴西TikTok Shop卖家",
+    "action": "复盘黑五爆款与达人素材，提前备货布局下一波大促。"
+   }
+  ],
+  "brand-retail": [
+   {
+    "t": "美国20个品牌假日营销活动盘点",
+    "s": "Multichannel Merchant",
+    "u": "https://www.eventmarketer.com/article/20-merry-and-bright-holiday-activations/",
+    "d": "2026-12-18",
+    "p": "P1",
+    "m": "US",
+    "cat": "brand-retail",
+    "score": 74,
+    "audience": "美区品牌营销与独立站团队",
+    "action": "梳理文中20个案例的联名与怀旧玩法，挑选1个低成本形式在下一节点复刻测试。"
+   },
+   {
+    "t": "Mirakl预测2027年AI重塑电商、平台与零售媒体",
+    "s": "ChannelX",
+    "u": "https://channelx.world/2026/12/how-ai-is-set-to-reshape-ecommerce-marketplaces-and-retail-media-in-2027/",
+    "d": "2026-12-18",
+    "p": "P1",
+    "m": "US",
+    "cat": "brand-retail",
+    "score": 64,
+    "audience": "美区多平台及独立站卖家",
+    "action": "优化商品标题与属性，确保能被AI购物助手识别并匹配长尾搜索。"
    }
   ]
  }

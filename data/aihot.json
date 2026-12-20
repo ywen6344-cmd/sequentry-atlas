@@ -2,10 +2,100 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-19T00:04:38.914800+00:00",
+  "fetched_at": "2026-12-20T00:02:24.192549+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_a318c407c368",
+      "channel": "aihot",
+      "title": "The year AI got better, and the backlash got worse",
+      "title_en": "",
+      "summary": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-19",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "original_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review"
+      }
+    },
+    {
+      "id": "sig_219632194fa4",
+      "channel": "aihot",
+      "title": "Of course AI can’t make GTA VI",
+      "title_en": "",
+      "summary": "The biggest and most influential piece of culture from this year is notable in large part because it was made by people. Grand Theft Auto VI, which had the biggest launch of any video game ever in the US, is a huge technical achievement, but also one filled wi…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-19",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+      "original_url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games"
+      }
+    },
+    {
+      "id": "sig_c94cb6f99dbc",
+      "channel": "aihot",
+      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+      "title_en": "",
+      "summary": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused and frustrated.”",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-19",
+      "category": "AI 电商",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "original_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/"
+      }
+    },
+    {
+      "id": "sig_332e5616fda8",
+      "channel": "aihot",
+      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+      "title_en": "",
+      "summary": "Anthropic said, \"We expect this approach to be unpopular.\"",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-19",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "original_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+      }
+    },
+    {
+      "id": "sig_8dd1894a2a05",
+      "channel": "aihot",
+      "title": "2 Core Updates, A Rank Check Wall & GA4’s AI Report – SEO Pulse via @sejournal, @MattGSouthern",
+      "title_en": "",
+      "summary": "Google's December core update finished Dec. 18 with January's already announced, AI search clicks reach GA4, and a sign-in page cuts off some rank checks.…",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-19",
+      "category": "AI 电商",
+      "source_score": 64,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
+      "original_url": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/"
+      }
+    },
     {
       "id": "sig_d4be50431070",
       "channel": "aihot",
@@ -15,7 +105,7 @@
       "source": "Supply Chain Dive",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 87,
+      "source_score": 82,
       "selected": true,
       "permalink": "https://www.supplychaindive.com/news/core-producer-prices-rise-49-spurred-by-tariffs-ai-supply-shocks/886023/",
       "original_url": "https://www.supplychaindive.com/news/core-producer-prices-rise-49-spurred-by-tariffs-ai-supply-shocks/886023/",
@@ -33,7 +123,7 @@
       "source": "Supply Chain Quarterly",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 83,
+      "source_score": 78,
       "selected": true,
       "permalink": "https://www.thescxchange.com/tech-infrastructure/technology/ai-tops-mhi-and-deloittes-supply-chain-trends-for-2027",
       "original_url": "https://www.thescxchange.com/tech-infrastructure/technology/ai-tops-mhi-and-deloittes-supply-chain-trends-for-2027",
@@ -51,7 +141,7 @@
       "source": "Digital Commerce 360",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
+      "source_score": 74,
       "selected": true,
       "permalink": "https://www.digitalcommerce360.com/2026/12/18/ecommerce-trends-holiday-shopping-season/",
       "original_url": "https://www.digitalcommerce360.com/2026/12/18/ecommerce-trends-holiday-shopping-season/",
@@ -69,7 +159,7 @@
       "source": "WooCommerce 官方博客",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": true,
       "permalink": "https://woocommerce.com/posts/woocommerce-11-4/",
       "original_url": "https://woocommerce.com/posts/woocommerce-11-4/",
@@ -81,14 +171,14 @@
     {
       "id": "sig_aa360d4a4008",
       "channel": "aihot",
-      "title": "AI将如何重塑2027年电商、市场和零售媒体",
+      "title": "Mirakl预测2027年AI重塑电商、平台与零售媒体",
       "title_en": "How AI is set to reshape ecommerce, marketplaces and retail media in 2027",
-      "summary": "Mirakl’s Simon Dyer looks forward to 2027 and how AI is set to reshape ecommerce, marketplaces and retail media in the year ahead. Simon’s predictions focus on how retailers can make their products more visible to AI shopping assistants, the opportunity market…",
+      "summary": "Mirakl预测2027年AI购物助手将改变商品曝光与搜索匹配方式。",
       "source": "ChannelX",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
+      "source_score": 64,
+      "selected": true,
       "permalink": "https://channelx.world/2026/12/how-ai-is-set-to-reshape-ecommerce-marketplaces-and-retail-media-in-2027/",
       "original_url": "https://channelx.world/2026/12/how-ai-is-set-to-reshape-ecommerce-marketplaces-and-retail-media-in-2027/",
       "attribution": {
@@ -105,8 +195,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
       "attribution": {
@@ -123,8 +213,8 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
       "original_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
       "attribution": {
@@ -141,8 +231,8 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
       "original_url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
       "attribution": {
@@ -159,8 +249,8 @@
       "source": "Google AI Blog",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
       "original_url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
       "attribution": {
@@ -177,8 +267,8 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
       "original_url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
       "attribution": {
@@ -195,8 +285,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
       "attribution": {
@@ -213,8 +303,8 @@
       "source": "OpenAI News",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://openai.com/index/human-oversight-of-ai-research",
       "original_url": "https://openai.com/index/human-oversight-of-ai-research",
       "attribution": {
@@ -231,8 +321,8 @@
       "source": "OpenAI News",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://openai.com/index/how-we-built-intelligent-ui",
       "original_url": "https://openai.com/index/how-we-built-intelligent-ui",
       "attribution": {
@@ -249,8 +339,8 @@
       "source": "OpenAI News",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://openai.com/index/introducing-gpt-live-1-2",
       "original_url": "https://openai.com/index/introducing-gpt-live-1-2",
       "attribution": {
@@ -267,8 +357,8 @@
       "source": "Digiday",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://digiday.com/marketing/the-future-of-marketing-briefing-the-year-in-soundbites-wrapped/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://digiday.com/marketing/the-future-of-marketing-briefing-the-year-in-soundbites-wrapped/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
       "attribution": {
@@ -285,8 +375,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
       "attribution": {
@@ -303,13 +393,31 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
       "original_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
       "attribution": {
         "source": "TechCrunch AI",
         "canonical": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+      }
+    },
+    {
+      "id": "sig_395df401822d",
+      "channel": "aihot",
+      "title": "Store and protect payment credentials with Stripe Vault",
+      "title_en": "",
+      "summary": "Stripe has run a vault for over a decade, helping you reduce the PCI burden by keeping sensitive card credentials in Stripe. Today, we’re introducing Stripe Vault for every transaction, human or agentic, whether you process on Stripe or elsewhere.",
+      "source": "Stripe Blog",
+      "published_at": "2026-12-18",
+      "category": "AI 电商",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://stripe.com/blog/introducing-stripe-vault",
+      "original_url": "https://stripe.com/blog/introducing-stripe-vault",
+      "attribution": {
+        "source": "Stripe Blog",
+        "canonical": "https://stripe.com/blog/introducing-stripe-vault"
       }
     },
     {
@@ -321,8 +429,8 @@
       "source": "Meta Research Blog",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 78,
-      "selected": true,
+      "source_score": 73,
+      "selected": false,
       "permalink": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
       "original_url": "https://about.fb.com/news/2026/12/meta-2026-highlights-ai-glasses-data-centers-muse-youth-well-being/",
       "attribution": {
@@ -339,31 +447,13 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/google-bing-chatgpt-count-ai-visibility-3-different-ways-none-show-the-prompt/600603/",
       "original_url": "https://www.searchenginejournal.com/google-bing-chatgpt-count-ai-visibility-3-different-ways-none-show-the-prompt/600603/",
       "attribution": {
         "source": "Search Engine Journal",
         "canonical": "https://www.searchenginejournal.com/google-bing-chatgpt-count-ai-visibility-3-different-ways-none-show-the-prompt/600603/"
-      }
-    },
-    {
-      "id": "sig_61664d9aea9e",
-      "channel": "aihot",
-      "title": "Market beyond your means",
-      "title_en": "",
-      "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
-      "source": "OpenAI News",
-      "published_at": "2026-12-18",
-      "category": "AI 电商",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://openai.com/index/market-beyond-your-means",
-      "original_url": "https://openai.com/index/market-beyond-your-means",
-      "attribution": {
-        "source": "OpenAI News",
-        "canonical": "https://openai.com/index/market-beyond-your-means"
       }
     },
     {
@@ -375,7 +465,7 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
       "original_url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
@@ -393,7 +483,7 @@
       "source": "Marketing Dive",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://www.marketingdive.com/news/marketing-salaries-reflect-ai-premium-what-the-numbers-say/886288/",
       "original_url": "https://www.marketingdive.com/news/marketing-salaries-reflect-ai-premium-what-the-numbers-say/886288/",
@@ -411,7 +501,7 @@
       "source": "Hellenic Shipping News",
       "published_at": "2026-12-18",
       "category": "AI 动态",
-      "source_score": 66,
+      "source_score": 61,
       "selected": false,
       "permalink": "https://www.hellenicshippingnews.com/global-economy-faces-ai-reality-check/",
       "original_url": "https://www.hellenicshippingnews.com/global-economy-faces-ai-reality-check/",
@@ -429,7 +519,7 @@
       "source": "Adweek",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 66,
+      "source_score": 61,
       "selected": false,
       "permalink": "https://www.adweek.com/media/with-chatgpt-for-marketing-openai-makes-a-direct-play-for-the-marketing-department/",
       "original_url": "https://www.adweek.com/media/with-chatgpt-for-marketing-openai-makes-a-direct-play-for-the-marketing-department/",
@@ -447,7 +537,7 @@
       "source": "Adweek",
       "published_at": "2026-12-18",
       "category": "AI 电商",
-      "source_score": 66,
+      "source_score": 61,
       "selected": false,
       "permalink": "https://www.adweek.com/creativity/ads-of-the-week-7-campaigns-that-caught-our-eye-from-uber-to-chatgpt/",
       "original_url": "https://www.adweek.com/creativity/ads-of-the-week-7-campaigns-that-caught-our-eye-from-uber-to-chatgpt/",
@@ -502,7 +592,7 @@
       "published_at": "2026-12-17",
       "category": "AI 电商",
       "source_score": 74,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.modernretail.co/sponsored/unpacked-the-cart-abandonment-crisis-and-how-agentic-commerce-helps-solve-it/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://www.modernretail.co/sponsored/unpacked-the-cart-abandonment-crisis-and-how-agentic-commerce-helps-solve-it/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
       "attribution": {
@@ -520,7 +610,7 @@
       "published_at": "2026-12-17",
       "category": "AI 电商",
       "source_score": 74,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.digitalcommerce360.com/2026/12/17/ai-shopping-agents-are-ready-to-buy-is-your-business-ready-to-trust-them/",
       "original_url": "https://www.digitalcommerce360.com/2026/12/17/ai-shopping-agents-are-ready-to-buy-is-your-business-ready-to-trust-them/",
       "attribution": {
@@ -592,7 +682,7 @@
       "published_at": "2026-12-17",
       "category": "AI 动态",
       "source_score": 65,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.dcvelocity.com/finance-strategy/mhi-and-deloitte-ai-will-be-the-top-supply-chain-trend-of-2027",
       "original_url": "https://www.dcvelocity.com/finance-strategy/mhi-and-deloitte-ai-will-be-the-top-supply-chain-trend-of-2027",
       "attribution": {
@@ -1355,103 +1445,13 @@
         "source": "Google DeepMind",
         "canonical": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
       }
-    },
-    {
-      "id": "sig_38791621aa8e",
-      "channel": "aihot",
-      "title": "Modernizing enterprise infrastructure for AI",
-      "title_en": "",
-      "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception.…",
-      "source": "MIT 科技评论 AI",
-      "published_at": "2026-12-16",
-      "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-      "original_url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-      "attribution": {
-        "source": "MIT 科技评论 AI",
-        "canonical": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/"
-      }
-    },
-    {
-      "id": "sig_1199dd415917",
-      "channel": "aihot",
-      "title": "Making data security an advantage in the AI era",
-      "title_en": "",
-      "summary": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they…",
-      "source": "MIT 科技评论 AI",
-      "published_at": "2026-12-16",
-      "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
-      "original_url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
-      "attribution": {
-        "source": "MIT 科技评论 AI",
-        "canonical": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/"
-      }
-    },
-    {
-      "id": "sig_cb8bbc235e0a",
-      "channel": "aihot",
-      "title": "OpenAI’s Business Hub Guide Adds Auto-Publish For Business Agents via @sejournal, @MattGSouthern",
-      "title_en": "",
-      "summary": "ChatGPT's Business Hub guide now says eligible agents can publish automatically. It also documents new routes in for local businesses and site owners. The post OpenAI’s Business Hub Guide Adds Auto-Publish For Business Agents appeared first on Search Engine Jo…",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-16",
-      "category": "AI 电商",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/chatgpt-business-hub-agents-publish-automatically/601707/",
-      "original_url": "https://www.searchenginejournal.com/chatgpt-business-hub-agents-publish-automatically/601707/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/chatgpt-business-hub-agents-publish-automatically/601707/"
-      }
-    },
-    {
-      "id": "sig_19aa5823756f",
-      "channel": "aihot",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "title_en": "",
-      "summary": "Gemini Titanium logo on a metallic blue background",
-      "source": "Google AI Blog",
-      "published_at": "2026-12-16",
-      "category": "AI 电商",
-      "source_score": 68,
-      "selected": false,
-      "permalink": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "original_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "attribution": {
-        "source": "Google AI Blog",
-        "canonical": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-      }
-    },
-    {
-      "id": "sig_3e694b7e9e1f",
-      "channel": "aihot",
-      "title": "State AGs say they don’t need new laws to rein in frontier AI",
-      "title_en": "",
-      "summary": "Four state attorneys general are invoking long-standing negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-16",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-      "original_url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
-      }
     }
   ],
   "hot_topics": [
-    "美国核心生产者价格涨4.9%，关税与AI供应链冲击推高",
-    "MHI与德勤：AI居2027供应链趋势榜首",
-    "2026假日季揭示的五大电商趋势",
-    "WooCommerce 11.4 发布：商店向 AI 购物者开放",
-    "AI将如何重塑2027年电商、市场和零售媒体"
+    "The year AI got better, and the backlash got worse",
+    "Of course AI can’t make GTA VI",
+    "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+    "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+    "2 Core Updates, A Rank Check Wall & GA4’s AI Report – SEO Pulse via @sejournal, @MattGSouthern"
   ]
 }
