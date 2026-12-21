@@ -1,14 +1,15 @@
 {
   "schema_version": 2,
   "provider": "Sequentry Feed Collectors",
-  "generated_at": "2026-12-20T00:02:24.192549+00:00",
+  "generated_at": "2026-12-21T00:02:38.886185+00:00",
   "history_days": 30,
-  "count": 810,
-  "featured_count": 28,
+  "count": 803,
+  "featured_count": 4,
   "source_count": 49,
   "score_min": 60,
-  "overview": "反倾销终裁与核心PPI 4.9%的涨幅指向同一件事：关税已从政策变量变成成本常量，并沿供应链向上游传导。与此同时，亚马逊2027年落地葡萄牙站、英国CBAM核查指南出台，说明渠道扩张与合规门槛正同步抬升。出海团队当下最该盯紧的不是选哪个新市场，而是把关税、碳排与平台API依赖（如Shopify闲置180天停权）纳入同一张履约与合规成本表，重新核算单市场盈亏平衡点。",
+  "overview": "墨西哥货运盗窃降幅与暴力袭击并存，说明拉美履约风险正从“高频小偷”转向“低频高损”，而美国整车运力在运价回升时仍未跟进，暴露的是运力供给的结构性退出而非周期波动。出海团队当下最该盯紧的不是单一市场治安数据，而是把履约安全成本与退货回收的单位经济模型一起纳入定价——风险定价能力正在取代渠道扩张，成为跨境利润的分水岭。",
   "daily_overviews": {
+    "2026-12-21": "墨西哥货运盗窃降幅与暴力袭击并存，说明拉美履约风险正从“高频小偷”转向“低频高损”，而美国整车运力在运价回升时仍未跟进，暴露的是运力供给的结构性退出而非周期波动。出海团队当下最该盯紧的不是单一市场治安数据，而是把履约安全成本与退货回收的单位经济模型一起纳入定价——风险定价能力正在取代渠道扩张，成为跨境利润的分水岭。",
     "2026-12-20": "反倾销终裁与核心PPI 4.9%的涨幅指向同一件事：关税已从政策变量变成成本常量，并沿供应链向上游传导。与此同时，亚马逊2027年落地葡萄牙站、英国CBAM核查指南出台，说明渠道扩张与合规门槛正同步抬升。出海团队当下最该盯紧的不是选哪个新市场，而是把关税、碳排与平台API依赖（如Shopify闲置180天停权）纳入同一张履约与合规成本表，重新核算单市场盈亏平衡点。",
     "2026-12-19": "平台侧的合规与数据主权正在同步收紧：Shopify 对闲置自建应用断供 API、G20 推动强迫劳动产品进口禁令、英国 CBAM 核查指南落地，叠加美国核心 PPI 涨 4.9% 与跨太平洋航运的关税不确定性，说明“技术接入权”和“合规履约成本”已从后台问题变成增长前置条件。出海团队当下最该盯紧的不是选品，而是自有数据资产是否握在自己手里、供应链能否拿出可验证的合规证据链——这两项决定你在渠道分化与关税重构中是被动挨打还是主动换轨。",
     "2026-12-18": "平台侧在收紧生态治理（Shopify 用健康度面板量化合作伙伴、Visa 数据显示近半消费者已用 AI 购物），而履约侧却在持续碎片化：G20 禁强迫劳动进口、美墨与美哥贸易框架摇摆、跨太平洋航运被关税与网络风险双重笼罩。核心张力是——流量与转化越来越依赖平台规则和 AI 代理，但真正决定生死的合规与履约成本正从\"统一关税\"转向\"逐市场、逐品类、逐伙伴\"的精细博弈。出海团队当下最该盯紧的不是选品，而是把合作伙伴健康度、原产地证明链和 AI 购物入口的可见性，当成和库存同等优先级的基建来管。",
@@ -89,6 +90,54 @@
       "featured": false
     },
     {
+      "id": "sig_db72b4b77096",
+      "channel": "commerce",
+      "title": "墨西哥货运盗窃降27.6%，暴力袭击仍存",
+      "original_title": "Borderlands Mexico: Cargo theft falls 27.6%, but violent attacks persist",
+      "summary": "墨西哥货运卡车盗窃同比降27.6%，但行业警告暴力袭击增多。",
+      "audience": "墨西哥线跨境物流卖家",
+      "action": "复核墨西哥线路承运商安保方案，优先选有武装押运与实时追踪的渠道。",
+      "source": "FreightWaves",
+      "source_id": "freightwaves",
+      "published_at": "2026-12-20",
+      "category": "supply-ops",
+      "raw_category": "supply",
+      "theme": "物流履约",
+      "market": "US",
+      "priority": "P1",
+      "internal_score": 69,
+      "tier": "A",
+      "confirmations": 1,
+      "escalated": false,
+      "original_url": "https://www.freightwaves.com/news/borderlands-mexico-cargo-theft-falls-27-6-but-violent-attacks-persist",
+      "verified_date": true,
+      "featured": true
+    },
+    {
+      "id": "sig_60db1d9f2eee",
+      "channel": "commerce",
+      "title": "美国整车运力2026年未随运价回升",
+      "original_title": "Why truckload capacity didn’t recover in 2026",
+      "summary": "美国整车运价上涨但承运商运力未恢复，供需仍偏紧。",
+      "audience": "美区FBA及海外仓卖家",
+      "action": "提前锁定Q4旺季整车与卡派运力，并预留运价上涨预算。",
+      "source": "FreightWaves",
+      "source_id": "freightwaves",
+      "published_at": "2026-12-20",
+      "category": "supply-ops",
+      "raw_category": "supply",
+      "theme": "物流履约",
+      "market": "US",
+      "priority": "P1",
+      "internal_score": 69,
+      "tier": "A",
+      "confirmations": 1,
+      "escalated": false,
+      "original_url": "https://www.freightwaves.com/news/why-truckload-capacity-didnt-recover-in-2026",
+      "verified_date": true,
+      "featured": true
+    },
+    {
       "id": "sig_89a529ad1967",
       "channel": "commerce",
       "title": "外贸区31拟议生产活动通知：Traxys北美（锰铁压块），伊利诺伊州",
@@ -137,6 +186,54 @@
       "featured": false
     },
     {
+      "id": "sig_7cd1380d9888",
+      "channel": "commerce",
+      "title": "圣诞退货也能变现：用单位经济模型回收收入",
+      "original_title": "Recover Revenue from Christmas Returns",
+      "summary": "美国电商节后退货积压，按单位经济核算可把退货库存转为稳定现金流。",
+      "audience": "美区电商卖家与独立站团队",
+      "action": "对圣诞退货按SKU核算单位成本，优先翻新或清仓处理高价值退货。",
+      "source": "Practical Ecommerce",
+      "source_id": "practical-ecom",
+      "published_at": "2026-12-20",
+      "category": "market-product",
+      "raw_category": "platform",
+      "theme": "平台政策",
+      "market": "US",
+      "priority": "P2",
+      "internal_score": 66,
+      "tier": "B",
+      "confirmations": 1,
+      "escalated": false,
+      "original_url": "https://www.practicalecommerce.com/recover-revenue-from-christmas-returns",
+      "verified_date": true,
+      "featured": true
+    },
+    {
+      "id": "sig_2b6db703f5bd",
+      "channel": "commerce",
+      "title": "2026年逾百名商船船员在冲突中死亡或失踪",
+      "original_title": "Are we becoming accustomed to the deaths of civilian seafarers?",
+      "summary": "2026年商船遇袭致100余名船员死亡或失踪，多来自非冲突国家。",
+      "audience": "中东/红海航线货代与船东",
+      "action": "核查在途船舶航线风险，为船员投保战争险并制定绕行预案。",
+      "source": "Hellenic Shipping News",
+      "source_id": "hellenic-shipping",
+      "published_at": "2026-12-20",
+      "category": "supply-ops",
+      "raw_category": "supply",
+      "theme": "物流履约",
+      "market": "GLOBAL",
+      "priority": "P2",
+      "internal_score": 60,
+      "tier": "B",
+      "confirmations": 2,
+      "escalated": false,
+      "original_url": "https://www.hellenicshippingnews.com/are-we-becoming-accustomed-to-the-deaths-of-civilian-seafarers/",
+      "verified_date": true,
+      "featured": true
+    },
+    {
       "id": "sig_88f54b1b158d",
       "channel": "commerce",
       "title": "EPA 2027年承诺为卡车司机节省数十亿，但保修回退是否将风险转嫁小承运商？",
@@ -152,7 +249,7 @@
       "theme": "物流履约",
       "market": "US",
       "priority": "P1",
-      "internal_score": 69,
+      "internal_score": 64,
       "tier": "A",
       "confirmations": 1,
       "escalated": false,
@@ -182,7 +279,7 @@
       "escalated": true,
       "original_url": "https://www.supplychaindive.com/news/core-producer-prices-rise-49-spurred-by-tariffs-ai-supply-shocks/886023/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_a43bed306dc6",
@@ -206,7 +303,7 @@
       "escalated": true,
       "original_url": "https://www.seatrade-maritime.com/ports-logistics/tariff-turmoil-and-cyber-risks-cloud-2027-transpacific-outlook",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_df2caf4f255e",
@@ -230,7 +327,7 @@
       "escalated": false,
       "original_url": "https://shopify.dev/changelog/polaris-2-1-release-candidate-update",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_b206d324b853",
@@ -254,7 +351,7 @@
       "escalated": false,
       "original_url": "https://shopify.dev/changelog/merchant-organization-custom-apps-are-now-paused-after-180-days-of-no-activity",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_038f3d619ba1",
@@ -278,7 +375,7 @@
       "escalated": false,
       "original_url": "https://www.thescxchange.com/tech-infrastructure/technology/ai-tops-mhi-and-deloittes-supply-chain-trends-for-2027",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_1f57dde32e80",
@@ -302,7 +399,7 @@
       "escalated": false,
       "original_url": "https://www.supplychainbrain.com/industries/automotive/article/16582347/gm-decelerates-effort-to-pull-supply-chains-from-china-sources-say",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_beacfcfb24bf",
@@ -398,7 +495,7 @@
       "escalated": false,
       "original_url": "https://www.freightwaves.com/news/changes-in-epa-27-going-through-with-earlier-proposals",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_f8052052cb3b",
@@ -422,7 +519,7 @@
       "escalated": false,
       "original_url": "https://www.freightwaves.com/news/big-rig-partners-trailer-advertising-carriers",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_3573d6c69729",
@@ -446,7 +543,7 @@
       "escalated": false,
       "original_url": "https://www.digitalcommerce360.com/2026/12/18/ecommerce-trends-holiday-shopping-season/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_804e7d84a5f5",
@@ -590,7 +687,7 @@
       "escalated": false,
       "original_url": "https://www.eventmarketer.com/article/20-merry-and-bright-holiday-activations/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_d9d06f834e39",
@@ -614,7 +711,7 @@
       "escalated": false,
       "original_url": "https://changelog.shopify.com/posts/see-shopify-tax-transaction-fees-by-order",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_8c41e7795d02",
@@ -662,7 +759,7 @@
       "escalated": false,
       "original_url": "https://www.thescxchange.com/move/store/how-concurrent-pick-modes-can-boost-amr-productivity",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_0e11be820fb8",
@@ -686,7 +783,7 @@
       "escalated": false,
       "original_url": "https://www.sellerlabs.com/blog/pick-multichannel-software-bobby-peloquin/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_eaad7d3ef935",
@@ -710,7 +807,7 @@
       "escalated": false,
       "original_url": "https://www.supplychaindive.com/news/campbells-freight-costs-pushed-higher-by-truck-driver-shortage/886112/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_64fd8a7f9435",
@@ -734,7 +831,7 @@
       "escalated": false,
       "original_url": "https://www.gov.uk/government/publications/trade-specialised-committee-on-administrative-co-operation-in-vat-and-recovery-of-taxes-and-duties-third-meeting",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_cf6ef011ca6d",
@@ -758,7 +855,7 @@
       "escalated": false,
       "original_url": "https://cross-border-magazine.com/amazon-pt-launch-2027/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_16f730927604",
@@ -782,7 +879,7 @@
       "escalated": false,
       "original_url": "https://therobinreport.com/uncommon-goods-trades-on-novelty/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_12d56aa52a4a",
@@ -806,7 +903,7 @@
       "escalated": false,
       "original_url": "https://woocommerce.com/posts/woocommerce-11-4/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_721cd72d75d7",
@@ -830,7 +927,7 @@
       "escalated": false,
       "original_url": "https://www.parcelandpostaltechnologyinternational.com/news/logistics/phlur-chooses-international-logistics-group-for-uk-logistics-and-fulfilment.html",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_b5153c2981c4",
@@ -1118,7 +1215,7 @@
       "escalated": false,
       "original_url": "https://channelx.world/2026/12/how-ai-is-set-to-reshape-ecommerce-marketplaces-and-retail-media-in-2027/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_f793154f04b6",
@@ -1166,7 +1263,7 @@
       "escalated": false,
       "original_url": "https://www.supplychainbrain.com/general-scm/hr-labor-management/article/16582369/new-york-passes-law-improving-status-of-amazon-delivery-drivers",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_5191d4803d32",
@@ -1190,7 +1287,7 @@
       "escalated": false,
       "original_url": "https://www.hellenicshippingnews.com/vhbs-new-contex-container-ship-time-charter-assessment-index-week-51-3/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_9d97cf00eb3b",
@@ -1214,7 +1311,7 @@
       "escalated": false,
       "original_url": "https://www.dcvelocity.com/transportation/trucking/parcel-postal-carriers/parcel-shipping-trends-2027",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_4c9320fd35f5",
@@ -1238,7 +1335,7 @@
       "escalated": false,
       "original_url": "https://theloadstar.com/ocean-freight-rates-ex-india-set-to-rise-as-export-volumes-grow/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_7fb1cf659236",
@@ -1262,7 +1359,7 @@
       "escalated": false,
       "original_url": "https://theloadstar.com/ocean-carriers-pile-on-rate-hikes-and-surcharges-as-bookings-accelerate/",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_1c15506d43c4",
@@ -1406,7 +1503,7 @@
       "escalated": false,
       "original_url": "https://www.parcelandpostaltechnologyinternational.com/news/business-diversification/dx-expands-cross-border-logistics-with-countrywide-freight-group-acquisition.html",
       "verified_date": true,
-      "featured": true
+      "featured": false
     },
     {
       "id": "sig_280d71b70057",
@@ -7649,30 +7746,6 @@
       "featured": false
     },
     {
-      "id": "sig_c3e27bf7765e",
-      "channel": "commerce",
-      "title": "Expanding Stripe Radar to protect AI companies from token abuse",
-      "original_title": "",
-      "summary": "You can now more easily add abuse checks to your sign-up and login flows and block abuse across more payment methods and checkout surfaces. You can also evaluate a customer’s overall risk of fraud and abuse for the first time rather than assessing risk at the…",
-      "audience": "多市场跨境品牌与多渠道卖家",
-      "action": "拆解文中渠道变化与消费趋势，结合自身类目评估选品、视觉转化与复购打法。",
-      "source": "Stripe Blog",
-      "source_id": "stripe-blog",
-      "published_at": "2026-12-14",
-      "category": "platform-channel",
-      "raw_category": "platform",
-      "theme": "平台政策",
-      "market": "GLOBAL",
-      "priority": "P1",
-      "internal_score": 74,
-      "tier": "A",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse",
-      "verified_date": true,
-      "featured": false
-    },
-    {
       "id": "sig_5409ef2f393c",
       "channel": "commerce",
       "title": "EU Sanctions Iran in Response to Supermarket Cyberattacks",
@@ -7717,6 +7790,30 @@
       "confirmations": 3,
       "escalated": false,
       "original_url": "https://www.supplychaindive.com/news/house-passes-bill-to-map-critical-supply-chain-risks/877044/",
+      "verified_date": true,
+      "featured": false
+    },
+    {
+      "id": "sig_c3e27bf7765e",
+      "channel": "commerce",
+      "title": "Expanding Stripe Radar to protect AI companies from token abuse",
+      "original_title": "",
+      "summary": "You can now more easily add abuse checks to your sign-up and login flows and block abuse across more payment methods and checkout surfaces. You can also evaluate a customer’s overall risk of fraud and abuse for the first time rather than assessing risk at the…",
+      "audience": "多市场跨境品牌与多渠道卖家",
+      "action": "拆解文中渠道变化与消费趋势，结合自身类目评估选品、视觉转化与复购打法。",
+      "source": "Stripe Blog",
+      "source_id": "stripe-blog",
+      "published_at": "2026-12-14",
+      "category": "platform-channel",
+      "raw_category": "platform",
+      "theme": "平台政策",
+      "market": "GLOBAL",
+      "priority": "P1",
+      "internal_score": 67,
+      "tier": "A",
+      "confirmations": 1,
+      "escalated": false,
+      "original_url": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse",
       "verified_date": true,
       "featured": false
     },
@@ -8441,30 +8538,6 @@
       "featured": false
     },
     {
-      "id": "sig_541f23128b73",
-      "channel": "commerce",
-      "title": "What to do when a buyer asks to pay in stablecoins",
-      "original_title": "",
-      "summary": "Why your buyer is asking More buyers in global markets now hold their dollars as stablecoins such as USDT, and they want to pay their suppliers the same way.…",
-      "audience": "多市场 FBA 头程与海外仓履约卖家",
-      "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。",
-      "source": "The Loadstar",
-      "source_id": "loadstar",
-      "published_at": "2026-12-14",
-      "category": "platform-channel",
-      "raw_category": "supply",
-      "theme": "平台政策",
-      "market": "GLOBAL",
-      "priority": "P2",
-      "internal_score": 61,
-      "tier": "B",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://theloadstar.com/what-to-do-when-a-buyer-asks-to-pay-in-stablecoins/",
-      "verified_date": true,
-      "featured": false
-    },
-    {
       "id": "sig_fac3cecdadea",
       "channel": "commerce",
       "title": "US proposes new tariffs on 14 economies, with up to 40% on China and 20% on the EU",
@@ -8480,7 +8553,7 @@
       "theme": "关税合规",
       "market": "US",
       "priority": "P0",
-      "internal_score": 82,
+      "internal_score": 75,
       "tier": "A",
       "confirmations": 1,
       "escalated": true,
@@ -8504,7 +8577,7 @@
       "theme": "关税合规",
       "market": "US",
       "priority": "P1",
-      "internal_score": 74,
+      "internal_score": 67,
       "tier": "A",
       "confirmations": 1,
       "escalated": false,
@@ -8528,83 +8601,11 @@
       "theme": "物流履约",
       "market": "US",
       "priority": "P1",
-      "internal_score": 74,
+      "internal_score": 67,
       "tier": "A",
       "confirmations": 1,
       "escalated": false,
       "original_url": "https://www.freightwaves.com/news/warehousing-prices-hit-covid-era-highs-as-capacity-shrinks",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_194d3951c0b7",
-      "channel": "commerce",
-      "title": "How to select a maritime risk & compliance tool",
-      "original_title": "",
-      "summary": "Sanctions exposure in shipping rarely shows up on a single list. Sanctioned cargo, hidden owners and deceptive shipping share the same waters as legitimate trade, and the cost of missing them keeps rising.…",
-      "audience": "多市场跨境卖家与关务/合规负责人",
-      "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。",
-      "source": "Hellenic Shipping News",
-      "source_id": "hellenic-shipping",
-      "published_at": "2026-12-13",
-      "category": "compliance-fulfillment",
-      "raw_category": "supply",
-      "theme": "关税合规",
-      "market": "GLOBAL",
-      "priority": "P2",
-      "internal_score": 61,
-      "tier": "B",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://www.hellenicshippingnews.com/how-to-select-a-maritime-risk-compliance-tool/",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_7bb1d318ff96",
-      "channel": "commerce",
-      "title": "News in Brief Podcast | Week 49 | AI advantages and air cargo factors",
-      "original_title": "",
-      "summary": "In this week’s episode of The Loadstar’s News in Brief Podcast, we explore how AI could level the playing field for smaller freight forwarders and examine the factors shaping the air cargo market as the year draws to a close.…",
-      "audience": "多市场 FBA 头程与海外仓履约卖家",
-      "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。",
-      "source": "The Loadstar",
-      "source_id": "loadstar",
-      "published_at": "2026-12-13",
-      "category": "supply-ops",
-      "raw_category": "supply",
-      "theme": "物流履约",
-      "market": "GLOBAL",
-      "priority": "P2",
-      "internal_score": 61,
-      "tier": "B",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://theloadstar.com/news-in-brief-podcast-week-49-ai-advantages-and-air-cargo-factors/",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_8fc5bc73df2a",
-      "channel": "commerce",
-      "title": "Ecommerce’s Bot Traffic Dilemma",
-      "original_title": "",
-      "summary": "As more shoppers use AI agents, merchants will need to distinguish between good and bad bots — sales opportunities versus threats. The post Ecommerce’s Bot Traffic Dilemma appeared first on Practical Ecommerce .",
-      "audience": "美区跨境品牌与多渠道卖家",
-      "action": "拆解文中渠道变化与消费趋势，结合自身类目评估选品、视觉转化与复购打法。",
-      "source": "Practical Ecommerce",
-      "source_id": "practical-ecom",
-      "published_at": "2026-12-13",
-      "category": "platform-channel",
-      "raw_category": "platform",
-      "theme": "平台政策",
-      "market": "US",
-      "priority": "P2",
-      "internal_score": 61,
-      "tier": "B",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://www.practicalecommerce.com/ecommerces-bot-traffic-dilemma",
       "verified_date": true,
       "featured": false
     },
@@ -19285,174 +19286,6 @@
       "confirmations": 1,
       "escalated": false,
       "original_url": "https://www.freightwaves.com/news/shippers-backup-plan-is-getting-more-expensive",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_1b241120fce3",
-      "channel": "commerce",
-      "title": "欧盟汉森称美国贸易不确定性拉近墨西哥与欧洲",
-      "original_title": "EU's Hansen Says U.S. Trade Uncertainty Is Drawing Mexico, Europe Closer",
-      "summary": "On-and-off tariff threats under U.S. President Donald Trump's second term in office have thrown long-established supply chains...",
-      "audience": "美区跨境卖家与关务/合规负责人",
-      "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。",
-      "source": "SupplyChainBrain 合规",
-      "source_id": "scb-reg-compliance",
-      "published_at": "2026-11-21",
-      "category": "compliance-fulfillment",
-      "raw_category": "compliance",
-      "theme": "关税合规",
-      "market": "US",
-      "priority": "P0",
-      "internal_score": 84,
-      "tier": "S",
-      "confirmations": 2,
-      "escalated": true,
-      "original_url": "https://www.supplychainbrain.com/general-scm/global-trade-economics/article/16542364/eus-hansen-says-us-trade-uncertainty-is-drawing-mexico-europe-closer",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_5e05e2cfc083",
-      "channel": "commerce",
-      "title": "TJX、史丹利百得、Titleist等：本周零售败笔",
-      "original_title": "TJX, Stanley Black & Decker, Titleist, et al: The Robin Report Retail Misses of the Week, 11.21.26",
-      "summary": "关注关税退款被用于高管奖金引发的品牌信任与ESG舆情风险，可拆解其公关应对。",
-      "audience": "美区跨境卖家与关务/合规负责人",
-      "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。",
-      "source": "The Robin Report",
-      "source_id": "robin-report",
-      "published_at": "2026-11-21",
-      "category": "market-product",
-      "raw_category": "market",
-      "theme": "关税合规",
-      "market": "US",
-      "priority": "P0",
-      "internal_score": 75,
-      "tier": "A",
-      "confirmations": 1,
-      "escalated": true,
-      "original_url": "https://therobinreport.com/tjx-stanley-black-decker-titleist-et-al-the-robin-report-retail-misses-of-the-week-11-21-26/",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_7ca50b7c4223",
-      "channel": "commerce",
-      "title": "乔达：美国Q3配送成本涨速达通胀三倍",
-      "original_title": "Geodis: U.S. Q3 delivery costs rose three times faster than inflation",
-      "summary": "U.S. delivery costs in the third quarter rose three times faster than inflation, according to a report from global logistics provider Geodis. Geodis’ Final Mile Cost Index reached 149.8 (2019 = 100), up 10.5% year over year and about three times the 3.5% rise…",
-      "audience": "美区 FBA 头程与海外仓履约卖家",
-      "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。",
-      "source": "DC Velocity 物流",
-      "source_id": "dc-velocity",
-      "published_at": "2026-11-21",
-      "category": "supply-ops",
-      "raw_category": "supply",
-      "theme": "物流履约",
-      "market": "US",
-      "priority": "P0",
-      "internal_score": 71,
-      "tier": "B",
-      "confirmations": 2,
-      "escalated": true,
-      "original_url": "https://www.dcvelocity.com/transportation/trucking/last-mile/geodis-u-s-q3-delivery-costs-rose-three-times-faster-than-inflation",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_c5734b4ce3fb",
-      "channel": "commerce",
-      "title": "NRF：2027年感恩节周末购物人数将下降",
-      "original_title": "NRF: number of Thanksgiving weekend shoppers to drop in 2027",
-      "summary": "An estimated 182.7 million consumers plan to shop during the Thanksgiving weekend this year, down slightly from 186.9 million shoppers last year, according to a report from the National Retail Federation (NRF).…",
-      "audience": "美区跨境品牌与多渠道卖家",
-      "action": "拆解文中渠道变化与消费趋势，结合自身类目评估选品、视觉转化与复购打法。",
-      "source": "DC Velocity 物流",
-      "source_id": "dc-velocity",
-      "published_at": "2026-11-21",
-      "category": "market-product",
-      "raw_category": "supply",
-      "theme": "品牌·DTC",
-      "market": "US",
-      "priority": "P0",
-      "internal_score": 71,
-      "tier": "B",
-      "confirmations": 2,
-      "escalated": true,
-      "original_url": "https://www.dcvelocity.com/tech-infrastructure/e-commerce/nrf-number-of-thanksgiving-weekend-shoppers-to-drop-in-2027",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_93d5b922bb6a",
-      "channel": "commerce",
-      "title": "工会临时协议避免洛杉矶-长滩港罢工",
-      "original_title": "Tentative union deal averts strike at Port of LA-Long Beach",
-      "summary": "A tentative accord eases the immediate threat of a strike at the nation’s busiest container port complex after more than a year of bargaining and federally mediated negotiations.…",
-      "audience": "美区 FBA 头程与海外仓履约卖家",
-      "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。",
-      "source": "FreightWaves",
-      "source_id": "freightwaves",
-      "published_at": "2026-11-21",
-      "category": "supply-ops",
-      "raw_category": "supply",
-      "theme": "物流履约",
-      "market": "US",
-      "priority": "P1",
-      "internal_score": 67,
-      "tier": "A",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://www.freightwaves.com/news/tentative-union-deal-averts-strike-at-port-of-la-long-beach",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_ba645f09fce0",
-      "channel": "commerce",
-      "title": "DHL Express为小型跨境托运商简化清关",
-      "original_title": "DHL Express makes customs clearance easier for small cross-border shippers",
-      "summary": "DHL Express has introduced a new AI-generated product identifier for customs clearance that takes the guesswork out of the process. The post DHL Express makes customs clearance easier for small cross-border shippers appeared first on FreightWaves .",
-      "audience": "美区跨境卖家与关务/合规负责人",
-      "action": "核对目标市场 HS 编码、关税/VAT/EPR 规则与清关单证，提前测算履约成本变动。",
-      "source": "FreightWaves",
-      "source_id": "freightwaves",
-      "published_at": "2026-11-21",
-      "category": "compliance-fulfillment",
-      "raw_category": "supply",
-      "theme": "关税合规",
-      "market": "US",
-      "priority": "P1",
-      "internal_score": 67,
-      "tier": "A",
-      "confirmations": 1,
-      "escalated": false,
-      "original_url": "https://www.freightwaves.com/news/dhl-express-makes-customs-clearance-easier-for-small-cross-border-shippers",
-      "verified_date": true,
-      "featured": false
-    },
-    {
-      "id": "sig_22d4026618c3",
-      "channel": "commerce",
-      "title": "联邦快递与三家金融公司完成85亿美元收购波兰包裹公司",
-      "original_title": "FedEx and three finance firms complete $8.5 billion buyout of Polish parcel company",
-      "summary": "A four-company consortium of parcel giant FedEx and three investment firms has completed its previously announced $8.5 billion acquisition of InPost, a Polish provider of e-commerce parcel delivery services.…",
-      "audience": "欧洲 FBA 头程与海外仓履约卖家",
-      "action": "关注海运/铁路/尾程运价与港口时效变化，合理拉长安全库存周期并预留备选物流商。",
-      "source": "DC Velocity 物流",
-      "source_id": "dc-velocity",
-      "published_at": "2026-11-21",
-      "category": "supply-ops",
-      "raw_category": "supply",
-      "theme": "物流履约",
-      "market": "EU",
-      "priority": "P0",
-      "internal_score": 67,
-      "tier": "B",
-      "confirmations": 1,
-      "escalated": true,
-      "original_url": "https://www.dcvelocity.com/transportation/trucking/last-mile/fedex-and-three-finance-firms-complete-8-5-billion-buyout-of-polish-parcel-company",
       "verified_date": true,
       "featured": false
     }

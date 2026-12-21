@@ -2,10 +2,100 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-20T00:02:24.192549+00:00",
+  "fetched_at": "2026-12-21T00:02:38.886185+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_6825dcc7657a",
+      "channel": "aihot",
+      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+      "title_en": "",
+      "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-20",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+      }
+    },
+    {
+      "id": "sig_7fb20d88511b",
+      "channel": "aihot",
+      "title": "Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots via @sejournal, @MattGSouthern",
+      "title_en": "",
+      "summary": "Google Cloud recommends Markdown pages and llms.txt for AI crawlers, but says there's no public evidence yet Markdown changes how often AI answers cite pages.…",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-20",
+      "category": "AI 动态",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
+      "original_url": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/"
+      }
+    },
+    {
+      "id": "sig_baa1e1de99ac",
+      "channel": "aihot",
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "title_en": "",
+      "summary": "\"If it replaces human creativity, then there's a problem.\"",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-20",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "original_url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
+      }
+    },
+    {
+      "id": "sig_bee7bd5fece5",
+      "channel": "aihot",
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "title_en": "",
+      "summary": "Timothée Chalamet ended his fourth stint hosting “Saturday NIght Live” with an F-bomb and a plea to the AI industry.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-20",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "original_url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/"
+      }
+    },
+    {
+      "id": "sig_5008e977887d",
+      "channel": "aihot",
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "title_en": "",
+      "summary": "Martin Casado has gone so all-in on AI that he's building a persistent world inspired by Westworld, and he's turned his house over to Grokbot and letting it build a \"Weird Science\" home.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-20",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "original_url": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/20/a16zs-martin-casado-has-been-so-successful-in-ai-hes-building-his-own-westworld/"
+      }
+    },
     {
       "id": "sig_a318c407c368",
       "channel": "aihot",
@@ -15,8 +105,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-19",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
       "original_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
       "attribution": {
@@ -33,8 +123,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-19",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
       "original_url": "https://www.theverge.com/entertainment/1059453/gta-6-ai-epic-games",
       "attribution": {
@@ -51,7 +141,7 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-19",
       "category": "AI 电商",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
       "original_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
@@ -69,31 +159,13 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-19",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
       "original_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
       "attribution": {
         "source": "TechCrunch AI",
         "canonical": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
-      }
-    },
-    {
-      "id": "sig_8dd1894a2a05",
-      "channel": "aihot",
-      "title": "2 Core Updates, A Rank Check Wall & GA4’s AI Report – SEO Pulse via @sejournal, @MattGSouthern",
-      "title_en": "",
-      "summary": "Google's December core update finished Dec. 18 with January's already announced, AI search clicks reach GA4, and a sign-in page cuts off some rank checks.…",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-19",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
-      "original_url": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/seo-pulse-two-core-updates-rank-check-wall-ga4-ai-report/602061/"
       }
     },
     {
@@ -142,7 +214,7 @@
       "published_at": "2026-12-18",
       "category": "AI 电商",
       "source_score": 74,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.digitalcommerce360.com/2026/12/18/ecommerce-trends-holiday-shopping-season/",
       "original_url": "https://www.digitalcommerce360.com/2026/12/18/ecommerce-trends-holiday-shopping-season/",
       "attribution": {
@@ -160,7 +232,7 @@
       "published_at": "2026-12-18",
       "category": "AI 电商",
       "source_score": 69,
-      "selected": true,
+      "selected": false,
       "permalink": "https://woocommerce.com/posts/woocommerce-11-4/",
       "original_url": "https://woocommerce.com/posts/woocommerce-11-4/",
       "attribution": {
@@ -178,7 +250,7 @@
       "published_at": "2026-12-18",
       "category": "AI 动态",
       "source_score": 64,
-      "selected": true,
+      "selected": false,
       "permalink": "https://channelx.world/2026/12/how-ai-is-set-to-reshape-ecommerce-marketplaces-and-retail-media-in-2027/",
       "original_url": "https://channelx.world/2026/12/how-ai-is-set-to-reshape-ecommerce-marketplaces-and-retail-media-in-2027/",
       "attribution": {
@@ -1373,85 +1445,13 @@
         "source": "Google DeepMind",
         "canonical": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
       }
-    },
-    {
-      "id": "sig_a4f51c928845",
-      "channel": "aihot",
-      "title": "Muse is Now in India and Connects People with the Brands they Love and Use Daily",
-      "title_en": "",
-      "summary": "Connectors and Website Experiences Available At Launch. The post Muse is Now in India and Connects People with the Brands they Love and Use Daily appeared first on Meta Newsroom .",
-      "source": "Meta Research Blog",
-      "published_at": "2026-12-16",
-      "category": "AI 电商",
-      "source_score": 73,
-      "selected": false,
-      "permalink": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
-      "original_url": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/",
-      "attribution": {
-        "source": "Meta Research Blog",
-        "canonical": "https://about.fb.com/news/2026/12/muse-is-now-in-india-and-connects-people-with-the-brands-they-love-and-use-daily/"
-      }
-    },
-    {
-      "id": "sig_8bba5b7f4e88",
-      "channel": "aihot",
-      "title": "Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone",
-      "title_en": "",
-      "summary": "Muse, Meta’s personal AI agent is now available in India. The post Muse Is Now Available in India: The World’s First Personal AI Agent Built for Everyone appeared first on Meta Newsroom .",
-      "source": "Meta Research Blog",
-      "published_at": "2026-12-16",
-      "category": "AI 电商",
-      "source_score": 73,
-      "selected": false,
-      "permalink": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
-      "original_url": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
-      "attribution": {
-        "source": "Meta Research Blog",
-        "canonical": "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/"
-      }
-    },
-    {
-      "id": "sig_e5d9245571ca",
-      "channel": "aihot",
-      "title": "Alchemer Launches Iris, an AI-Native Customer Feedback Platform",
-      "title_en": "",
-      "summary": "Alchemer's AI-native platform helps marketing, CX and research teams act on surveys, reviews and listings data. General availability begins in Q1 2027.…",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-16",
-      "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/alchemer-launches-iris-an-ai-native-customer-experience-platform-spn/601599/",
-      "original_url": "https://www.searchenginejournal.com/alchemer-launches-iris-an-ai-native-customer-experience-platform-spn/601599/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/alchemer-launches-iris-an-ai-native-customer-experience-platform-spn/601599/"
-      }
-    },
-    {
-      "id": "sig_5e19786bcd77",
-      "channel": "aihot",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "title_en": "",
-      "summary": "",
-      "source": "Google DeepMind",
-      "published_at": "2026-12-16",
-      "category": "AI 电商",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "original_url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "attribution": {
-        "source": "Google DeepMind",
-        "canonical": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
-      }
     }
   ],
   "hot_topics": [
-    "The year AI got better, and the backlash got worse",
-    "Of course AI can’t make GTA VI",
-    "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-    "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-    "2 Core Updates, A Rank Check Wall & GA4’s AI Report – SEO Pulse via @sejournal, @MattGSouthern"
+    "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+    "Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots via @sejournal, @MattGSouthern",
+    "‘Dune’ director says ‘there’s no AI in the film’",
+    "Timothée Chalamet closes SNL with a plea for AI guardrails",
+    "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld"
   ]
 }
