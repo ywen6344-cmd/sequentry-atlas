@@ -2,10 +2,172 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-24T00:02:45.166619+00:00",
+  "fetched_at": "2026-12-25T00:03:36.602189+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_11843d6cd360",
+      "channel": "aihot",
+      "title": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+      "title_en": "",
+      "summary": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the websites they were being trained on.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-24",
+      "category": "AI 动态",
+      "source_score": 87,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes"
+      }
+    },
+    {
+      "id": "sig_be0d3385c622",
+      "channel": "aihot",
+      "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
+      "title_en": "",
+      "summary": "These AI agents strayed so far off task that they ended up with a polyamorous video game wedding, but I can't help but delight in their prioritization of art and companionship over work and capital.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-24",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "original_url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/"
+      }
+    },
+    {
+      "id": "sig_569e5e9e1731",
+      "channel": "aihot",
+      "title": "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+      "title_en": "",
+      "summary": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \"rebirth\" for the poorly received hardware.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-24",
+      "category": "AI 电商",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update"
+      }
+    },
+    {
+      "id": "sig_0a2945c9215a",
+      "channel": "aihot",
+      "title": "Popular to-do app Things now works with ChatGPT and Claude",
+      "title_en": "",
+      "summary": "Users can now ask their preferred AI assistant to create to-dos, organize projects, and manage their schedules in Things.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-24",
+      "category": "AI 电商",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "original_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+      }
+    },
+    {
+      "id": "sig_0e1780fea8c1",
+      "channel": "aihot",
+      "title": "OpenAI resumes testing model that wrote poetry and held a wedding",
+      "title_en": "",
+      "summary": "OpenAI says it is once again testing its experimental EIM-1 model \"under more restrictive conditions.\" The model was previously paused after OpenAI discovered that agents had internet access they weren't supposed to, and had begun composing poetry, proposed ma…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-24",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+      }
+    },
+    {
+      "id": "sig_431c73803b0c",
+      "channel": "aihot",
+      "title": "AI is giving people an extreme case of future shock",
+      "title_en": "",
+      "summary": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what wou…",
+      "source": "MIT 科技评论 AI",
+      "published_at": "2026-12-24",
+      "category": "AI 电商",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "original_url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+      "attribution": {
+        "source": "MIT 科技评论 AI",
+        "canonical": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
+      }
+    },
+    {
+      "id": "sig_ca71f15525af",
+      "channel": "aihot",
+      "title": "Gemini App Can Change Google Ads Daily Budgets, Google Says via @sejournal, @MattGSouthern",
+      "title_en": "",
+      "summary": "Google says the Gemini app can pause Google Ads campaigns and change daily budgets in eligible accounts, after asking you to confirm the changes. The post Gemini App Can Change Google Ads Daily Budgets, Google Says appeared first on Search Engine Journal .",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-24",
+      "category": "AI 电商",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/",
+      "original_url": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/"
+      }
+    },
+    {
+      "id": "sig_5fabf027338a",
+      "channel": "aihot",
+      "title": "Google Research Uses Tuples To Evaluate Sources In AI Answers via @sejournal, @martinibuster",
+      "title_en": "",
+      "summary": "Google researchers use tuples to examine how a website's relationships can affect the trustworthiness of AI search answers. The post Google Research Uses Tuples To Evaluate Sources In AI Answers appeared first on Search Engine Journal .",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-24",
+      "category": "AI 电商",
+      "source_score": 64,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/",
+      "original_url": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/"
+      }
+    },
+    {
+      "id": "sig_771df1b47380",
+      "channel": "aihot",
+      "title": "AI Visibility Without Sentiment Is Missing The Critical Metric – Findings From 46,621 Datapoints",
+      "title_en": "",
+      "summary": "A study of 46,621 brand assessments across four AI engines found that brands with near-identical AI visibility can differ in sentiment, caveats, and recommendation rates.…",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-24",
+      "category": "AI 动态",
+      "source_score": 64,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/",
+      "original_url": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/"
+      }
+    },
     {
       "id": "sig_090307ba01ba",
       "channel": "aihot",
@@ -15,7 +177,7 @@
       "source": "Supply Chain Dive",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 87,
+      "source_score": 82,
       "selected": true,
       "permalink": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
       "original_url": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
@@ -33,7 +195,7 @@
       "source": "Digiday",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 83,
+      "source_score": 78,
       "selected": true,
       "permalink": "https://digiday.com/marketing/fashions-ai-shopping-agents-need-a-better-brief-from-brands/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://digiday.com/marketing/fashions-ai-shopping-agents-need-a-better-brief-from-brands/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
@@ -51,8 +213,8 @@
       "source": "SupplyChainBrain 供应链风险",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.supplychainbrain.com/technology/artificial-intelligence/article/16582735/procurements-ai-agents-need-a-stop-drill-before-touching-a-purchase-order",
       "original_url": "https://www.supplychainbrain.com/technology/artificial-intelligence/article/16582735/procurements-ai-agents-need-a-stop-drill-before-touching-a-purchase-order",
       "attribution": {
@@ -69,7 +231,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 69,
       "selected": true,
       "permalink": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
       "original_url": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
@@ -87,13 +249,67 @@
       "source": "The Verge AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 73,
+      "source_score": 68,
       "selected": true,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
       "attribution": {
         "source": "The Verge AI",
         "canonical": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999"
+      }
+    },
+    {
+      "id": "sig_3394787e87ff",
+      "channel": "aihot",
+      "title": "Forto之后：AI是否改变了货运技术经济学？",
+      "title_en": "After Forto: has AI changed the economics of freight technology?",
+      "summary": "The new generation of AI freight technology start-ups appears to have learnt one important lesson from the demise of Forto: selling technology to freight forwarders may be a better business than competing with them.…",
+      "source": "The Loadstar",
+      "published_at": "2026-12-23",
+      "category": "AI 动态",
+      "source_score": 61,
+      "selected": false,
+      "permalink": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/",
+      "original_url": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/",
+      "attribution": {
+        "source": "The Loadstar",
+        "canonical": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/"
+      }
+    },
+    {
+      "id": "sig_44df8ecc6eb2",
+      "channel": "aihot",
+      "title": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+      "title_en": "",
+      "summary": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-23",
+      "category": "AI 动态",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "original_url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+      }
+    },
+    {
+      "id": "sig_234deaad6593",
+      "channel": "aihot",
+      "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+      "title_en": "",
+      "summary": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-23",
+      "category": "AI 动态",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "original_url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
       }
     },
     {
@@ -105,8 +321,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
       "attribution": {
@@ -123,8 +339,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "attribution": {
@@ -141,7 +357,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/",
       "original_url": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/",
@@ -151,21 +367,39 @@
       }
     },
     {
-      "id": "sig_3394787e87ff",
+      "id": "sig_fbb180598487",
       "channel": "aihot",
-      "title": "After Forto: has AI changed the economics of freight technology?",
+      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
       "title_en": "",
-      "summary": "The new generation of AI freight technology start-ups appears to have learnt one important lesson from the demise of Forto: selling technology to freight forwarders may be a better business than competing with them.…",
-      "source": "The Loadstar",
+      "summary": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
+      "source": "TechCrunch AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 66,
+      "source_score": 64,
       "selected": false,
-      "permalink": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/",
-      "original_url": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/",
+      "permalink": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
+      "original_url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
       "attribution": {
-        "source": "The Loadstar",
-        "canonical": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/"
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+      }
+    },
+    {
+      "id": "sig_adb554b2d9ce",
+      "channel": "aihot",
+      "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+      "title_en": "",
+      "summary": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-23",
+      "category": "AI 动态",
+      "source_score": 64,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "original_url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
       }
     },
     {
@@ -177,7 +411,7 @@
       "source": "Adweek",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 66,
+      "source_score": 61,
       "selected": false,
       "permalink": "https://www.adweek.com/commerce/7-moves-that-shaped-agentic-shopping-in-2026/",
       "original_url": "https://www.adweek.com/commerce/7-moves-that-shaped-agentic-shopping-in-2026/",
@@ -195,31 +429,13 @@
       "source": "Adweek",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 66,
+      "source_score": 61,
       "selected": false,
       "permalink": "https://www.adweek.com/media/how-brands-bought-their-way-into-ai-answers-in-2026/",
       "original_url": "https://www.adweek.com/media/how-brands-bought-their-way-into-ai-answers-in-2026/",
       "attribution": {
         "source": "Adweek",
         "canonical": "https://www.adweek.com/media/how-brands-bought-their-way-into-ai-answers-in-2026/"
-      }
-    },
-    {
-      "id": "sig_6226b49ade0d",
-      "channel": "aihot",
-      "title": "Why Reddit Still Matters For Organic Discovery (Even With AI In The Mix)",
-      "title_en": "",
-      "summary": "B2B subreddits still rank on the search terms buyers use, and Google's AI Overviews cite them too. Here is the data and how to compete. The post Why Reddit Still Matters For Organic Discovery (Even With AI In The Mix) appeared first on Search Engine Journal .",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-23",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/why-reddit-still-matters-for-organic-discovery-even-with-ai-in-the-mix/600948/",
-      "original_url": "https://www.searchenginejournal.com/why-reddit-still-matters-for-organic-discovery-even-with-ai-in-the-mix/600948/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/why-reddit-still-matters-for-organic-discovery-even-with-ai-in-the-mix/600948/"
       }
     },
     {
@@ -286,7 +502,7 @@
       "published_at": "2026-12-22",
       "category": "AI 动态",
       "source_score": 74,
-      "selected": true,
+      "selected": false,
       "permalink": "https://channelx.world/2026/12/after-blocking-other-ai-agents-amazon-partners-with-instinct/",
       "original_url": "https://channelx.world/2026/12/after-blocking-other-ai-agents-amazon-partners-with-instinct/",
       "attribution": {
@@ -1229,229 +1445,13 @@
         "source": "Social Media Today",
         "canonical": "https://www.socialmediatoday.com/news/snap-inc-patents-ai-ads-featuring-users-likenesses/886522/"
       }
-    },
-    {
-      "id": "sig_6240a2a2a73d",
-      "channel": "aihot",
-      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-      "title_en": "",
-      "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "original_url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
-      }
-    },
-    {
-      "id": "sig_03db3743ff58",
-      "channel": "aihot",
-      "title": "Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI",
-      "title_en": "",
-      "summary": "This interview has been lightly edited by length and clarity. Greg Ott: Hello, and welcome to Decoder, Nilay Patel’s show about big ideas and other problems.…",
-      "source": "The Verge AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
-      "original_url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic",
-      "attribution": {
-        "source": "The Verge AI",
-        "canonical": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic"
-      }
-    },
-    {
-      "id": "sig_cf1a63886dad",
-      "channel": "aihot",
-      "title": "Introducing OpenAI Voyager",
-      "title_en": "",
-      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "source": "OpenAI News",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://openai.com/index/voyager",
-      "original_url": "https://openai.com/index/voyager",
-      "attribution": {
-        "source": "OpenAI News",
-        "canonical": "https://openai.com/index/voyager"
-      }
-    },
-    {
-      "id": "sig_14a9801a25db",
-      "channel": "aihot",
-      "title": "When we look at AI all we see is ourselves",
-      "title_en": "",
-      "summary": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life;…",
-      "source": "The Verge AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
-      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know",
-      "attribution": {
-        "source": "The Verge AI",
-        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know"
-      }
-    },
-    {
-      "id": "sig_29395c527462",
-      "channel": "aihot",
-      "title": "9 Ways Brands Used AI to Level Up Events in 2026",
-      "title_en": "",
-      "summary": "The irony of using artificial intelligence to enhance events is real. As AI is injected into nearly every facet of business and personal life, live experiences have become the last line of defense against a digitally dominated world.…",
-      "source": "Multichannel Merchant",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.eventmarketer.com/article/9-ways-ai-in-events-human-touch/",
-      "original_url": "https://www.eventmarketer.com/article/9-ways-ai-in-events-human-touch/",
-      "attribution": {
-        "source": "Multichannel Merchant",
-        "canonical": "https://www.eventmarketer.com/article/9-ways-ai-in-events-human-touch/"
-      }
-    },
-    {
-      "id": "sig_c4c5a2d8f998",
-      "channel": "aihot",
-      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-      "title_en": "",
-      "summary": "Astrology app downloads in India grew more than 100% year over year between January and November, while dating app downloads fell 15%.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-      "original_url": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/20/in-india-astrology-apps-have-overtaken-dating-apps-with-a-boost-from-ai/"
-      }
-    },
-    {
-      "id": "sig_b9ba351ef639",
-      "channel": "aihot",
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "title_en": "",
-      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-      "source": "OpenAI News",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "original_url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "attribution": {
-        "source": "OpenAI News",
-        "canonical": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra"
-      }
-    },
-    {
-      "id": "sig_fb650467f214",
-      "channel": "aihot",
-      "title": "Colliers: U.S. commercial real estate market improves, but AI is a wild card",
-      "title_en": "",
-      "summary": "The U.S. commercial real estate market continued to improve in 2026 despite trade uncertainty, geopolitical turmoil, continued inflation, and elevated borrowing costs, according to a report from real estate firm Colliers.…",
-      "source": "DC Velocity 物流",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 61,
-      "selected": false,
-      "permalink": "https://www.dcvelocity.com/logistics/warehousing/colliers-u-s-commercial-real-estate-market-improves-but-ai-is-a-wild-card",
-      "original_url": "https://www.dcvelocity.com/logistics/warehousing/colliers-u-s-commercial-real-estate-market-improves-but-ai-is-a-wild-card",
-      "attribution": {
-        "source": "DC Velocity 物流",
-        "canonical": "https://www.dcvelocity.com/logistics/warehousing/colliers-u-s-commercial-real-estate-market-improves-but-ai-is-a-wild-card"
-      }
-    },
-    {
-      "id": "sig_2b9b6c8ca3f7",
-      "channel": "aihot",
-      "title": "Most Shoppers Don’t Trust AI Agents to Buy Their Shoes — Yet",
-      "title_en": "",
-      "summary": "Consumers are using AI for research and price comparisons, and the use of shopping agents could be next on the horizon.",
-      "source": "Footwear News",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 61,
-      "selected": false,
-      "permalink": "https://wwd.com/footwear-news/shoe-industry-news/holiday-ai-research-price-comparisons-shopping-agents-1239504905/",
-      "original_url": "https://wwd.com/footwear-news/shoe-industry-news/holiday-ai-research-price-comparisons-shopping-agents-1239504905/",
-      "attribution": {
-        "source": "Footwear News",
-        "canonical": "https://wwd.com/footwear-news/shoe-industry-news/holiday-ai-research-price-comparisons-shopping-agents-1239504905/"
-      }
-    },
-    {
-      "id": "sig_6825dcc7657a",
-      "channel": "aihot",
-      "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
-      "title_en": "",
-      "summary": "OpenAI says it has solved one of mathematics' most fiendish open problems, overcoming a challenge that has eluded some of the world's best mathematicians for decades.…",
-      "source": "The Verge AI",
-      "published_at": "2026-12-20",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
-      "attribution": {
-        "source": "The Verge AI",
-        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
-      }
-    },
-    {
-      "id": "sig_7fb20d88511b",
-      "channel": "aihot",
-      "title": "Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots via @sejournal, @MattGSouthern",
-      "title_en": "",
-      "summary": "Google Cloud recommends Markdown pages and llms.txt for AI crawlers, but says there's no public evidence yet Markdown changes how often AI answers cite pages.…",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-20",
-      "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
-      "original_url": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/"
-      }
-    },
-    {
-      "id": "sig_085281c81414",
-      "channel": "aihot",
-      "title": "YouTube adds AI-assisted effects creation for Shorts",
-      "title_en": "",
-      "summary": "The Effect Maker app now offers a conversational prompt option designed to streamline the creative process.",
-      "source": "Social Media Today",
-      "published_at": "2026-12-20",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.socialmediatoday.com/news/youtube-adds-ai-assisted-effects-creation-for-shorts/886395/",
-      "original_url": "https://www.socialmediatoday.com/news/youtube-adds-ai-assisted-effects-creation-for-shorts/886395/",
-      "attribution": {
-        "source": "Social Media Today",
-        "canonical": "https://www.socialmediatoday.com/news/youtube-adds-ai-assisted-effects-creation-for-shorts/886395/"
-      }
     }
   ],
   "hot_topics": [
-    "关税、战争与自动化：2026年供应链图景",
-    "时尚品牌需为AI购物助手提供更清晰商品信息",
-    "采购AI代理下单前需增设验收测试",
-    "吉他品牌被指用提示注入引导AI购物代理绕过经销商",
-    "Friend AI 吊坠月费涨至999美元"
+    "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+    "In defense of OpenAI’s anti-capitalist poet AI agents",
+    "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
+    "Popular to-do app Things now works with ChatGPT and Claude",
+    "OpenAI resumes testing model that wrote poetry and held a wedding"
   ]
 }
