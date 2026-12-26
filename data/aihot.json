@@ -2,10 +2,28 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-25T00:03:36.602189+00:00",
+  "fetched_at": "2026-12-26T00:03:32.477976+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_eb59c0277c9f",
+      "channel": "aihot",
+      "title": "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page via @sejournal, @MattGSouthern",
+      "title_en": "",
+      "summary": "OpenAI's help page names relevance, recency and intent as factors in ChatGPT search results and explains how Memory can change the searches ChatGPT runs.…",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-25",
+      "category": "AI 电商",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
+      "original_url": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/"
+      }
+    },
     {
       "id": "sig_11843d6cd360",
       "channel": "aihot",
@@ -15,7 +33,7 @@
       "source": "The Verge AI",
       "published_at": "2026-12-24",
       "category": "AI 动态",
-      "source_score": 87,
+      "source_score": 82,
       "selected": true,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
@@ -33,8 +51,8 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-24",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
       "original_url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
       "attribution": {
@@ -51,8 +69,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-24",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
       "attribution": {
@@ -69,8 +87,8 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-24",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
       "original_url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
       "attribution": {
@@ -87,8 +105,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-24",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
       "attribution": {
@@ -105,7 +123,7 @@
       "source": "MIT 科技评论 AI",
       "published_at": "2026-12-24",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
       "original_url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
@@ -123,49 +141,13 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-24",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/",
       "original_url": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/",
       "attribution": {
         "source": "Search Engine Journal",
         "canonical": "https://www.searchenginejournal.com/gemini-app-can-change-google-ads-daily-budgets-google-says/602887/"
-      }
-    },
-    {
-      "id": "sig_5fabf027338a",
-      "channel": "aihot",
-      "title": "Google Research Uses Tuples To Evaluate Sources In AI Answers via @sejournal, @martinibuster",
-      "title_en": "",
-      "summary": "Google researchers use tuples to examine how a website's relationships can affect the trustworthiness of AI search answers. The post Google Research Uses Tuples To Evaluate Sources In AI Answers appeared first on Search Engine Journal .",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-24",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/",
-      "original_url": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/google-research-uses-tuples-to-evaluate-sources-in-ai-answers/602992/"
-      }
-    },
-    {
-      "id": "sig_771df1b47380",
-      "channel": "aihot",
-      "title": "AI Visibility Without Sentiment Is Missing The Critical Metric – Findings From 46,621 Datapoints",
-      "title_en": "",
-      "summary": "A study of 46,621 brand assessments across four AI engines found that brands with near-identical AI visibility can differ in sentiment, caveats, and recommendation rates.…",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-24",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/",
-      "original_url": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/ai-visibility-without-sentiment-is-missing-the-critical-metric/600083/"
       }
     },
     {
@@ -232,7 +214,7 @@
       "published_at": "2026-12-23",
       "category": "AI 动态",
       "source_score": 69,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
       "original_url": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
       "attribution": {
@@ -250,7 +232,7 @@
       "published_at": "2026-12-23",
       "category": "AI 动态",
       "source_score": 68,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
       "attribution": {
@@ -1445,13 +1427,31 @@
         "source": "Social Media Today",
         "canonical": "https://www.socialmediatoday.com/news/snap-inc-patents-ai-ads-featuring-users-likenesses/886522/"
       }
+    },
+    {
+      "id": "sig_6240a2a2a73d",
+      "channel": "aihot",
+      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
+      "title_en": "",
+      "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 电商",
+      "source_score": 64,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "original_url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
+      }
     }
   ],
   "hot_topics": [
+    "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page via @sejournal, @MattGSouthern",
     "Meta employees knew AI answers might ‘drive traffic away from publishers’",
     "In defense of OpenAI’s anti-capitalist poet AI agents",
     "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-    "Popular to-do app Things now works with ChatGPT and Claude",
-    "OpenAI resumes testing model that wrote poetry and held a wedding"
+    "Popular to-do app Things now works with ChatGPT and Claude"
   ]
 }
