@@ -2,7 +2,7 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-26T00:03:32.477976+00:00",
+  "fetched_at": "2026-12-27T00:02:58.342079+00:00",
   "stale": false,
   "count": 80,
   "items": [
@@ -15,7 +15,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-25",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
       "original_url": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
