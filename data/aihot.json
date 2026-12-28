@@ -2,10 +2,64 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-27T00:02:58.342079+00:00",
+  "fetched_at": "2026-12-28T00:03:38.549444+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_60e25dbe7a68",
+      "channel": "aihot",
+      "title": "跨境电商周报：亚马逊接入个人AI助手Instinct；阿里B2B两大计划扶持工厂出海",
+      "title_en": "",
+      "summary": "",
+      "source": "亿邦动力",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 66,
+      "selected": false,
+      "permalink": "https://www.ebrun.com/20261227/732459.shtml",
+      "original_url": "https://www.ebrun.com/20261227/732459.shtml",
+      "attribution": {
+        "source": "亿邦动力",
+        "canonical": "https://www.ebrun.com/20261227/732459.shtml"
+      }
+    },
+    {
+      "id": "sig_200254022724",
+      "channel": "aihot",
+      "title": "Lamprianos推出全离线船载AI，助船舶合规",
+      "title_en": "Lamprianos Tech launches 100% offline onboard AI to help ships with SIRE 2.0, PSC and SMS compliance",
+      "summary": "希腊初创发布离线船载AI，可即时查询SMS与检查指南，数据不出船。",
+      "source": "Hellenic Shipping News",
+      "published_at": "2026-12-27",
+      "category": "AI 动态",
+      "source_score": 66,
+      "selected": true,
+      "permalink": "https://www.hellenicshippingnews.com/lamprianos-tech-launches-100-offline-onboard-ai-to-help-ships-with-sire-2-0-psc-and-sms-compliance/",
+      "original_url": "https://www.hellenicshippingnews.com/lamprianos-tech-launches-100-offline-onboard-ai-to-help-ships-with-sire-2-0-psc-and-sms-compliance/",
+      "attribution": {
+        "source": "Hellenic Shipping News",
+        "canonical": "https://www.hellenicshippingnews.com/lamprianos-tech-launches-100-offline-onboard-ai-to-help-ships-with-sire-2-0-psc-and-sms-compliance/"
+      }
+    },
+    {
+      "id": "sig_9d8524447ba1",
+      "channel": "aihot",
+      "title": "Dedicated cryptanalysis safeguards for Gemini",
+      "title_en": "",
+      "summary": "",
+      "source": "Google DeepMind",
+      "published_at": "2026-12-27",
+      "category": "AI 电商",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "original_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "attribution": {
+        "source": "Google DeepMind",
+        "canonical": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      }
+    },
     {
       "id": "sig_eb59c0277c9f",
       "channel": "aihot",
@@ -1069,60 +1123,6 @@
       }
     },
     {
-      "id": "sig_822be17aaf22",
-      "channel": "aihot",
-      "title": "Updating Claude’s constitution",
-      "title_en": "",
-      "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
-      "source": "Anthropic News",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
-      "permalink": "https://www.anthropic.com/news/updating-claudes-constitution",
-      "original_url": "https://www.anthropic.com/news/updating-claudes-constitution",
-      "attribution": {
-        "source": "Anthropic News",
-        "canonical": "https://www.anthropic.com/news/updating-claudes-constitution"
-      }
-    },
-    {
-      "id": "sig_8ad9feb3d956",
-      "channel": "aihot",
-      "title": "Piloting a speed limit on AI self-improvement",
-      "title_en": "",
-      "summary": "What we learned from holding a new frontier model back from capabilities research for 14 days.",
-      "source": "Anthropic News",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
-      "permalink": "https://www.anthropic.com/news/piloting-a-speed-limit",
-      "original_url": "https://www.anthropic.com/news/piloting-a-speed-limit",
-      "attribution": {
-        "source": "Anthropic News",
-        "canonical": "https://www.anthropic.com/news/piloting-a-speed-limit"
-      }
-    },
-    {
-      "id": "sig_5ec5bf316a0e",
-      "channel": "aihot",
-      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-      "title_en": "",
-      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.",
-      "source": "Anthropic News",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
-      "permalink": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "original_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "attribution": {
-        "source": "Anthropic News",
-        "canonical": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
-      }
-    },
-    {
       "id": "sig_f337ea625911",
       "channel": "aihot",
       "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
@@ -1303,21 +1303,57 @@
       }
     },
     {
-      "id": "sig_ae8570e3654c",
+      "id": "sig_822be17aaf22",
       "channel": "aihot",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "title": "Updating Claude’s constitution",
       "title_en": "",
-      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "source": "OpenAI News",
+      "summary": "We’ve updated Claude’s constitution, which describes the character and behavior we’re aiming for in training Claude.",
+      "source": "Anthropic News",
+      "published_at": "2026-12-21",
+      "category": "AI 电商",
+      "source_score": 72,
+      "selected": false,
+      "permalink": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "original_url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "attribution": {
+        "source": "Anthropic News",
+        "canonical": "https://www.anthropic.com/news/updating-claudes-constitution"
+      }
+    },
+    {
+      "id": "sig_8ad9feb3d956",
+      "channel": "aihot",
+      "title": "Piloting a speed limit on AI self-improvement",
+      "title_en": "",
+      "summary": "What we learned from holding a new frontier model back from capabilities research for 14 days.",
+      "source": "Anthropic News",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 72,
       "selected": false,
-      "permalink": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "original_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "permalink": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "original_url": "https://www.anthropic.com/news/piloting-a-speed-limit",
       "attribution": {
-        "source": "OpenAI News",
-        "canonical": "https://openai.com/index/introducing-gpt-6-2-cyber"
+        "source": "Anthropic News",
+        "canonical": "https://www.anthropic.com/news/piloting-a-speed-limit"
+      }
+    },
+    {
+      "id": "sig_5ec5bf316a0e",
+      "channel": "aihot",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "title_en": "",
+      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes.",
+      "source": "Anthropic News",
+      "published_at": "2026-12-21",
+      "category": "AI 电商",
+      "source_score": 72,
+      "selected": false,
+      "permalink": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "original_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "attribution": {
+        "source": "Anthropic News",
+        "canonical": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
       }
     },
     {
@@ -1375,6 +1411,24 @@
       }
     },
     {
+      "id": "sig_ae8570e3654c",
+      "channel": "aihot",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "title_en": "",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "source": "OpenAI News",
+      "published_at": "2026-12-21",
+      "category": "AI 动态",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "original_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "attribution": {
+        "source": "OpenAI News",
+        "canonical": "https://openai.com/index/introducing-gpt-6-2-cyber"
+      }
+    },
+    {
       "id": "sig_39647fce1bb3",
       "channel": "aihot",
       "title": "Manhattan Assocs: Fragmented supply chains are capping what AI can deliver",
@@ -1391,67 +1445,13 @@
         "source": "DC Velocity 物流",
         "canonical": "https://www.dcvelocity.com/technology/artificial-intelligence/manhattan-assocs-fragmented-supply-chains-are-capping-what-ai-can-deliver"
       }
-    },
-    {
-      "id": "sig_4962583b9130",
-      "channel": "aihot",
-      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
-      "title_en": "",
-      "summary": "In an essay on his personal blog on Sunday, Satya Nadella admonished the AI labs, not just for creating this situation, but for cashing in on the crises of their own making.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
-      "original_url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
-      }
-    },
-    {
-      "id": "sig_76a0a827694f",
-      "channel": "aihot",
-      "title": "Snap Inc. patents AI ads featuring users’ likenesses",
-      "title_en": "",
-      "summary": "Patentlyze reported that the Snapchat parent company recently registered to patent a way to display users’ own images in the promotions they are served.",
-      "source": "Social Media Today",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.socialmediatoday.com/news/snap-inc-patents-ai-ads-featuring-users-likenesses/886522/",
-      "original_url": "https://www.socialmediatoday.com/news/snap-inc-patents-ai-ads-featuring-users-likenesses/886522/",
-      "attribution": {
-        "source": "Social Media Today",
-        "canonical": "https://www.socialmediatoday.com/news/snap-inc-patents-ai-ads-featuring-users-likenesses/886522/"
-      }
-    },
-    {
-      "id": "sig_6240a2a2a73d",
-      "channel": "aihot",
-      "title": "Google blames ‘editorial lapse’ for deleted blog post on AI search and traffic declines",
-      "title_en": "",
-      "summary": "The company says the since-deleted Google Cloud post was framed too broadly and didn't reflect its Search team's official guidance.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "original_url": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/"
-      }
     }
   ],
   "hot_topics": [
+    "跨境电商周报：亚马逊接入个人AI助手Instinct；阿里B2B两大计划扶持工厂出海",
+    "Lamprianos推出全离线船载AI，助船舶合规",
+    "Dedicated cryptanalysis safeguards for Gemini",
     "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page via @sejournal, @MattGSouthern",
-    "Meta employees knew AI answers might ‘drive traffic away from publishers’",
-    "In defense of OpenAI’s anti-capitalist poet AI agents",
-    "Rabbit R1 gets a ‘rebirth’ with OS3 software overhaul",
-    "Popular to-do app Things now works with ChatGPT and Claude"
+    "Meta employees knew AI answers might ‘drive traffic away from publishers’"
   ]
 }
