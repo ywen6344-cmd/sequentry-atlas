@@ -2,10 +2,64 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-28T00:03:38.549444+00:00",
+  "fetched_at": "2026-12-29T00:03:43.280563+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_38cde09ae37a",
+      "channel": "aihot",
+      "title": "特朗普不签中国AI芯片法案，将任其自动生效",
+      "title_en": "Trump Will Not Sign China AI Chip Bill but Will Let It Become Law",
+      "summary": "国会已通过的中国AI芯片法案，总统既不签也不否决，期满将自动成为法律。",
+      "source": "SupplyChainBrain 合规",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 82,
+      "selected": true,
+      "permalink": "https://www.supplychainbrain.com/general-scm/regulation-compliance/article/16614349/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law",
+      "original_url": "https://www.supplychainbrain.com/general-scm/regulation-compliance/article/16614349/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law",
+      "attribution": {
+        "source": "SupplyChainBrain 合规",
+        "canonical": "https://www.supplychainbrain.com/general-scm/regulation-compliance/article/16614349/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law"
+      }
+    },
+    {
+      "id": "sig_8652191cd645",
+      "channel": "aihot",
+      "title": "2026年末生成式AI搜索趋势：优化逻辑与传统搜索趋同",
+      "title_en": "GenAI Search Trends at Year-End 2026",
+      "summary": "生成式AI平台同样依赖点击，其优化方式与传统搜索引擎基本一致。",
+      "source": "Practical Ecommerce",
+      "published_at": "2026-12-28",
+      "category": "AI 电商",
+      "source_score": 66,
+      "selected": true,
+      "permalink": "https://www.practicalecommerce.com/genai-search-trends-at-year-end-2026",
+      "original_url": "https://www.practicalecommerce.com/genai-search-trends-at-year-end-2026",
+      "attribution": {
+        "source": "Practical Ecommerce",
+        "canonical": "https://www.practicalecommerce.com/genai-search-trends-at-year-end-2026"
+      }
+    },
+    {
+      "id": "sig_7a79612cb915",
+      "channel": "aihot",
+      "title": "AI代理接管广告投放与购物：亚马逊开放广告栈、屏蔽Meta Muse",
+      "title_en": "How AI Agents Took Over Ad Buying and Shopping",
+      "summary": "亚马逊向AI代理开放广告栈，同时将Meta的Muse代理挡在自家商店之外。",
+      "source": "Adweek",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 66,
+      "selected": true,
+      "permalink": "https://www.adweek.com/media/how-ai-agents-took-over-ad-buying-and-shopping/",
+      "original_url": "https://www.adweek.com/media/how-ai-agents-took-over-ad-buying-and-shopping/",
+      "attribution": {
+        "source": "Adweek",
+        "canonical": "https://www.adweek.com/media/how-ai-agents-took-over-ad-buying-and-shopping/"
+      }
+    },
     {
       "id": "sig_60e25dbe7a68",
       "channel": "aihot",
@@ -25,6 +79,132 @@
       }
     },
     {
+      "id": "sig_aaeca4ac977f",
+      "channel": "aihot",
+      "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+      "title_en": "",
+      "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 87,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+      }
+    },
+    {
+      "id": "sig_c6907d53ab03",
+      "channel": "aihot",
+      "title": "Leveraging AI agents to advance supply chain resilience",
+      "title_en": "",
+      "summary": "In recent years, supply chain vulnerabilities have been exposed by COVID-19, trade wars, the Russo-Ukrainian war, and a seemingly never-ending stream of other disruptions.…",
+      "source": "Supply Chain Quarterly",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.thescxchange.com/finance-strategy/plan/leveraging-ai-agents-to-advance-supply-chain-resilience",
+      "original_url": "https://www.thescxchange.com/finance-strategy/plan/leveraging-ai-agents-to-advance-supply-chain-resilience",
+      "attribution": {
+        "source": "Supply Chain Quarterly",
+        "canonical": "https://www.thescxchange.com/finance-strategy/plan/leveraging-ai-agents-to-advance-supply-chain-resilience"
+      }
+    },
+    {
+      "id": "sig_cf455c58fc24",
+      "channel": "aihot",
+      "title": "The year AI broke our faith in the written world",
+      "title_en": "",
+      "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI;…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "original_url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026"
+      }
+    },
+    {
+      "id": "sig_8fe2350b3449",
+      "channel": "aihot",
+      "title": "The AI race to where?",
+      "title_en": "",
+      "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win"
+      }
+    },
+    {
+      "id": "sig_b95bb1054172",
+      "channel": "aihot",
+      "title": "The Modern Retail Dictionary, 2026 edition: The real meaning behind the industry’s most overused buzzwords",
+      "title_en": "",
+      "summary": "In the eighth edition of our Modern Retail Dictionary, we look back at the most overused buzzwords that drove retail conversations in 2026, from episodic content to agentic commerce.",
+      "source": "Modern Retail",
+      "published_at": "2026-12-28",
+      "category": "AI 电商",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.modernretail.co/marketing/the-modern-retail-dictionary-2026-edition-the-real-meaning-behind-the-industrys-most-overused-buzzwords/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
+      "original_url": "https://www.modernretail.co/marketing/the-modern-retail-dictionary-2026-edition-the-real-meaning-behind-the-industrys-most-overused-buzzwords/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
+      "attribution": {
+        "source": "Modern Retail",
+        "canonical": "https://www.modernretail.co/marketing/the-modern-retail-dictionary-2026-edition-the-real-meaning-behind-the-industrys-most-overused-buzzwords/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss"
+      }
+    },
+    {
+      "id": "sig_4e67d45ab3ae",
+      "channel": "aihot",
+      "title": "I’m ready to hand my inbox over to AI",
+      "title_en": "",
+      "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents"
+      }
+    },
+    {
+      "id": "sig_feae7f14d740",
+      "channel": "aihot",
+      "title": "A timeline of the major deals between publishers and AI tech companies in 2026",
+      "title_en": "",
+      "summary": "Here’s a list of all the major deals signed between publishers and AI tech companies in 2026, as commercial relationships expanded.",
+      "source": "Digiday",
+      "published_at": "2026-12-28",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://digiday.com/media/a-timeline-of-the-major-deals-between-publishers-and-ai-tech-companies-in-2026/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "original_url": "https://digiday.com/media/a-timeline-of-the-major-deals-between-publishers-and-ai-tech-companies-in-2026/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "attribution": {
+        "source": "Digiday",
+        "canonical": "https://digiday.com/media/a-timeline-of-the-major-deals-between-publishers-and-ai-tech-companies-in-2026/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss"
+      }
+    },
+    {
       "id": "sig_200254022724",
       "channel": "aihot",
       "title": "Lamprianos推出全离线船载AI，助船舶合规",
@@ -33,8 +213,8 @@
       "source": "Hellenic Shipping News",
       "published_at": "2026-12-27",
       "category": "AI 动态",
-      "source_score": 66,
-      "selected": true,
+      "source_score": 61,
+      "selected": false,
       "permalink": "https://www.hellenicshippingnews.com/lamprianos-tech-launches-100-offline-onboard-ai-to-help-ships-with-sire-2-0-psc-and-sms-compliance/",
       "original_url": "https://www.hellenicshippingnews.com/lamprianos-tech-launches-100-offline-onboard-ai-to-help-ships-with-sire-2-0-psc-and-sms-compliance/",
       "attribution": {
@@ -51,7 +231,7 @@
       "source": "Google DeepMind",
       "published_at": "2026-12-27",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
       "original_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
@@ -907,24 +1087,6 @@
       }
     },
     {
-      "id": "sig_d5f91ae81b35",
-      "channel": "aihot",
-      "title": "Opening an OpenAI Office in Canada",
-      "title_en": "",
-      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-      "source": "OpenAI News",
-      "published_at": "2026-12-22",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "original_url": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "attribution": {
-        "source": "OpenAI News",
-        "canonical": "https://openai.com/index/opening-an-openai-office-in-canada"
-      }
-    },
-    {
       "id": "sig_682e9bdf9940",
       "channel": "aihot",
       "title": "New Ecommerce Tools: December 22, 2026",
@@ -951,8 +1113,8 @@
       "source": "Digital Commerce 360",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 78,
-      "selected": true,
+      "source_score": 71,
+      "selected": false,
       "permalink": "https://www.digitalcommerce360.com/2026/12/21/amazon-instinct-ai-agent/",
       "original_url": "https://www.digitalcommerce360.com/2026/12/21/amazon-instinct-ai-agent/",
       "attribution": {
@@ -969,8 +1131,8 @@
       "source": "TechCrunch 电商科技",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 78,
-      "selected": true,
+      "source_score": 71,
+      "selected": false,
       "permalink": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
       "original_url": "https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/",
       "attribution": {
@@ -987,8 +1149,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 78,
-      "selected": true,
+      "source_score": 71,
+      "selected": false,
       "permalink": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
       "original_url": "https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration",
       "attribution": {
@@ -1005,7 +1167,7 @@
       "source": "FreightWaves",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://www.freightwaves.com/news/logistics-ai-jobs-what-actually-changes-first",
       "original_url": "https://www.freightwaves.com/news/logistics-ai-jobs-what-actually-changes-first",
@@ -1023,7 +1185,7 @@
       "source": "FreightWaves",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://www.freightwaves.com/news/bulk-logistics-is-ripe-for-ai-but-execution-still-wins",
       "original_url": "https://www.freightwaves.com/news/bulk-logistics-is-ripe-for-ai-but-execution-still-wins",
@@ -1041,67 +1203,13 @@
       "source": "About Amazon 零售官方",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 62,
       "selected": false,
       "permalink": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss",
       "original_url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss",
       "attribution": {
         "source": "About Amazon 零售官方",
         "canonical": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping?utm_source=rss"
-      }
-    },
-    {
-      "id": "sig_dc07f4cf371c",
-      "channel": "aihot",
-      "title": "Chipotle上线AI备料预测工具并设AI高管岗",
-      "title_en": "Chipotle deploys AI forecast tool, creates AI exec role",
-      "summary": "Chipotle推Cook to Needs工具，按销售与团餐订单预测食材需求，并新设AI高管职位。",
-      "source": "Supply Chain Dive",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.supplychaindive.com/news/chipotle-deploys-ai-forecast-tool-creates-ai-exec-role/877358/",
-      "original_url": "https://www.supplychaindive.com/news/chipotle-deploys-ai-forecast-tool-creates-ai-exec-role/877358/",
-      "attribution": {
-        "source": "Supply Chain Dive",
-        "canonical": "https://www.supplychaindive.com/news/chipotle-deploys-ai-forecast-tool-creates-ai-exec-role/877358/"
-      }
-    },
-    {
-      "id": "sig_d3b322b8d421",
-      "channel": "aihot",
-      "title": "UNFI在伊利诺伊站点上线整箱自动化",
-      "title_en": "UNFI brings full-case automation online at Illinois site",
-      "summary": "The grocery distributor has also finished implementing a warehouse management system at 11 facilities, President and COO Giorgio “Matteo” Tarditi said.",
-      "source": "Supply Chain Dive",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.supplychaindive.com/news/unfi-brings-full-case-automation-online-at-illinois-site/886361/",
-      "original_url": "https://www.supplychaindive.com/news/unfi-brings-full-case-automation-online-at-illinois-site/886361/",
-      "attribution": {
-        "source": "Supply Chain Dive",
-        "canonical": "https://www.supplychaindive.com/news/unfi-brings-full-case-automation-online-at-illinois-site/886361/"
-      }
-    },
-    {
-      "id": "sig_04297de6569c",
-      "channel": "aihot",
-      "title": "供应链AI落地难：从试点到日常运营的鸿沟",
-      "title_en": "Watch: Moving AI From Experimentation to Everyday Operations",
-      "summary": "供应链组织采用AI后，从实验阶段转入日常运营普遍受阻，原因待解。",
-      "source": "SupplyChainBrain 供应链风险",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.supplychainbrain.com/technology/sc-planning-optimization/video/16581980/watch-moving-ai-from-experimentation-to-everyday-operations",
-      "original_url": "https://www.supplychainbrain.com/technology/sc-planning-optimization/video/16581980/watch-moving-ai-from-experimentation-to-everyday-operations",
-      "attribution": {
-        "source": "SupplyChainBrain 供应链风险",
-        "canonical": "https://www.supplychainbrain.com/technology/sc-planning-optimization/video/16581980/watch-moving-ai-from-experimentation-to-everyday-operations"
       }
     },
     {
@@ -1113,193 +1221,13 @@
       "source": "OpenAI News",
       "published_at": "2026-12-21",
       "category": "AI 动态",
-      "source_score": 82,
+      "source_score": 75,
       "selected": true,
       "permalink": "https://openai.com/index/gpt-ada-physics",
       "original_url": "https://openai.com/index/gpt-ada-physics",
       "attribution": {
         "source": "OpenAI News",
         "canonical": "https://openai.com/index/gpt-ada-physics"
-      }
-    },
-    {
-      "id": "sig_f337ea625911",
-      "channel": "aihot",
-      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-      "title_en": "",
-      "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-      "original_url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
-      }
-    },
-    {
-      "id": "sig_11d034a73678",
-      "channel": "aihot",
-      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-      "title_en": "",
-      "summary": "Pricing will remain the same for both models.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "original_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
-      }
-    },
-    {
-      "id": "sig_a6b3c903f7fb",
-      "channel": "aihot",
-      "title": "Anthropic debuts new models with controversial restrictions on AI research",
-      "title_en": "",
-      "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthrop…",
-      "source": "The Verge AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-      "attribution": {
-        "source": "The Verge AI",
-        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
-      }
-    },
-    {
-      "id": "sig_db038cdbb614",
-      "channel": "aihot",
-      "title": "Another AI employee leaves Google over frontier pacing concerns",
-      "title_en": "",
-      "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-      "original_url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/"
-      }
-    },
-    {
-      "id": "sig_647d25363bef",
-      "channel": "aihot",
-      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-      "title_en": "",
-      "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-      "original_url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
-      }
-    },
-    {
-      "id": "sig_005378e2abba",
-      "channel": "aihot",
-      "title": "Earendil releases Pi Roam, an open source agentic operating system",
-      "title_en": "",
-      "summary": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-      "original_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
-      }
-    },
-    {
-      "id": "sig_f422948b385f",
-      "channel": "aihot",
-      "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
-      "title_en": "",
-      "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-      "original_url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/"
-      }
-    },
-    {
-      "id": "sig_c1e4c6b3eb08",
-      "channel": "aihot",
-      "title": "ChatGPT releases plug-in designed to help marketers master tech stack",
-      "title_en": "",
-      "summary": "The product, which can be connected to a range of partner apps including Adobe and Dropbox, may pose a threat to AI offerings from agencies.",
-      "source": "Marketing Dive",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/",
-      "original_url": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/",
-      "attribution": {
-        "source": "Marketing Dive",
-        "canonical": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/"
-      }
-    },
-    {
-      "id": "sig_4f3a77b97698",
-      "channel": "aihot",
-      "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
-      "title_en": "",
-      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "original_url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
-      }
-    },
-    {
-      "id": "sig_52e723215d04",
-      "channel": "aihot",
-      "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-      "title_en": "",
-      "summary": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing sel…",
-      "source": "The Verge AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 74,
-      "selected": false,
-      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-      "attribution": {
-        "source": "The Verge AI",
-        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift"
       }
     },
     {
@@ -1357,101 +1285,173 @@
       }
     },
     {
-      "id": "sig_d2c46f6a6312",
+      "id": "sig_f337ea625911",
       "channel": "aihot",
-      "title": "Traffic Drop Or Market Dip? Google Analytics’ AI Adds Trends Data via @sejournal, @MattGSouthern",
+      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
       "title_en": "",
-      "summary": "Google Analytics' AI assistant now pulls in Google Trends data, letting you ask whether an organic traffic drop matches lower search interest in your category. The post Traffic Drop Or Market Dip?…",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/traffic-drop-or-market-dip-google-analytics-ai-adds-trends-data/602564/",
-      "original_url": "https://www.searchenginejournal.com/traffic-drop-or-market-dip-google-analytics-ai-adds-trends-data/602564/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/traffic-drop-or-market-dip-google-analytics-ai-adds-trends-data/602564/"
-      }
-    },
-    {
-      "id": "sig_bf1c1109fc70",
-      "channel": "aihot",
-      "title": "Google Says Some AI Overviews Can Reflect The Web’s Slant via @sejournal, @MattGSouthern",
-      "title_en": "",
-      "summary": "Google says AI Overviews can reflect the web's slant on some open-ended questions. The post Google Says Some AI Overviews Can Reflect The Web’s Slant appeared first on Search Engine Journal .",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/google-says-some-ai-overviews-can-reflect-the-webs-slant/602547/",
-      "original_url": "https://www.searchenginejournal.com/google-says-some-ai-overviews-can-reflect-the-webs-slant/602547/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/google-says-some-ai-overviews-can-reflect-the-webs-slant/602547/"
-      }
-    },
-    {
-      "id": "sig_c0e6ab1fecd2",
-      "channel": "aihot",
-      "title": "Why biologists sense an AI reckoning ahead",
-      "title_en": "",
-      "summary": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes…",
-      "source": "MIT 科技评论 AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 69,
-      "selected": false,
-      "permalink": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-      "original_url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/",
-      "attribution": {
-        "source": "MIT 科技评论 AI",
-        "canonical": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
-      }
-    },
-    {
-      "id": "sig_ae8570e3654c",
-      "channel": "aihot",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "title_en": "",
-      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "source": "OpenAI News",
+      "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
+      "source": "TechCrunch AI",
       "published_at": "2026-12-21",
       "category": "AI 动态",
       "source_score": 67,
       "selected": false,
-      "permalink": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "original_url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "permalink": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+      "original_url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
       "attribution": {
-        "source": "OpenAI News",
-        "canonical": "https://openai.com/index/introducing-gpt-6-2-cyber"
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
       }
     },
     {
-      "id": "sig_39647fce1bb3",
+      "id": "sig_11d034a73678",
       "channel": "aihot",
-      "title": "Manhattan Assocs: Fragmented supply chains are capping what AI can deliver",
+      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
       "title_en": "",
-      "summary": "Fragmented supply chains are quietly capping what AI can deliver, due to siloed data and divided decision-making, according to a report from software vendor Manhattan Associates.…",
-      "source": "DC Velocity 物流",
+      "summary": "Pricing will remain the same for both models.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 动态",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "original_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+      }
+    },
+    {
+      "id": "sig_a6b3c903f7fb",
+      "channel": "aihot",
+      "title": "Anthropic debuts new models with controversial restrictions on AI research",
+      "title_en": "",
+      "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthrop…",
+      "source": "The Verge AI",
       "published_at": "2026-12-21",
       "category": "AI 电商",
-      "source_score": 65,
+      "source_score": 67,
       "selected": false,
-      "permalink": "https://www.dcvelocity.com/technology/artificial-intelligence/manhattan-assocs-fragmented-supply-chains-are-capping-what-ai-can-deliver",
-      "original_url": "https://www.dcvelocity.com/technology/artificial-intelligence/manhattan-assocs-fragmented-supply-chains-are-capping-what-ai-can-deliver",
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
       "attribution": {
-        "source": "DC Velocity 物流",
-        "canonical": "https://www.dcvelocity.com/technology/artificial-intelligence/manhattan-assocs-fragmented-supply-chains-are-capping-what-ai-can-deliver"
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+      }
+    },
+    {
+      "id": "sig_db038cdbb614",
+      "channel": "aihot",
+      "title": "Another AI employee leaves Google over frontier pacing concerns",
+      "title_en": "",
+      "summary": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 动态",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "original_url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/"
+      }
+    },
+    {
+      "id": "sig_647d25363bef",
+      "channel": "aihot",
+      "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+      "title_en": "",
+      "summary": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 动态",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+      "original_url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+      }
+    },
+    {
+      "id": "sig_005378e2abba",
+      "channel": "aihot",
+      "title": "Earendil releases Pi Roam, an open source agentic operating system",
+      "title_en": "",
+      "summary": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 电商",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "original_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+      }
+    },
+    {
+      "id": "sig_f422948b385f",
+      "channel": "aihot",
+      "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
+      "title_en": "",
+      "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 动态",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+      "original_url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/"
+      }
+    },
+    {
+      "id": "sig_c1e4c6b3eb08",
+      "channel": "aihot",
+      "title": "ChatGPT releases plug-in designed to help marketers master tech stack",
+      "title_en": "",
+      "summary": "The product, which can be connected to a range of partner apps including Adobe and Dropbox, may pose a threat to AI offerings from agencies.",
+      "source": "Marketing Dive",
+      "published_at": "2026-12-21",
+      "category": "AI 电商",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/",
+      "original_url": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/",
+      "attribution": {
+        "source": "Marketing Dive",
+        "canonical": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/"
+      }
+    },
+    {
+      "id": "sig_4f3a77b97698",
+      "channel": "aihot",
+      "title": "OpenAI thinks ‘perplexity’ could help put a speed limit on AI — researchers see some blind spots",
+      "title_en": "",
+      "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+      "source": "TechCrunch AI",
+      "published_at": "2026-12-21",
+      "category": "AI 动态",
+      "source_score": 67,
+      "selected": false,
+      "permalink": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "original_url": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+      "attribution": {
+        "source": "TechCrunch AI",
+        "canonical": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/"
       }
     }
   ],
   "hot_topics": [
+    "特朗普不签中国AI芯片法案，将任其自动生效",
+    "2026年末生成式AI搜索趋势：优化逻辑与传统搜索趋同",
+    "AI代理接管广告投放与购物：亚马逊开放广告栈、屏蔽Meta Muse",
     "跨境电商周报：亚马逊接入个人AI助手Instinct；阿里B2B两大计划扶持工厂出海",
-    "Lamprianos推出全离线船载AI，助船舶合规",
-    "Dedicated cryptanalysis safeguards for Gemini",
-    "How To Check ChatGPT Search Without Memory, Per OpenAI’s Help Page via @sejournal, @MattGSouthern",
-    "Meta employees knew AI answers might ‘drive traffic away from publishers’"
+    "Trump refuses to sign tougher AI export control bill — but will let it become law"
   ]
 }
