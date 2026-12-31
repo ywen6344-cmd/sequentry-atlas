@@ -2,10 +2,172 @@
   "schema_version": 2,
   "provider": "序引海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2026-12-30T00:03:42.674250+00:00",
+  "fetched_at": "2026-12-31T00:02:49.232866+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_d3232f94110d",
+      "channel": "aihot",
+      "title": "Gemini合作：高端网络反成价格搅局者",
+      "title_en": "The Gemini paradox: the premium network that became a price disruptor",
+      "summary": "马士基与赫伯罗特Gemini网络在可靠性与价格上同时占优，颠覆溢价预期。",
+      "source": "The Loadstar",
+      "published_at": "2026-12-30",
+      "category": "AI 电商",
+      "source_score": 66,
+      "selected": true,
+      "permalink": "https://theloadstar.com/the-gemini-paradox-the-premium-network-that-became-a-price-disruptor/",
+      "original_url": "https://theloadstar.com/the-gemini-paradox-the-premium-network-that-became-a-price-disruptor/",
+      "attribution": {
+        "source": "The Loadstar",
+        "canonical": "https://theloadstar.com/the-gemini-paradox-the-premium-network-that-became-a-price-disruptor/"
+      }
+    },
+    {
+      "id": "sig_9915900d83da",
+      "channel": "aihot",
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "title_en": "",
+      "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-30",
+      "category": "AI 电商",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "original_url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
+      }
+    },
+    {
+      "id": "sig_56fb5580adc6",
+      "channel": "aihot",
+      "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "title_en": "",
+      "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-30",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing"
+      }
+    },
+    {
+      "id": "sig_f14c59f344e0",
+      "channel": "aihot",
+      "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+      "title_en": "",
+      "summary": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be automatically removed from the Camera app on Pi…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-30",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "original_url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+      }
+    },
+    {
+      "id": "sig_76b3906ca785",
+      "channel": "aihot",
+      "title": "OpenAI and Google’s AI visibility tools cloud GEO cottage industry’s future",
+      "title_en": "",
+      "summary": "Companies like Profound enjoyed rapid growth as marketers sought answers to zero-click performance. Can they remain necessary?",
+      "source": "Digiday",
+      "published_at": "2026-12-30",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://digiday.com/media-buying/openai-and-googles-ai-visibility-tools-cloud-geo-cottage-industrys-future/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "original_url": "https://digiday.com/media-buying/openai-and-googles-ai-visibility-tools-cloud-geo-cottage-industrys-future/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "attribution": {
+        "source": "Digiday",
+        "canonical": "https://digiday.com/media-buying/openai-and-googles-ai-visibility-tools-cloud-geo-cottage-industrys-future/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss"
+      }
+    },
+    {
+      "id": "sig_c0460bd4eeb7",
+      "channel": "aihot",
+      "title": "Catch Google Ads Automation Drift Before It Wastes Your Budget",
+      "title_en": "",
+      "summary": "Catch automation drift before you raise your Google Ads budget by checking whether reported returns line up with what customers actually buy. The post Catch Google Ads Automation Drift Before It Wastes Your Budget appeared first on Search Engine Journal .",
+      "source": "Search Engine Journal",
+      "published_at": "2026-12-30",
+      "category": "AI 电商",
+      "source_score": 74,
+      "selected": false,
+      "permalink": "https://www.searchenginejournal.com/catch-google-ads-automation-drift-before-it-wastes-your-budget/598638/",
+      "original_url": "https://www.searchenginejournal.com/catch-google-ads-automation-drift-before-it-wastes-your-budget/598638/",
+      "attribution": {
+        "source": "Search Engine Journal",
+        "canonical": "https://www.searchenginejournal.com/catch-google-ads-automation-drift-before-it-wastes-your-budget/598638/"
+      }
+    },
+    {
+      "id": "sig_48ff1ee776d5",
+      "channel": "aihot",
+      "title": "The year AI hacked it all",
+      "title_en": "",
+      "summary": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them.…",
+      "source": "The Verge AI",
+      "published_at": "2026-12-30",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic"
+      }
+    },
+    {
+      "id": "sig_c81d95e711db",
+      "channel": "aihot",
+      "title": "In 2027, the creator economy will redraw lines around AI",
+      "title_en": "",
+      "summary": "The creator economy is poised to reassess its relationship to generative AI in 2027, moving away from creation and more towards operation.",
+      "source": "Digiday",
+      "published_at": "2026-12-30",
+      "category": "AI 动态",
+      "source_score": 69,
+      "selected": false,
+      "permalink": "https://digiday.com/media/in-2027-the-creator-economy-will-redraw-lines-around-ai/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "original_url": "https://digiday.com/media/in-2027-the-creator-economy-will-redraw-lines-around-ai/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "attribution": {
+        "source": "Digiday",
+        "canonical": "https://digiday.com/media/in-2027-the-creator-economy-will-redraw-lines-around-ai/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss"
+      }
+    },
+    {
+      "id": "sig_e0bd263cc95b",
+      "channel": "aihot",
+      "title": "AI’s next frontier is the physical economy",
+      "title_en": "",
+      "summary": "Retail shows how artificial intelligence can change the economics of the physical world without replacing the infrastructure that powers it.",
+      "source": "Fast Company 零售商业",
+      "published_at": "2026-12-30",
+      "category": "AI 动态",
+      "source_score": 64,
+      "selected": false,
+      "permalink": "https://www.fastcompany.com/91664156/ais-next-frontier-is-the-physical-economy?utm_source=postup&utm_medium=email&utm_campaign=retail&position=1&partner=newsletter&campaign_date=12312026",
+      "original_url": "https://www.fastcompany.com/91664156/ais-next-frontier-is-the-physical-economy?utm_source=postup&utm_medium=email&utm_campaign=retail&position=1&partner=newsletter&campaign_date=12312026",
+      "attribution": {
+        "source": "Fast Company 零售商业",
+        "canonical": "https://www.fastcompany.com/91664156/ais-next-frontier-is-the-physical-economy?utm_source=postup&utm_medium=email&utm_campaign=retail&position=1&partner=newsletter&campaign_date=12312026"
+      }
+    },
     {
       "id": "sig_76e7799cb78e",
       "channel": "aihot",
@@ -15,8 +177,8 @@
       "source": "FreightWaves",
       "published_at": "2026-12-29",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.freightwaves.com/news/pcs-software-names-danielle-villegas-ceo-pushes-all-the-chips-into-cortex-ai",
       "original_url": "https://www.freightwaves.com/news/pcs-software-names-danielle-villegas-ceo-pushes-all-the-chips-into-cortex-ai",
       "attribution": {
@@ -33,8 +195,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-29",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
       "attribution": {
@@ -51,8 +213,8 @@
       "source": "Google AI Blog",
       "published_at": "2026-12-29",
       "category": "AI 电商",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "original_url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
       "attribution": {
@@ -69,8 +231,8 @@
       "source": "The Verge AI",
       "published_at": "2026-12-29",
       "category": "AI 动态",
-      "source_score": 79,
-      "selected": true,
+      "source_score": 74,
+      "selected": false,
       "permalink": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
       "original_url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
       "attribution": {
@@ -87,7 +249,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-29",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/google-confirms-gemini-code-theft-and-anti-distillation-sampling/603156/",
       "original_url": "https://www.searchenginejournal.com/google-confirms-gemini-code-theft-and-anti-distillation-sampling/603156/",
@@ -105,7 +267,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-29",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 69,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/wordpress-ecosystem-in-2027-will-be-shaped-by-these-5-trends/603146/",
       "original_url": "https://www.searchenginejournal.com/wordpress-ecosystem-in-2027-will-be-shaped-by-these-5-trends/603146/",
@@ -123,7 +285,7 @@
       "source": "The Verge AI",
       "published_at": "2026-12-29",
       "category": "AI 电商",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
@@ -141,7 +303,7 @@
       "source": "The Verge AI",
       "published_at": "2026-12-29",
       "category": "AI 电商",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
@@ -159,7 +321,7 @@
       "source": "Digiday",
       "published_at": "2026-12-29",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://digiday.com/media/here-are-the-biggest-moments-in-ai-for-publishers-across-2026/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://digiday.com/media/here-are-the-biggest-moments-in-ai-for-publishers-across-2026/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
@@ -177,31 +339,13 @@
       "source": "Modern Retail",
       "published_at": "2026-12-29",
       "category": "AI 电商",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://www.modernretail.co/operations/consumers-hate-ai-ads-what-if-they-cant-tell/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://www.modernretail.co/operations/consumers-hate-ai-ads-what-if-they-cant-tell/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
       "attribution": {
         "source": "Modern Retail",
         "canonical": "https://www.modernretail.co/operations/consumers-hate-ai-ads-what-if-they-cant-tell/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss"
-      }
-    },
-    {
-      "id": "sig_49abfe043237",
-      "channel": "aihot",
-      "title": "AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead via @sejournal, @theshelleywalsh",
-      "title_en": "",
-      "summary": "A customer finds you through AI search, then calls the number on your Google Business Profile. Which channel gets credit for the sale? The post AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead appeared first on Search Engine Journal .",
-      "source": "Search Engine Journal",
-      "published_at": "2026-12-29",
-      "category": "AI 电商",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://www.searchenginejournal.com/ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-instead/601662/",
-      "original_url": "https://www.searchenginejournal.com/ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-instead/601662/",
-      "attribution": {
-        "source": "Search Engine Journal",
-        "canonical": "https://www.searchenginejournal.com/ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-instead/601662/"
       }
     },
     {
@@ -232,7 +376,7 @@
       "published_at": "2026-12-28",
       "category": "AI 电商",
       "source_score": 61,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.practicalecommerce.com/genai-search-trends-at-year-end-2026",
       "original_url": "https://www.practicalecommerce.com/genai-search-trends-at-year-end-2026",
       "attribution": {
@@ -250,7 +394,7 @@
       "published_at": "2026-12-28",
       "category": "AI 动态",
       "source_score": 61,
-      "selected": true,
+      "selected": false,
       "permalink": "https://www.adweek.com/media/how-ai-agents-took-over-ad-buying-and-shopping/",
       "original_url": "https://www.adweek.com/media/how-ai-agents-took-over-ad-buying-and-shopping/",
       "attribution": {
@@ -591,7 +735,7 @@
       "source": "Supply Chain Dive",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 82,
+      "source_score": 75,
       "selected": true,
       "permalink": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
       "original_url": "https://www.supplychaindive.com/news/tariffs-war-and-automation-a-visual-look-at-2026-supply-chains/886613/",
@@ -609,8 +753,8 @@
       "source": "Digiday",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 78,
-      "selected": true,
+      "source_score": 71,
+      "selected": false,
       "permalink": "https://digiday.com/marketing/fashions-ai-shopping-agents-need-a-better-brief-from-brands/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://digiday.com/marketing/fashions-ai-shopping-agents-need-a-better-brief-from-brands/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
       "attribution": {
@@ -627,7 +771,7 @@
       "source": "SupplyChainBrain 供应链风险",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://www.supplychainbrain.com/technology/artificial-intelligence/article/16582735/procurements-ai-agents-need-a-stop-drill-before-touching-a-purchase-order",
       "original_url": "https://www.supplychainbrain.com/technology/artificial-intelligence/article/16582735/procurements-ai-agents-need-a-stop-drill-before-touching-a-purchase-order",
@@ -645,7 +789,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 62,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
       "original_url": "https://www.searchenginejournal.com/major-brand-accused-of-prompt-injection-over-its-ai-agent-file/602877/",
@@ -663,31 +807,13 @@
       "source": "The Verge AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 68,
+      "source_score": 61,
       "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
       "attribution": {
         "source": "The Verge AI",
         "canonical": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999"
-      }
-    },
-    {
-      "id": "sig_3394787e87ff",
-      "channel": "aihot",
-      "title": "Forto之后：AI是否改变了货运技术经济学？",
-      "title_en": "After Forto: has AI changed the economics of freight technology?",
-      "summary": "The new generation of AI freight technology start-ups appears to have learnt one important lesson from the demise of Forto: selling technology to freight forwarders may be a better business than competing with them.…",
-      "source": "The Loadstar",
-      "published_at": "2026-12-23",
-      "category": "AI 动态",
-      "source_score": 61,
-      "selected": false,
-      "permalink": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/",
-      "original_url": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/",
-      "attribution": {
-        "source": "The Loadstar",
-        "canonical": "https://theloadstar.com/after-forto-has-ai-changed-the-economics-of-freight-technology/"
       }
     },
     {
@@ -699,7 +825,7 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
       "original_url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
@@ -717,7 +843,7 @@
       "source": "TechCrunch AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
       "original_url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
@@ -735,7 +861,7 @@
       "source": "The Verge AI",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
@@ -753,7 +879,7 @@
       "source": "The Verge AI",
       "published_at": "2026-12-23",
       "category": "AI 电商",
-      "source_score": 74,
+      "source_score": 67,
       "selected": false,
       "permalink": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
       "original_url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
@@ -771,85 +897,13 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-23",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 62,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/",
       "original_url": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/",
       "attribution": {
         "source": "Search Engine Journal",
         "canonical": "https://www.searchenginejournal.com/google-to-require-permission-for-ai-agents-in-display-video-360/602807/"
-      }
-    },
-    {
-      "id": "sig_fbb180598487",
-      "channel": "aihot",
-      "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
-      "title_en": "",
-      "summary": "Palo Alto Networks said the purchase will help organizations patch security flaws before AI attackers can exploit them.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-23",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "original_url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
-      }
-    },
-    {
-      "id": "sig_adb554b2d9ce",
-      "channel": "aihot",
-      "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
-      "title_en": "",
-      "summary": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-23",
-      "category": "AI 动态",
-      "source_score": 64,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-      "original_url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/"
-      }
-    },
-    {
-      "id": "sig_eb856acf6c9d",
-      "channel": "aihot",
-      "title": "7 Moves That Shaped Agentic Shopping in 2026",
-      "title_en": "",
-      "summary": "More than 50% of global consumers now use AI for shopping, a McKinsey survey found.",
-      "source": "Adweek",
-      "published_at": "2026-12-23",
-      "category": "AI 电商",
-      "source_score": 61,
-      "selected": false,
-      "permalink": "https://www.adweek.com/commerce/7-moves-that-shaped-agentic-shopping-in-2026/",
-      "original_url": "https://www.adweek.com/commerce/7-moves-that-shaped-agentic-shopping-in-2026/",
-      "attribution": {
-        "source": "Adweek",
-        "canonical": "https://www.adweek.com/commerce/7-moves-that-shaped-agentic-shopping-in-2026/"
-      }
-    },
-    {
-      "id": "sig_304d230fe2a0",
-      "channel": "aihot",
-      "title": "Bought or Earned? How Brands Got Into AI Answers in 2026",
-      "title_en": "",
-      "summary": "From ChatGPT's first ads to YouTube overtaking Reddit in AI citations, here's how marketing moved into the chat this year.",
-      "source": "Adweek",
-      "published_at": "2026-12-23",
-      "category": "AI 电商",
-      "source_score": 61,
-      "selected": false,
-      "permalink": "https://www.adweek.com/media/how-brands-bought-their-way-into-ai-answers-in-2026/",
-      "original_url": "https://www.adweek.com/media/how-brands-bought-their-way-into-ai-answers-in-2026/",
-      "attribution": {
-        "source": "Adweek",
-        "canonical": "https://www.adweek.com/media/how-brands-bought-their-way-into-ai-answers-in-2026/"
       }
     },
     {
@@ -1391,67 +1445,13 @@
         "source": "TechCrunch AI",
         "canonical": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
       }
-    },
-    {
-      "id": "sig_005378e2abba",
-      "channel": "aihot",
-      "title": "Earendil releases Pi Roam, an open source agentic operating system",
-      "title_en": "",
-      "summary": "Earendil, the makers of the coding harness Pi, has raised $25 million in seed funding and launched Pi Roam, an open source agentic operating system.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 67,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-      "original_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
-      }
-    },
-    {
-      "id": "sig_f422948b385f",
-      "channel": "aihot",
-      "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
-      "title_en": "",
-      "summary": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 67,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-      "original_url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/"
-      }
-    },
-    {
-      "id": "sig_c1e4c6b3eb08",
-      "channel": "aihot",
-      "title": "ChatGPT releases plug-in designed to help marketers master tech stack",
-      "title_en": "",
-      "summary": "The product, which can be connected to a range of partner apps including Adobe and Dropbox, may pose a threat to AI offerings from agencies.",
-      "source": "Marketing Dive",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 67,
-      "selected": false,
-      "permalink": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/",
-      "original_url": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/",
-      "attribution": {
-        "source": "Marketing Dive",
-        "canonical": "https://www.marketingdive.com/news/chatgpt-releases-plug-in-designed-to-help-marketers-master-tech-stack/886423/"
-      }
     }
   ],
   "hot_topics": [
-    "PCS Software任命Danielle Villegas为CEO，全力押注Cortex AI",
-    "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-    "The latest AI news we announced in December 2026",
-    "PlayStation has been training AI on your personal data for months",
-    "Google Confirms Gemini Code Theft And Anti-Distillation Sampling via @sejournal, @martinibuster"
+    "Gemini合作：高端网络反成价格搅局者",
+    "Google’s Gemini AI code breach is being investigated by the FBI",
+    "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+    "Google pulls yet another Pixel AI feature that it hyped at launch",
+    "OpenAI and Google’s AI visibility tools cloud GEO cottage industry’s future"
   ]
 }
