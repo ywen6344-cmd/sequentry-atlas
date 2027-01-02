@@ -2,10 +2,64 @@
   "schema_version": 2,
   "provider": "序航海图 · 自采 AI 信源",
   "provider_url": "https://atlas.sequentry.com/briefs/",
-  "fetched_at": "2027-01-01T00:02:34.077201+00:00",
+  "fetched_at": "2027-01-02T00:02:09.944948+00:00",
   "stale": false,
   "count": 80,
   "items": [
+    {
+      "id": "sig_3ee74dd366d9",
+      "channel": "aihot",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "title_en": "",
+      "summary": "Anthropic said it \"unintentionally\" sent Claude chat titles and location data to the third-party fraud prevention platform, Sift, for more than two years.…",
+      "source": "The Verge AI",
+      "published_at": "2027-01-01",
+      "category": "AI 电商",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "attribution": {
+        "source": "The Verge AI",
+        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+      }
+    },
+    {
+      "id": "sig_be82a081d9b4",
+      "channel": "aihot",
+      "title": "Why indie agencies are handing over their operation to AI agents",
+      "title_en": "",
+      "summary": "Smaller marketing agencies are throwing caution to the wind, by using AI agents to scale up their client rosters.",
+      "source": "Digiday",
+      "published_at": "2027-01-01",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://digiday.com/media-buying/why-indie-agencies-are-handing-over-their-operation-to-ai-agents/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "original_url": "https://digiday.com/media-buying/why-indie-agencies-are-handing-over-their-operation-to-ai-agents/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss",
+      "attribution": {
+        "source": "Digiday",
+        "canonical": "https://digiday.com/media-buying/why-indie-agencies-are-handing-over-their-operation-to-ai-agents/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss"
+      }
+    },
+    {
+      "id": "sig_99f0dafb17f9",
+      "channel": "aihot",
+      "title": "Glossy Podcast: From AI agents to live shopping, here’s how fashion shopping is set to change in 2027",
+      "title_en": "",
+      "summary": "2026 saw several disruptions to how people shopped. Live shopping broke records, new consumer-facing AI tools launched, and resale hit a tipping point, becoming a fully mainstream channel for apparel.…",
+      "source": "Glossy",
+      "published_at": "2027-01-01",
+      "category": "AI 动态",
+      "source_score": 79,
+      "selected": true,
+      "permalink": "https://www.glossy.co/podcasts/glossy-podcast-from-ai-agents-to-live-shopping-heres-how-fashion-shopping-is-set-to-change-in-2027/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+      "original_url": "https://www.glossy.co/podcasts/glossy-podcast-from-ai-agents-to-live-shopping-heres-how-fashion-shopping-is-set-to-change-in-2027/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss",
+      "attribution": {
+        "source": "Glossy",
+        "canonical": "https://www.glossy.co/podcasts/glossy-podcast-from-ai-agents-to-live-shopping-heres-how-fashion-shopping-is-set-to-change-in-2027/?utm_campaign=glossydis&utm_medium=rss&utm_source=general-rss"
+      }
+    },
     {
       "id": "sig_ea9e7d86adde",
       "channel": "aihot",
@@ -15,7 +69,7 @@
       "source": "Modern Retail",
       "published_at": "2026-12-31",
       "category": "AI 电商",
-      "source_score": 79,
+      "source_score": 74,
       "selected": true,
       "permalink": "https://www.modernretail.co/technology/how-agentic-commerce-could-shake-out-in-2027/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://www.modernretail.co/technology/how-agentic-commerce-could-shake-out-in-2027/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
@@ -33,7 +87,7 @@
       "source": "Multichannel Merchant",
       "published_at": "2026-12-31",
       "category": "AI 动态",
-      "source_score": 69,
+      "source_score": 64,
       "selected": true,
       "permalink": "https://www.chiefmarketer.com/influencers-ai-and-the-new-fight-for-consumer-trust/",
       "original_url": "https://www.chiefmarketer.com/influencers-ai-and-the-new-fight-for-consumer-trust/",
@@ -51,7 +105,7 @@
       "source": "Modern Retail",
       "published_at": "2026-12-31",
       "category": "AI 电商",
-      "source_score": 69,
+      "source_score": 64,
       "selected": false,
       "permalink": "https://www.modernretail.co/operations/retail-executives-industry-wishlists-for-2027-what-needs-to-change/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
       "original_url": "https://www.modernretail.co/operations/retail-executives-industry-wishlists-for-2027-what-needs-to-change/?utm_campaign=modernretaildis&utm_medium=rss&utm_source=general-rss",
@@ -627,7 +681,7 @@
       "source": "Search Engine Journal",
       "published_at": "2026-12-25",
       "category": "AI 电商",
-      "source_score": 69,
+      "source_score": 62,
       "selected": false,
       "permalink": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
       "original_url": "https://www.searchenginejournal.com/openai-explains-how-chatgpt-search-ranks-web-results/603007/",
@@ -1391,67 +1445,13 @@
         "source": "Anthropic News",
         "canonical": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
       }
-    },
-    {
-      "id": "sig_f337ea625911",
-      "channel": "aihot",
-      "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
-      "title_en": "",
-      "summary": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 67,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-      "original_url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
-      }
-    },
-    {
-      "id": "sig_11d034a73678",
-      "channel": "aihot",
-      "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-      "title_en": "",
-      "summary": "Pricing will remain the same for both models.",
-      "source": "TechCrunch AI",
-      "published_at": "2026-12-21",
-      "category": "AI 动态",
-      "source_score": 67,
-      "selected": false,
-      "permalink": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "original_url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-      "attribution": {
-        "source": "TechCrunch AI",
-        "canonical": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
-      }
-    },
-    {
-      "id": "sig_a6b3c903f7fb",
-      "channel": "aihot",
-      "title": "Anthropic debuts new models with controversial restrictions on AI research",
-      "title_en": "",
-      "summary": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthrop…",
-      "source": "The Verge AI",
-      "published_at": "2026-12-21",
-      "category": "AI 电商",
-      "source_score": 67,
-      "selected": false,
-      "permalink": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-      "original_url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
-      "attribution": {
-        "source": "The Verge AI",
-        "canonical": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
-      }
     }
   ],
   "hot_topics": [
+    "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+    "Why indie agencies are handing over their operation to AI agents",
+    "Glossy Podcast: From AI agents to live shopping, here’s how fashion shopping is set to change in 2027",
     "2027年AI代理电商格局展望",
-    "网红与AI重塑消费者信任，品牌营销面临新挑战",
-    "Retail executives’ industry wishlists for 2027: What needs to change?",
-    "Gemini合作：高端网络反成价格搅局者",
-    "Google’s Gemini AI code breach is being investigated by the FBI"
+    "网红与AI重塑消费者信任，品牌营销面临新挑战"
   ]
 }
